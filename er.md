@@ -1,5 +1,3 @@
-# er
-
 ## ER: Requirements Specification Component
 
 > Project vision
@@ -7,10 +5,14 @@
 
 ## A1: Collaborative News
 
-> Goals, business context, and environment.
-> Motivation.
-> Main features.
-> User profiles.
+This project aims to provide an aesthetically pleasing collaborative news website, without information explosion, triggering users’ interest in being informed. 
+
+These days, the internet is filled with news outlets, making information more accessible than ever. However, it can become overwhelming, not only by the amount of information available but also due to its organization. We provide a personalized experience, bringing the community together and building a website that caters to your needs.
+
+The website will have an intuitive and appealing design. When authenticated, each user will be able to write news posts, opinion articles, and reviews on topics of their choice with the corresponding tags to be easily found. It will be possible to interact with others’ posts by adding and rating comments, liking/disliking, sharing and saving the posts to be viewed later. When coming across any fake information or hate speech, users will also have the option to report it. Additionally, users can follow each other and receive notifications whenever that user posts something new. Readers can filter posts by criteria such as topic, date, and author. Finally, each user will define a set of topics they are interested in, which can be changed at any time and will be used to enhance their experience on the website.
+
+The website complies with three different groups of users: system manager, authenticated user, and unauthenticated user (visitor). The system manager is the only one who can make any changes to the system, managing roles and also act as a moderator. A moderator is the role of managing information, which means evaluating the reports made and acting accordingly, searching for inappropriate content that has not yet been reported and deleting any abusive content and hate speech. The unauthenticated user can only navigate through the website, seeing all posts, articles, suggestions, etc. To interact in any way on the website, the user must be authenticated, this includes liking/disliking, adding a post/article, following people, and much more.
+
 
 ## A2: Actors and User stories
 > Brief presentation of the product.
