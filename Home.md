@@ -2,7 +2,7 @@
 > Project vision
 
 # Project Components
-* [ER: Requirements Specification](/lbaw/lbaw2021/lbaw2123/-/wikis/er)
+* [ER: Requirements Specification](../er)
 * [EBD: Database Specification]()
 * [EAP: Architecture Specification and Prototype]()
 * [PA: Product and Presentation]()
