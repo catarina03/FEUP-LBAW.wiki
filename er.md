@@ -1,7 +1,6 @@
-## ER: Requirements Specification Component
+# ER: Requirements Specification Component
 
 > Project vision
-
 
 ## A1: Collaborative News
 
@@ -13,64 +12,210 @@ The website will have an intuitive and appealing design. When authenticated, eac
 
 The website complies with five user roles: system manager, moderator, author, authenticated user (reader), and unauthenticated user (visitor). The system manager is the only one who can make any changes to the system, manage roles and access privileged information (for example, which moderator deleted a specific comment). The moderator manages information, being responsible for searching for inappropriate content, evaluating the reports made and acting accordingly and deleting any abusive content and hate speech. The author is the user that produces content for the website. The unauthenticated user can only navigate the website, seeing all posts, articles and suggestions. The user must authenticate to interact in any way on the website, this includes liking/disliking, adding a post/article, following people, and much more.
 
-
 ## A2: Actors and User stories
-> Brief presentation of the product.
-> Brief presentation of the artefact goals.
+
+AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
+
+The goal of this artefact is to specify the system's actors, user stories and other project requirements.
 
 ### 1. Actors
-> Diagram identifying actors and their relationships.
-Table identifying actors, including a brief description and examples.
+
+For the AltArt system, the actors are represented in Figure 1 and described in Table 1.
+
+![actors_diagram](uploads/e21ee3c37b3023f0b1f0885a025cd3ae/actors_diagram.png)
+
+Figure 1: Systems' actors.
+
+| Identifier | Description | Examples |
+| ---------- | ----------- | -------- |
+|    User    | Generic user that has access to public information | n/a |
+|   Visitor  | Unauthenticated user that can register itself, sign-in in the system and consult information | n/a |
+| Authenticated User | Generic authenticated user that can sign out, delete and edit account, consult information and interact with it by voting on it or leaving comments | ana_sousa |
+| Author | Authenticated user that produces content | ana_sousa |
+| Moderator | Authenticated user that is responsible for managing and supervising all content | ana_sousa |
+| System Manager | Actor that makes changes to the system, manages roles and accesses privileged information | admin |
+| OAuth API | External API that can be used to register or authenticate into the system | Google, Facebook, Twitter |
+
+Table 1: Actor's description
 
 ### 2. User Stories
-> User stories organized by actor.
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended structure).
 
-#### 2.1. Actor 1
-#### 2.2. Actor 2
-#### 2.N. Actor n
+For the AltArt system, consider the user stories that are presented in the following sections.
+
+#### 2.1. User
+
+| Identifier | Name | Priority | Description |  
+| ---------- | ---- | -------- | ------------ |
+| US001 | Homepage | High | As a user, I want to access the home page, so that I can see the most popular posts.|  
+| US002 | Search by text | High | As a user, I want to search for specific words on a search bar, so that I can easily find the information I need. |  
+| US003 | Filter Posts | High | As a user, I want to filter the posts on a filter bar, so that I can easily find the type of posts that I am interested in.|  
+| US004 | Read Post | High | As a user, I want to read a post, so I can see its detailed information. |
+| US005 | Consult Contacts | Low | As a user, I want to be able to access the contacts list, so that I can contact the right people when I need it.|  
+| US006 | About Page | Low | As a user, I want to access an information page, so that I can see the description of the website.|  
+| US007 | FAQ Page | Low | As a user, I want to access the FAQ, so that I can see Frequently Asked Questions.|  
+
+Table 2: User's user stories
+
+#### 2.2. Visitor
+
+| Identifier | Name | Priority | Description |  
+| ---------- | ---- | -------- | ----------- |
+| US101 | Sign In | High | As a visitor, I want to authenticate into the system, so that I can access privileged information. |
+| US102 | Sign Up | High | As a visitor, I want to register myself into the system, so that I can authenticate myself into the system. |
+| US103 | Sign In using external API | Low | As a visitor, I want to authenticate into the system using an external account, so that I can access privileged information. |
+| US104 | Sign Up using external API | Low | As a visitor, I want to register myself into the system using an external account, so that I can authenticate myself into the system. |
+| US105 | Recover password | Low | As a visitor, I want to be able to recover my password, so that I can sign-in. |
+
+Table 3: Visitor's user stories
+
+#### 2.3. Author
+
+| Identifier | Name | Priority | Description |  
+| ---------- | ---- | -------- | ------------ |
+| US201 | Publish Post | High | As an author, I want to publish a post indicating its category (news, opinion articles, reviews) and tag (for example, movie, book, album), so that I can share information with other people.|  
+| US202 | Edit Post | High | As an author, I want to be able to edit a post of my own, so that I can add/remove information or correct errors.|  
+| US203 | Remove Post | High | As an author, I want to remove a post of my own, so that it is no longer available.|  
+| US204 | Comment Post | High | As an author, I want to leave a comment on a post, so that I can add some information that I think is relevant.|
+| US205 | Edit my comment | High | As an author, I want to edit my comment, so its content is as I wish.|
+| US206 | Delete my comment | High | As an author, I want to delete my comment, so that it’s no longer visible by other users.|  
+| US207 | Answer Comment | High | As an author, I want to answer other people’s comments, so I can express my opinion regarding the comment made by them.|  
+
+Table 4: Author's user stories
+
+#### 2.4. Authenticated User
+
+| Identifier | Name | Priority | Description |  
+| ---------- | ---- | -------- | ----------- |
+| US301 | Sign out | High | As an authenticated user, I want to sign out of the system, so that I can disconnect my account. |
+| US302 | Edit profile | High | As an authenticated user, I want to edit my profile, so that I can update my account information. |
+| US303 | View profile | High | As an authenticated user, I want to view my profile, so that I can see what other users see when visiting my profile. |
+| US304 | Report profile | High | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
+| US305 | Report content | High | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive or false content (posts or comments). |
+| US306 | Vote | High | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
+| US307 | Remove vote | High | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
+| US308 | Change vote | High | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
+| US309 | Personalized Homepage | High | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
+| US310 | Update interests | High | As an authenticated user, I want to be able to change the interests I specified when creating my account, so that my homepage always matches my taste. |
+| US311 | Store posts | Medium | As an authenticated user, I want to be able to store interesting publications in a section of my profile, so that I can easily access them later on. |
+| US312 | Remove stored posts | Medium | As an authenticated user, I want to remove posts from my “saved posts” section on my profile, so they are no longer saved. |
+| US313 | Follow user | Medium | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
+| US314 | Unfollow user | Medium | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
+| US315 | Block user | Medium | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
+| US316 | Unblock user | Medium | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
+| US317 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
+| US318 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
+| US319 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
+| US320 | Notification on publication | Medium | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
+
+Table 5: Authenticated's user stories
+
+#### 2.5. Moderator
+
+| Identifier | Name | Priority | Description |  
+| ---------- | ---- | -------- | ----------- |
+| US401 | Ban posts | High | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |
+| US402 | Ban comments | High | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |
+| US403 | Search for inappropriate content | High | As a moderator, I want to be able to search for reported publications, so that all available publications are following the platform guidelines. |
+| US404 | Ban user | High | As a moderator, I want to ban the user, so that the user can no longer authenticate on this website or create a new profile with the banned email. |
+
+Table 6: Moderator's user stories
+
+#### 2.6. System Manager
+
+| Identifier | Name | Priority | Description |  
+| ---------- | ---- | -------- | ----------- |
+| US501 | Remove Role | High | As an administrator, I want to remove a role, so that the user no longer has that role. |
+| US502 | Add Role | High | As an administrator, I want to add a role, so that the user has a new role. |
+
+Table 7: System Manager's user stories
 
 ### 3. Supplementary Requirements
-> Annex including business rules, technical requirements, and restrictions.
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
+
+This section contains business rules, technical requirements and restrictions on the project.
 
 #### 3.1. Business rules
+
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |  
+| BR01 | Vote | An authenticated user cannot vote its own post or comment and can only vote once at each individual thing. |
+| BR02 | Follow | An authenticated user cannot follow himself. |
+| BR03 | Comment | An authenticated user cannot comment on their own post unless they are replying to someone. |
+| BR04 | Moderator | Moderators cannot respond to reports about themselves. |
+| BR05 | Report | An authenticated user cannot report their own account, posts or comments. |
+| BR06 | Privacy | When an authenticated user deletes their account, all the content associated with it is deleted as well. |
+| BR07 | Birthday | Users must be older than 13 when creating the account. |
+
+Table 8: System's business rules
+
 #### 3.2. Technical requirements
+
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |
+| TR01 | Availability | The system must be available 99 percent of the time in each 24-hour period.|
+| TR02 | Accessibility | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use. |
+| TR03 | Usability |  The system should be simple and easy to use.|
+| TR04 | Performance |  The system should have response times shorter than 2s to ensure the user's attention. |
+| TR05 | Web application |  The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
+| TR06 | Portability |  The server-side system should work across multiple platforms (Linux, Mac OS, etc.). |
+| TR07 | Database |      The PostgreSQL 9.4 database management system must be used. |
+| TR08 | Security |      The system shall protect information from unauthorised access through the use of an authentication and verification system. |
+| TR09 | Robustness |      The system must be prepared to handle and continue operating when runtime errors occur. |
+| TR010 | Scalability |  The system must be prepared to deal with the growth in the number of users and their actions. |
+| TR011 | Ethics |      The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it). |
+
+Table 9: System's technical requirements
+
 #### 3.3. Restrictions
 
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |
+| C01 | Deadline |  The system should be ready to use at the end of the semester. |
+
+Table 10: System's restrictions
+
 ## A3: User Interface Prototype
+
 > Brief presentation of the product.
 > Brief presentation of the artefact goals.
 
 ### 1. Interface and common features
+
 > Screenshots highlighting the main elements of the interface, for desktop and mobile.
 
 ### 2. Sitemap
+
 > Sitemap presenting the overall structure of the web application.
 > Each screen must be identified in the sitemap.
 > Multiple pages of the same screen (e.g. student profile in SIGARRA) are presented as page stacks.
 
 ### 3. Storyboards
+
 > Storyboards for the main use cases of the system.
 > Do not include trivial use cases.
 
 ### 4. Interfaces
+
 > Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
 
 #### UI01: Home
+
 #### UI02: About
+
 #### 4. Hand-made materials
+
 > Include digitization of the hand-made materials, particularly the wireflows.
 
 ### Revision history
+
 Changes made to the first submission:
 
-1. Item 1
+1. ...
 2. ...
 
 ---
 
 GROUP2123, DD/MM/2021
+
 * Allan Sousa, up201800149@fe.up.pt
 * Catarina Fernandes, up201806610@fe.up.pt
 * Mariana Truta, up201806543@fe.up.pt
