@@ -119,11 +119,12 @@ Table 4: Author's user stories
 | Identifier | Name | Priority | Description |  
 | ---------- | ---- | -------- | ----------- |  
 | US401 | Dashboard | High | As a moderator, I want to be able to access a Dashboard with reported content, so that I can keep track of all reported content. |  
-| US402 | Ban posts | Medium | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |
-| US403 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |  
-| US404 | Ban user | Medium | As a moderator, I want to ban the user, so that the user can no longer authenticate on this website or create a new profile with the banned email. |  
-| US405 | Assign report | Medium | As a moderator, I want to be able to assign myself to a report, so that other moderators don't work on the same reported post as me. |
-| US406 | Filter reports | Medium | As a moderator, I want to filter reports by "unassigned", so that I can decide on what reports to work. |
+| US402 | Assign report | Medium | As a moderator, I want to be able to assign myself to a report, so that other moderators don't work on the same reported post as me. |  
+| US403 | Filter reports | Medium | As a moderator, I want to filter reports by "unassigned", so that I can decide on what reports to work. |  
+| US404 | Ban posts | Medium | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |  
+| US405 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |  
+| US406 | Ban user | Medium | As a moderator, I want to ban the user, so that the user can no longer authenticate on this website or create a new profile with the banned email. |  
+
 
 Table 6: Moderator's user stories
 
@@ -160,14 +161,14 @@ Table 8: System's business rules
 | ---------- | ---- | ----------- |
 | TR01 | Availability | The system must be available 99 percent of the time in each 24-hour period.|
 | TR02 | Accessibility | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use. |
-| TR03 | Usability |  The system should be simple and easy to use.|
-| TR04 | Performance |  The system should have response times shorter than 2s to ensure the user's attention. |
+| TR03 | Usability* |  The system should be simple and easy to use.|
+| TR04 | Performance* |  The system should have response times shorter than 2s to ensure the user's attention. |
 | TR05 | Web application |  The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
 | TR06 | Portability |  The server-side system should work across multiple platforms (Linux, Mac OS, etc.). |
 | TR07 | Database |      The PostgreSQL 9.4 database management system must be used. |
 | TR08 | Security |      The system shall protect information from unauthorised access through the use of an authentication and verification system. |
 | TR09 | Robustness |      The system must be prepared to handle and continue operating when runtime errors occur. |
-| TR010 | Scalability |  The system must be prepared to deal with the growth in the number of users and their actions. |
+| TR010 | Scalability* |  The system must be prepared to deal with the growth in the number of users and their actions. |
 | TR011 | Ethics |      The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it). |
 
 Table 9: System's technical requirements
