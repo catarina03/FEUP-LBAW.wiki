@@ -119,8 +119,7 @@ Table 4: Author's user stories
 | Identifier | Name | Priority | Description |  
 | ---------- | ---- | -------- | ----------- |
 | US401 | Ban posts | Medium | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |
-| US402 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |
-| US403 | Search for inappropriate content | Medium | As a moderator, I want to be able to search for reported publications, so that all available publications are following the platform guidelines. |
+| US402 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |  
 | US404 | Ban user | Medium | As a moderator, I want to ban the user, so that the user can no longer authenticate on this website or create a new profile with the banned email. |  
 | US405 | Dashboard | High | As a moderator, I want to be able to access a Dashboard with reported content, so that I can keep track of all reported content. |  
 | US406 | Assign report | Medium | As a moderator, I want to be able to assign myself to a report, so that other moderators don't work on the same reported post as me. |
