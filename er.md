@@ -50,7 +50,7 @@ For the AltArt system, consider the user stories that are presented in the follo
 | US002 | Search by text | High | As a user, I want to search for specific words on a search bar, so that I can easily find the information I need. |  
 | US003 | Filter Posts | High | As a user, I want to filter the posts on a filter bar, so that I can easily find the type of posts that I am interested in.|  
 | US004 | Read Post | High | As a user, I want to read a post, so I can see its detailed information. |
-| US005 | Consult Contacts | Low | As a user, I want to be able to access the contacts list, so that I can contact the right people when I need it.|  
+| US005 | Support Page | Low | As a user, I want to be able to access the support page, so that I can contact fill a form specifying the support that I need.  |  
 | US006 | About Page | Low | As a user, I want to access an information page, so that I can see the description of the website.|  
 | US007 | FAQ Page | Low | As a user, I want to access the FAQ, so that I can see Frequently Asked Questions.|  
 
@@ -68,6 +68,35 @@ Table 2: User's user stories
 
 Table 3: Visitor's user stories
 
+
+#### 2.4. Authenticated User
+
+| Identifier | Name | Priority | Description |  
+| ---------- | ---- | -------- | ----------- |
+| US301 | Sign out | High | As an authenticated user, I want to sign out of the system, so that I can disconnect my account. |
+| US302 | Edit profile | High | As an authenticated user, I want to edit my profile, so that I can update my account information. |
+| US303 | View profile | High | As an authenticated user, I want to view my profile, so that I can see what other users see when visiting my profile. |
+| US304 | Report profile | Medium | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
+| US305 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
+| US306 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
+| US307 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
+| US308 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
+| US309 | Personalized Homepage | Medium | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
+| US310 | Update interests | Medium | As an authenticated user, I want to be able to change the interests I specified when creating my account, so that my homepage always matches my taste. |
+| US311 | Favorite posts | Medium | As an authenticated user, I want to be able to favorite interesting publications in a section of my profile, so that I can easily access them later on. |
+| US312 | Remove stored posts | Medium | As an authenticated user, I want to remove posts from my “saved posts” section on my profile, so they are no longer saved. |
+| US313 | Follow user | High | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
+| US314 | Unfollow user | High | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
+| US315 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
+| US316 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
+| US317 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
+| US318 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
+| US319 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
+| US320 | Notification on publication | Medium | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
+
+Table 5: Authenticated's user stories
+
+
 #### 2.3. Author
 
 | Identifier | Name | Priority | Description |  
@@ -79,44 +108,23 @@ Table 3: Visitor's user stories
 | US205 | Edit my comment | High | As an author, I want to edit my comment, so its content is as I wish.|
 | US206 | Delete my comment | High | As an author, I want to delete my comment, so that it’s no longer visible by other users.|  
 | US207 | Answer Comment | High | As an author, I want to answer other people’s comments, so I can express my opinion regarding the comment made by them.|  
+| US208 | View my posts | High | As an author, I want to be able to see my own posts on my profile page, so that I can access my previous activity.| 
 
 Table 4: Author's user stories
 
-#### 2.4. Authenticated User
 
-| Identifier | Name | Priority | Description |  
-| ---------- | ---- | -------- | ----------- |
-| US301 | Sign out | High | As an authenticated user, I want to sign out of the system, so that I can disconnect my account. |
-| US302 | Edit profile | High | As an authenticated user, I want to edit my profile, so that I can update my account information. |
-| US303 | View profile | High | As an authenticated user, I want to view my profile, so that I can see what other users see when visiting my profile. |
-| US304 | Report profile | High | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
-| US305 | Report content | High | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive or false content (posts or comments). |
-| US306 | Vote | High | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
-| US307 | Remove vote | High | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
-| US308 | Change vote | High | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
-| US309 | Personalized Homepage | High | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
-| US310 | Update interests | High | As an authenticated user, I want to be able to change the interests I specified when creating my account, so that my homepage always matches my taste. |
-| US311 | Store posts | Medium | As an authenticated user, I want to be able to store interesting publications in a section of my profile, so that I can easily access them later on. |
-| US312 | Remove stored posts | Medium | As an authenticated user, I want to remove posts from my “saved posts” section on my profile, so they are no longer saved. |
-| US313 | Follow user | Medium | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
-| US314 | Unfollow user | Medium | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
-| US315 | Block user | Medium | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
-| US316 | Unblock user | Medium | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
-| US317 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
-| US318 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
-| US319 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
-| US320 | Notification on publication | Medium | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
-
-Table 5: Authenticated's user stories
 
 #### 2.5. Moderator
 
 | Identifier | Name | Priority | Description |  
 | ---------- | ---- | -------- | ----------- |
-| US401 | Ban posts | High | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |
-| US402 | Ban comments | High | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |
-| US403 | Search for inappropriate content | High | As a moderator, I want to be able to search for reported publications, so that all available publications are following the platform guidelines. |
-| US404 | Ban user | High | As a moderator, I want to ban the user, so that the user can no longer authenticate on this website or create a new profile with the banned email. |
+| US401 | Ban posts | Medium | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |
+| US402 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |
+| US403 | Search for inappropriate content | Medium | As a moderator, I want to be able to search for reported publications, so that all available publications are following the platform guidelines. |
+| US404 | Ban user | Medium | As a moderator, I want to ban the user, so that the user can no longer authenticate on this website or create a new profile with the banned email. |  
+| US405 | Dashboard | High | As a moderator, I want to be able to access a Dashboard with reported content, so that I can keep track of all reported content. |  
+| US406 | Assign report | Medium | As a moderator, I want to be able to assign myself to a report, so that other moderators don't work on the same reported post as me. |
+| US407 | Filter reports | Medium | As a moderator, I want to filter reports by "unassigned", so that I can decide on what reports to work. |
 
 Table 6: Moderator's user stories
 
