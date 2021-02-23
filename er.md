@@ -34,7 +34,7 @@ Figure 1: System's actors
 | Author | Authenticated user that produces content | ana_sousa |
 | Moderator | Authenticated user that is responsible for managing and supervising all content | ana_sousa |
 | System Manager | Actor that makes changes to the system, manages roles and accesses privileged information | admin |
-| Google API | External API that can be used to register or authenticate into the system | Google, Facebook, Twitter |
+| Google API | External API that can be used to register or authenticate into the system | n/a |
 
 Table 1: Actor's description
 
