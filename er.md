@@ -22,7 +22,7 @@ The goal of this artefact is to specify the system's actors, user stories and ot
 
 For the AltArt system, the actors are represented in Figure 1 and described in Table 1.
 
-![actors_diagram](uploads/cc059f64e49354e03a0129e272ee2ed6/actors_diagram.png)
+![actors_diagram](uploads/40b3c4f5bf8af843b5c7e0e9a5ce18d8/actors_diagram2.png)
 
 Figure 1: System's actors
 
