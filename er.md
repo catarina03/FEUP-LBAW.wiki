@@ -168,7 +168,7 @@ Table 8: System's business rules
 | TR07 | Database |      The PostgreSQL 9.4 database management system must be used. |
 | TR08 | Security |      The system shall protect information from unauthorised access through the use of an authentication and verification system. |
 | TR09 | Robustness |      The system must be prepared to handle and continue operating when runtime errors occur. |
-| TR010 | Scalability* |  The system must be prepared to deal with the growth in the number of users and their actions. |
+| TR010 | Scalability* |  In order to support a high number of users, the database structure must ensure a fast query response time, for many tables and high quantities of data(posts). |
 | TR011 | Ethics |      The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it). |
 
 Table 9: System's technical requirements
