@@ -76,9 +76,9 @@ Table 3: Visitor's user stories
 | US201 | Sign out | High | As an authenticated user, I want to sign out of the system, so that I can disconnect my account. |
 | US202 | Edit profile | High | As an authenticated user, I want to edit my profile, so that I can update my account information. |
 | US203 | View profile | High | As an authenticated user, I want to view my profile, so that I can see what other users see when visiting my profile. |
-| US204 | Report profile | Medium | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
-| US205 | Follow user | High | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
-| US206 | Unfollow user | High | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
+| US204 | Follow user | High | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
+| US205 | Unfollow user | High | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
+| US206 | Report profile | Medium | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
 | US207 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
 | US208 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
 | US209 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
