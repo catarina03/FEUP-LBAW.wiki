@@ -69,7 +69,7 @@ Table 2: User's user stories
 Table 3: Visitor's user stories
 
 
-#### 2.4. Authenticated User
+#### 2.3. Authenticated User
 
 | Identifier | Name | Priority | Description |  
 | ---------- | ---- | -------- | ----------- |
@@ -97,7 +97,7 @@ Table 3: Visitor's user stories
 Table 5: Authenticated's user stories
 
 
-#### 2.3. Author
+#### 2.4. Author
 
 | Identifier | Name | Priority | Description |  
 | ---------- | ---- | -------- | ------------ |
