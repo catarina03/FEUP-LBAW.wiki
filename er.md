@@ -77,22 +77,22 @@ Table 3: Visitor's user stories
 | US202 | Edit profile | High | As an authenticated user, I want to edit my profile, so that I can update my account information. |
 | US203 | View profile | High | As an authenticated user, I want to view my profile, so that I can see what other users see when visiting my profile. |
 | US204 | Report profile | Medium | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
-| US205 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
-| US206 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
-| US207 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
-| US208 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
-| US209 | Personalized Homepage | Medium | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
-| US210 | Update interests | Medium | As an authenticated user, I want to be able to change the interests I specified when creating my account, so that my homepage always matches my taste. |
-| US211 | Favorite posts | Medium | As an authenticated user, I want to be able to favorite interesting publications in a section of my profile, so that I can easily access them later on. |
-| US212 | Remove stored posts | Medium | As an authenticated user, I want to remove posts from my “saved posts” section on my profile, so they are no longer saved. |
-| US213 | Follow user | High | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
-| US214 | Unfollow user | High | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
-| US215 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
-| US216 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
-| US217 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
-| US218 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
-| US219 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
-| US220 | Notification on publication | Medium | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
+| US205 | Follow user | High | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
+| US206 | Unfollow user | High | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
+| US207 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
+| US208 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
+| US209 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
+| US210 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
+| US211 | Personalized Homepage | Medium | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
+| US212 | Update interests | Medium | As an authenticated user, I want to be able to change the interests I specified when creating my account, so that my homepage always matches my taste. |
+| US213 | Favorite posts | Medium | As an authenticated user, I want to be able to favorite interesting publications in a section of my profile, so that I can easily access them later on. |
+| US214 | Remove stored posts | Medium | As an authenticated user, I want to remove posts from my “saved posts” section on my profile, so they are no longer saved. |
+| US215 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
+| US216 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
+| US217 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
+| US218 | Notification on publication | Medium | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
+| US219 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
+| US220 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
 
 Table 5: Authenticated's user stories
 
