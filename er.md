@@ -6,7 +6,7 @@
 
 This project aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
-These days, there are large amounts of opinions and news about art scattered all over the internet. However, this information is most likely found in a very formal and it is not so accessible for discussion way. We provide a community website where people can connect and talk to one another about their favourite art-related topics, keeping everything organized and open to everyone.
+These days, there are large amounts of opinions and news about art scattered all over the internet. However, this information is most likely found in a very formal and it is not so accessible for discussion way. We provide a community website where people can connect and talk to one another about their favorite art-related topics, keeping everything organized and open to everyone.
 
 The website will have an intuitive and appealing design. When authenticated, each user will be able to write news’ posts, opinion articles, and reviews on topics of their choice with the corresponding tags and categories to be easily found. It will be possible to interact with others’ posts by adding and rating comments, liking/disliking, sharing, and saving the posts to be viewed later. When coming across any fake information or hate speech, users will also have the option to report it. Additionally, users can follow each other and receive notifications whenever that user posts something new. Readers can perform advanced searches using text and filter posts by criteria such as topic, category, date, popularity, or author, for instance, people they follow. Finally, each user will define a set of topics they are interested in, which can be changed at any time and will be used to enhance their experience on the website.
 
@@ -16,7 +16,7 @@ The website complies with five user roles: system manager, moderator, author, au
 
 AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
-The goal of this artefact is to specify the system's actors, user stories and other project requirements.
+The goal of this artifact is to specify the system's actors, user stories and other project requirements.
 
 ### 1. Actors
 
@@ -62,8 +62,8 @@ Table 2: User's user stories
 | ---------- | ---- | -------- | ----------- |
 | US101 | Sign In | High | As a visitor, I want to authenticate into the system, so that I can access privileged information. |
 | US102 | Sign Up | High | As a visitor, I want to register myself into the system, so that I can authenticate myself into the system. |
-| US103 | Sign In using external API | Low | As a visitor, I want to authenticate into the system using an external account, so that I can access privileged information. |
-| US104 | Sign Up using external API | Low | As a visitor, I want to register myself into the system using an external account, so that I can authenticate myself into the system. |
+| US103 | Sign In using Google API | Low | As a visitor, I want to authenticate into the system using a Google account, so that I can access privileged information. |
+| US104 | Sign Up using Google API | Low | As a visitor, I want to register myself into the system using a Google account, so that I can authenticate myself into the system. |
 | US105 | Recover password | Low | As a visitor, I want to be able to recover my password, so that I can sign-in. |
 
 Table 3: Visitor's user stories
@@ -78,21 +78,20 @@ Table 3: Visitor's user stories
 | US203 | View profile | High | As an authenticated user, I want to view my profile, so that I can see what other users see when visiting my profile. |
 | US204 | Follow user | High | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
 | US205 | Unfollow user | High | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
-| US206 | Report profile | Medium | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
-| US207 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
-| US208 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
-| US209 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
-| US210 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
-| US211 | Personalized Homepage | Medium | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
-| US212 | Update interests | Medium | As an authenticated user, I want to be able to change the interests I specified when creating my account, so that my homepage always matches my taste. |
-| US213 | Favorite posts | Medium | As an authenticated user, I want to be able to favorite interesting publications in a section of my profile, so that I can easily access them later on. |
-| US214 | Remove stored posts | Medium | As an authenticated user, I want to remove posts from my “saved posts” section on my profile, so they are no longer saved. |
-| US215 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
-| US216 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
-| US217 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
-| US218 | Notification on publication | Medium | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
-| US219 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
-| US220 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
+| US206 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
+| US207 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
+| US208 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
+| US209 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
+| US210 | Personalized Homepage | Medium | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
+| US211 | Follow tag | Medium | As an authenticated user, I want to be able to follow a tag, so that my homepage always matches my taste. |
+| US212 | Save post | Medium | As an authenticated user, I want to be able to save an interesting publication in a section of my profile, so that I can easily access them later on. |
+| US213 | Remove saved post | Medium | As an authenticated user, I want to remove a post from my “saved posts” section on my profile, so they are no longer saved. |
+| US214 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
+| US215 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
+| US216 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
+| US217 | Notification on publication | Low | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
+| US218 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
+| US219 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
 
 Table 5: Authenticated's user stories
 
@@ -123,7 +122,6 @@ Table 4: Author's user stories
 | US403 | Filter reports | Medium | As a moderator, I want to filter reports by "unassigned"/"assigned to me", so that I can decide on what reports to work. |  
 | US404 | Ban posts | Medium | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |  
 | US405 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |  
-| US406 | Ban user | Medium | As a moderator, I want to ban the user, so that the user can no longer authenticate on this website or create a new profile with the banned email. |  
 
 
 Table 6: Moderator's user stories
