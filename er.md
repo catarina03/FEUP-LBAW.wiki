@@ -182,7 +182,7 @@ Table 10: System's restrictions
 ## A3: User Interface Prototype
 
 > Brief presentation of the product.
-> Brief presentation of the artefact goals.
+> Brief presentation of the artifact goals.
 
 ### 1. Interface and common features
 
@@ -215,8 +215,11 @@ Table 10: System's restrictions
 
 Changes made to the first submission:
 
-1. ...
-2. ...
+1. Changed "Update Interests" User Story to "Follow Tag"
+2. Deleted "Report Profile" User Story.
+3. Changed "Favorite Post" User Story to "Save Post"
+4. Changed "Remove Favorite Post" User Story to "Remove Saved Post"
+5. Specified Google API instead of "External API"
 
 ---
 
