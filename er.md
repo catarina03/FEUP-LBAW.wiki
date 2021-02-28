@@ -215,11 +215,7 @@ Table 10: System's restrictions
 
 Changes made to the first submission:
 
-1. Changed "Update Interests" User Story to "Follow Tag"
-2. Deleted "Report Profile" User Story.
-3. Changed "Favorite Post" User Story to "Save Post"
-4. Changed "Remove Favorite Post" User Story to "Remove Saved Post"
-5. Specified Google API instead of "External API"
+1. ...
 
 ---
 
