@@ -77,7 +77,7 @@ Table 3: Visitor's user stories
 | US202 | Edit profile | High | As an authenticated user, I want to edit my profile, so that I can update my account information. |
 | US203 | View profile | High | As an authenticated user, I want to view my profile, so that I can see what other users see when visiting my profile. |
 | US204 | Report profile | Medium | As an authenticated user, I want to report a profile, so that it no longer produces offensive content. |
-| US305 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
+| US205 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
 | US206 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
 | US207 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
 | US208 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
