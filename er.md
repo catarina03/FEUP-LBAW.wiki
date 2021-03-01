@@ -119,7 +119,7 @@ Table 4: Author's user stories
 | ---------- | ---- | -------- | ----------- |  
 | US401 | Dashboard | High | As a moderator, I want to be able to access a Dashboard with reported content, so that I can keep track of all reported content. |  
 | US402 | Assign report | Medium | As a moderator, I want to be able to assign myself to a report, so that other moderators don't work on the same reported post as me. |  
-| US403 | Filter reports | Medium | As a moderator, I want to filter reports by "unassigned"/"assigned to me", so that I can decide on what reports to work. |  
+| US403 | Filter reports | Medium | As a moderator, I want to filter reports, so that I can decide on what reports to work. |  
 | US404 | Ban posts | Medium | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |  
 | US405 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |  
 
@@ -181,8 +181,9 @@ Table 10: System's restrictions
 
 ## A3: User Interface Prototype
 
-> Brief presentation of the product.
-> Brief presentation of the artifact goals.
+AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
+
+This artifact aims to identify and describe the user requirements, show the main interactions with the system and preview a draft of the user interface. It consists of 3 sections: an overview of the interface elements and the common features to all pages, a sitemap and the main interaction with the system organized as wire flows.
 
 ### 1. Interface and common features
 
@@ -190,9 +191,11 @@ Table 10: System's restrictions
 
 ### 2. Sitemap
 
-> Sitemap presenting the overall structure of the web application.
-> Each screen must be identified in the sitemap.
-> Multiple pages of the same screen (e.g. student profile in SIGARRA) are presented as page stacks.
+Figure 2 portrays a sitemap, which is a visual representation of the relationship between the pages of a website that shows how all the information fits together.
+
+![sitemap](uploads/f0016bf4f856c5b677088c6fc1394b9e/sitemap.png)
+
+Figure 2: Sitemap
 
 ### 3. Storyboards
 
