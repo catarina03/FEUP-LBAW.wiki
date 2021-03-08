@@ -187,15 +187,39 @@ This artifact aims to identify and describe the user requirements, show the main
 
 ### 1. Interface and common features
 
-> Screenshots highlighting the main elements of the interface, for desktop and mobile.
+AltArt is a web application developed using HTML, CSS and JavaScript. The user interface also used the Bootstrap framework.
+
+![homepage](uploads/5da39b7a8c9db15da9868fbf908288db/homepage.png)
+Figure 1: Homepage desktop
+
+![homepage_mobile](uploads/e39dc87db0f39556b0bab4a85e4fc673/homepage_mobile.png)
+
+Figure 2: Homepage mobile
+
+
+
+![common_features](uploads/bd0f122722e9b6a8a12f71777d5ac98f/common_features.png)
+Figure 3: Homepage with common features signaled
+
+The homepage contains the common elements throughout the web application:
+
+1. Logo
+ 
+2. Navbar
+
+3. Content
+
+4. Aside Menu
+
+5. Search and filter mechanisms 
 
 ### 2. Sitemap
 
-Figure 2 portrays a sitemap, which is a visual representation of the relationship between the pages of a website that shows how all the information fits together.
+Figure 4 portrays a sitemap, which is a visual representation of the relationship between the pages of a website that shows how all the information fits together.
 
-![sitemap](uploads/f0016bf4f856c5b677088c6fc1394b9e/sitemap.png)
+![sitemap](uploads/9cb16e8c9ced56f32b23a707b0271938/sitemap.png)
 
-Figure 2: Sitemap
+Figure 4: Sitemap
 
 ### 3. Storyboards
 
@@ -205,14 +229,165 @@ Figure 2: Sitemap
 ### 4. Interfaces
 
 > Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
+* [UI01: HomePage](#UI01-Homepage)
 
-#### UI01: Home
+* [UI02: Advanced Search](#UI02-Advanced-Search)
 
-#### UI02: About
+* [UI03: Category Page](#UI03-Category-Page)
 
-#### 4. Hand-made materials
+* [UI04: Manage Users](#UI04-Manage-User)
 
-> Include digitization of the hand-made materials, particularly the wireflows.
+* [UI05: Moderator Dashboard](#UI05-Moderator-Dashboard)
+
+* [UI06: User's Profile](#UI06-User's-Profile)
+
+* [UI07: My profile](#UI07-My-Profile)
+
+* [UI08: Settings](#UI08-Settings)
+
+* [UI09: Login](#UI09-Login)
+
+* [UI10: Register](#UI10-Register)
+
+* [UI11: About Us](#UI11-About-us)
+
+* [UI12: FAQ](#UI12-FAQ)
+
+* [UI13: Support page](#UI13-Support-page)
+
+* [UI14: Post page](#UI14-Post-page)
+
+* [UI15: Create post](#UI15-Create-post)
+
+* [UI16: Edit post](#UI16-Edit-post)
+
+
+#### UI01: HomePage
+ 
+This is the page that displays all posts, where all posts appear in an infinite scroll and the user can search and filter them.
+
+* add image of homepage
+
+Figura XX: Homepage 
+
+#### UI02: Advanced Search
+
+This is the page where the user can do an advanced search and filter the posts.
+
+* add image of advance search
+
+Figura XX: Advanced Search
+
+#### UI03: Category Page
+
+A page only containing post of a certain category of the website posts.
+
+* add image of category page
+
+Figura XX: Category Page 
+
+
+#### UI04: Manage Users
+
+This is the page where the system manager can add or remove the moderator role to the users.
+
+* add image of system manager 
+
+Figura XX: Manage Users
+
+#### UI05: Moderator Dashboard
+
+This is the page that contains the reports made, either on posts or comments. Moderators can assign reports to them and act on the reports that are assigned to them.
+
+* add image of moderator dashboard
+
+Figura XX: Moderator Dashboard
+
+#### UI06: User's Profile
+
+On this page, the user can see other user's profile, like their info and bio and posts, can also follow/unfollow, block/unblock them.
+
+* add image of user's profile 
+
+Figura XX: User's Profile
+
+#### UI07: My profile
+
+This page represents the user profile, where they can edit their information, see the posts saved by them and the posts they made.
+
+* add image of my profile
+
+Figura XX: My profile
+
+#### UI08: Settings
+
+This is the page where the user can edit their account, add/update their social media and set their preferences.
+
+* add image of users settings
+
+Figura XX: Settings
+
+#### UI09: Login
+
+The page where the user can authenticate themself into the system.
+
+Figura XX: Login
+
+#### UI10: Register
+
+The page where the user can create an account and register themself in the website.
+
+* add image of register
+
+Figura XX: Register 
+
+#### UI11: About Us
+
+The page where the user can find the aim of the website, the website rules and the team.
+
+* add image of about us 
+
+Figura XX: About Us
+
+#### UI12: FAQ
+
+On this page the most common questions.
+
+* add image of faq
+
+Figura XX: FAQ
+
+#### UI13: Support page
+
+The page where the user can report any problem that has experienced with the website.
+
+* add image of support page 
+
+Figura XX: Support page
+
+#### UI14: Post page
+
+The page contains the full post content and its comments.
+
+* add image of post page
+
+Figura XX: Post page
+
+#### UI15: Create post
+
+The page where the user can create their own post.
+
+* add image of create post
+
+Figura XX: Creare post
+
+#### UI16: Edit post
+
+The page where the user can edit their own post.
+
+* add image of edit post 
+
+Figura XX: Edit post          
 
 ### Revision history
 
