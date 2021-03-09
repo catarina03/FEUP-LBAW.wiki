@@ -4,8 +4,8 @@
 # Project Components
 * [ER: Requirements Specification](../er)
 * [EBD: Database Specification](../ebd)
-* [EAP: Architecture Specification and Prototype]()
-* [PA: Product and Presentation]()
+* [EAP: Architecture Specification and Prototype](../eap)
+* [PA: Product and Presentation](../pa)
 
 # Artefacts Checklist
 
