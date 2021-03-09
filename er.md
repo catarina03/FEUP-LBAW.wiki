@@ -281,6 +281,8 @@ Invision sketchs can be found at: https://projects.invisionapp.com/freehand/docu
 
 * [UI16: Edit post](#UI16-Edit-post)
 
+* [UI17: Edit post](#UI17-My-post)
+
 
 #### UI01: HomePage
  
@@ -401,7 +403,9 @@ Figura 22: Support page
 
 The page contains the full post content and its comments.
 
-* add image of post page
+![post_desktop](uploads/3c1aeeb8651eb16abe01a835894f6793/post_desktop.png)
+
+![post_mobile](uploads/eb8f58448ab643496ab5fc044d247a8d/post_mobile.png)
 
 Figura 23: Post page
 
@@ -409,7 +413,9 @@ Figura 23: Post page
 
 The page where the user can create their own post.
 
-* add image of create post
+![create_post_desktop](uploads/77f16fe3f3cc99b00db6cce2886b4072/create_post_desktop.png)
+
+![create_post_mobile](uploads/9439687fa6eddca4562629865c228a09/create_post_mobile.png)
 
 Figura 24: Creare post
 
@@ -417,10 +423,22 @@ Figura 24: Creare post
 
 The page where the user can edit their own post.
 
-* add image of edit post 
+![edit_post_desktop](uploads/ae0b3b28bd38b0c5337015b62d2704c5/edit_post_desktop.png)
+
+![edit_post_mobile](uploads/989fe7a1068f0cd9e6077252b4c657ad/edit_post_mobile.png)
 
 Figura 25: Edit post          
 
+
+#### UI17: My post
+
+The page where the user can see their post.
+
+![my_post_desktop](uploads/6dd81f52d9727bc0108d81e4b0affd99/my_post_desktop.png)
+
+![my_post_mobile](uploads/170bf737404d3b08436553241353eaa0/my_post_mobile.png)
+
+Figura 26: My post       
 
 ### Revision history
 
