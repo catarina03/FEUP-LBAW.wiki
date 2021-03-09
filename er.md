@@ -1,4 +1,4 @@
-# ER: Requirements Specification Component
+![Diagram_2021-03-09_11-35-06](uploads/be03b1ae5df63a001a207ad0fe870e17/Diagram_2021-03-09_11-35-06.png)# ER: Requirements Specification Component
 
 > Project vision
 
