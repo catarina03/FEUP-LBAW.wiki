@@ -1,4 +1,4 @@
-![Diagram_2021-03-09_11-35-06](uploads/be03b1ae5df63a001a207ad0fe870e17/Diagram_2021-03-09_11-35-06.png)# ER: Requirements Specification Component
+# ER: Requirements Specification Component
 
 > Project vision
 
@@ -22,7 +22,7 @@ The goal of this artifact is to specify the system's actors, user stories and ot
 
 For the AltArt system, the actors are represented in Figure 1 and described in Table 1.
 
-![actors_diagram](uploads/40b3c4f5bf8af843b5c7e0e9a5ce18d8/actors_diagram2.png)
+![actors_diagram](uploads/be03b1ae5df63a001a207ad0fe870e17/Diagram_2021-03-09_11-35-06.png)
 
 Figure 1: System's actors
 
