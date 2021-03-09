@@ -421,6 +421,7 @@ The page where the user can edit their own post.
 
 Figura 25: Edit post          
 
+
 ### Revision history
 
 Changes made to the first submission:
