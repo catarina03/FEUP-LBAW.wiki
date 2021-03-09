@@ -320,7 +320,9 @@ Figura 12: Category Page
 
 This is the page where the system manager can add or remove the moderator role to the users.
 
-* add image of system manager 
+![system_manager_desktop](uploads/fcbb9b9043d8cdc8523e4af1661ab9fb/system_manager_desktop.png)
+
+![system_manager_mobile](uploads/4a83f20ca2f861aabe0d01a85892853d/system_manager_mobile.png)
 
 Figura 13: Manage Users
 
