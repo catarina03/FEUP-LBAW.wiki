@@ -266,7 +266,9 @@ Figure 4: Sitemap
  
 This is the page that displays all posts, where all posts appear in an infinite scroll and the user can search and filter them.
 
-* add image of homepage
+![homepage](uploads/b336d53a91de8e06260533f586c37a10/homepage.png)
+
+![homepage_mobile](uploads/843a42ce4190d05feb7b3f4f89dd53cf/homepage_mobile.png)
 
 Figura XX: Homepage 
 
@@ -274,7 +276,9 @@ Figura XX: Homepage
 
 This is the page where the user can do an advanced search and filter the posts.
 
-* add image of advance search
+![advanced_search_desktop](uploads/a0dbd7444429ec43a008ac8b3c07b99b/advanced_search_desktop.png)
+
+![advanced_search_mobile](uploads/311a6ee1a35109310f80f46aed268a28/advanced_search_mobile.png)
 
 Figura XX: Advanced Search
 
@@ -307,7 +311,9 @@ Figura XX: Moderator Dashboard
 
 On this page, the user can see other user's profile, like their info and bio and posts, can also follow/unfollow, block/unblock them.
 
-* add image of user's profile 
+![userprofile_desktop](uploads/dc63807070a7303e265d6b50b22f8c61/userprofile_desktop.png)
+
+![userprofile_mobile](uploads/0ea429d8b81e8f9f8a7ef59a6686730e/userprofile_mobile.png)
 
 Figura XX: User's Profile
 
@@ -315,7 +321,9 @@ Figura XX: User's Profile
 
 This page represents the user profile, where they can edit their information, see the posts saved by them and the posts they made.
 
-* add image of my profile
+![my_profile_desktop](uploads/d3421ccafbcc2f3f4120017b57825590/my_profile_desktop.png)
+
+![my_profile_mobile](uploads/8fdbbbef1e2142c28c0cc90099c862f3/my_profile_mobile.png)
 
 Figura XX: My profile
 
@@ -323,7 +331,9 @@ Figura XX: My profile
 
 This is the page where the user can edit their account, add/update their social media and set their preferences.
 
-* add image of users settings
+![settings_desktop](uploads/7fcd1d23c4d6a0e1d22c5e3ec8ac56b0/settings_desktop.png)
+
+![settings_mobile](uploads/c32a147d7a43ca7fb47c346319213683/settings_mobile.png)
 
 Figura XX: Settings
 
