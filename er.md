@@ -223,9 +223,6 @@ Figure 4: Sitemap
 
 ### 3. Storyboards
 
-> Storyboards for the main use cases of the system.
-> Do not include trivial use cases.
-
 ![wireflow_1](uploads/bf417d46b10790f517dba6d528d5374a/wireflow_1.png)
 
 Figure 5: Website homepage storyboard
@@ -245,6 +242,9 @@ Figure 8: Website authentication storyboard
 ![wireflow_5](uploads/0f548c3efdf5b9ce59110f721797aba4/wireflow_5.png)
 
 Figure 9: Website advance search storyboard
+
+Invision sketchs can be found at: https://projects.invisionapp.com/freehand/document/rcowiK46S
+
 
 ### 4. Interfaces
 
