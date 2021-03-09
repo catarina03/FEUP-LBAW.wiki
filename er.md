@@ -380,7 +380,9 @@ Figura 19: Register
 
 The page where the user can find the aim of the website, the website rules and the team.
 
-* add image of about us 
+![about_desktop](uploads/18736f3ff4ffab5b7ea186f31f241151/about_desktop.png)
+
+![about_mobile](uploads/af84da2e7cbdb75d82690fa552bd25f1/about_mobile.png)
 
 Figura 20: About Us
 
