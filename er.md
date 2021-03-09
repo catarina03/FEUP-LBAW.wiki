@@ -197,9 +197,9 @@ Figure 1: Homepage desktop
 Figure 2: Homepage mobile
 
 
-
-![common_features](uploads/bd0f122722e9b6a8a12f71777d5ac98f/common_features.png)
+![homepage_elements](uploads/5c8e7576036f7d2c9a87c25bdd546c74/homepage_elements.png)
 Figure 3: Homepage with common features signaled
+
 
 The homepage contains the common elements throughout the web application:
 
@@ -212,6 +212,8 @@ The homepage contains the common elements throughout the web application:
 4. Aside Menu
 
 5. Search and filter mechanisms 
+
+6. Footer
 
 ### 2. Sitemap
 
