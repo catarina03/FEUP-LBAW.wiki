@@ -328,7 +328,9 @@ Figura 13: Manage Users
 
 This is the page that contains the reports made, either on posts or comments. Moderators can assign reports to them and act on the reports that are assigned to them.
 
-* add image of moderator dashboard
+![moderator_dashboard_desktop](uploads/4070a7d78e742584e96f98396a512e32/moderator_dashboard_desktop.png)
+
+![moderator_dashboard_mobile](uploads/50efb3d248608d4c25368674db852db1/moderator_dashboard_mobile.png)
 
 Figura 14: Moderator Dashboard
 
