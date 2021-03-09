@@ -226,6 +226,26 @@ Figure 4: Sitemap
 > Storyboards for the main use cases of the system.
 > Do not include trivial use cases.
 
+![wireflow_1](uploads/bf417d46b10790f517dba6d528d5374a/wireflow_1.png)
+
+Figure 5: Website homepage storyboard
+
+![wireflow_2](uploads/e2da0af442526b2a28666763af69c32f/wireflow_2.png)
+
+Figure 6: Website authenticated user storyboard
+
+![wireflow_3](uploads/ee1626360b84565f2c74a15c179b729f/wireflow_3.png)
+
+Figure 7: Website moderator storyboard
+
+![wireflow_4](uploads/9ade8afe7bb2644a556b70f3d7bd8dd2/wireflow_4.png)
+
+Figure 8: Website authentication storyboard
+
+![wireflow_5](uploads/0f548c3efdf5b9ce59110f721797aba4/wireflow_5.png)
+
+Figure 9: Website advance search storyboard
+
 ### 4. Interfaces
 
 > Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
@@ -270,7 +290,7 @@ This is the page that displays all posts, where all posts appear in an infinite 
 
 ![homepage_mobile](uploads/843a42ce4190d05feb7b3f4f89dd53cf/homepage_mobile.png)
 
-Figura XX: Homepage 
+Figura 10: Homepage 
 
 #### UI02: Advanced Search
 
@@ -280,7 +300,7 @@ This is the page where the user can do an advanced search and filter the posts.
 
 ![advanced_search_mobile](uploads/311a6ee1a35109310f80f46aed268a28/advanced_search_mobile.png)
 
-Figura XX: Advanced Search
+Figura 11: Advanced Search
 
 #### UI03: Category Page
 
@@ -288,7 +308,7 @@ A page only containing post of a certain category of the website posts.
 
 * add image of category page
 
-Figura XX: Category Page 
+Figura 12: Category Page 
 
 
 #### UI04: Manage Users
@@ -297,7 +317,7 @@ This is the page where the system manager can add or remove the moderator role t
 
 * add image of system manager 
 
-Figura XX: Manage Users
+Figura 13: Manage Users
 
 #### UI05: Moderator Dashboard
 
@@ -305,7 +325,7 @@ This is the page that contains the reports made, either on posts or comments. Mo
 
 * add image of moderator dashboard
 
-Figura XX: Moderator Dashboard
+Figura 14: Moderator Dashboard
 
 #### UI06: User's Profile
 
@@ -315,7 +335,7 @@ On this page, the user can see other user's profile, like their info and bio and
 
 ![userprofile_mobile](uploads/0ea429d8b81e8f9f8a7ef59a6686730e/userprofile_mobile.png)
 
-Figura XX: User's Profile
+Figura 15: User's Profile
 
 #### UI07: My profile
 
@@ -325,7 +345,7 @@ This page represents the user profile, where they can edit their information, se
 
 ![my_profile_mobile](uploads/8fdbbbef1e2142c28c0cc90099c862f3/my_profile_mobile.png)
 
-Figura XX: My profile
+Figura 16: My profile
 
 #### UI08: Settings
 
@@ -335,13 +355,13 @@ This is the page where the user can edit their account, add/update their social 
 
 ![settings_mobile](uploads/c32a147d7a43ca7fb47c346319213683/settings_mobile.png)
 
-Figura XX: Settings
+Figura 17: Settings
 
 #### UI09: Login
 
 The page where the user can authenticate themself into the system.
 
-Figura XX: Login
+Figura 18: Login
 
 #### UI10: Register
 
@@ -349,7 +369,7 @@ The page where the user can create an account and register themself in the websi
 
 * add image of register
 
-Figura XX: Register 
+Figura 19: Register 
 
 #### UI11: About Us
 
@@ -357,7 +377,7 @@ The page where the user can find the aim of the website, the website rules and t
 
 * add image of about us 
 
-Figura XX: About Us
+Figura 20: About Us
 
 #### UI12: FAQ
 
@@ -365,7 +385,7 @@ On this page the most common questions.
 
 * add image of faq
 
-Figura XX: FAQ
+Figura 21: FAQ
 
 #### UI13: Support page
 
@@ -373,7 +393,7 @@ The page where the user can report any problem that has experienced with the web
 
 * add image of support page 
 
-Figura XX: Support page
+Figura 22: Support page
 
 #### UI14: Post page
 
@@ -381,7 +401,7 @@ The page contains the full post content and its comments.
 
 * add image of post page
 
-Figura XX: Post page
+Figura 23: Post page
 
 #### UI15: Create post
 
@@ -389,7 +409,7 @@ The page where the user can create their own post.
 
 * add image of create post
 
-Figura XX: Creare post
+Figura 24: Creare post
 
 #### UI16: Edit post
 
@@ -397,7 +417,7 @@ The page where the user can edit their own post.
 
 * add image of edit post 
 
-Figura XX: Edit post          
+Figura 25: Edit post          
 
 ### Revision history
 
