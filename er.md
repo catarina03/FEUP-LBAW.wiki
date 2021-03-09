@@ -249,6 +249,7 @@ Invision sketchs can be found at: https://projects.invisionapp.com/freehand/docu
 ### 4. Interfaces
 
 > Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
+
 * [UI01: HomePage](#UI01-Homepage)
 
 * [UI02: Advanced Search](#UI02-Advanced-Search)
@@ -387,7 +388,9 @@ Figura 20: About Us
 
 On this page the most common questions.
 
-* add image of faq
+![faq_desktop](uploads/1cbdd5baee44fc168b454e910d4268bf/faq_desktop.png)
+
+![faq_mobile](uploads/d73ca6edd6790ff7bb723bd07b36f4d4/faq_mobile.png)
 
 Figura 21: FAQ
 
@@ -395,7 +398,9 @@ Figura 21: FAQ
 
 The page where the user can report any problem that has experienced with the website.
 
-* add image of support page 
+![support_desktop](uploads/95e621074c83df0f9003d3ebfc27d281/support_desktop.png)
+
+![support_mobile](uploads/e50e44e1c24d6f2c11fe1bc997928aaf/support_mobile.png)
 
 Figura 22: Support page
 
