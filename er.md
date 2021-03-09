@@ -50,7 +50,7 @@ For the AltArt system, consider the user stories that are presented in the follo
 | US002 | Search by text | High | As a user, I want to search for specific words on a search bar, so that I can easily find the information I need. |  
 | US003 | Filter Posts | High | As a user, I want to filter the posts on a filter bar, so that I can easily find the type of posts that I am interested in.|  
 | US004 | Read Post | High | As a user, I want to read a post, so I can see its detailed information. |
-| US005 | Support Page | Low | As a user, I want to be able to access the support page, so that I can contact fill a form specifying the support that I need.  |  
+| US005 | Support Page | Low | As a user, I want to be able to access the support page, so that I can fill a form specifying the support that I need.  |  
 | US006 | About Page | Low | As a user, I want to access an information page, so that I can see the description of the website.|  
 | US007 | FAQ Page | Low | As a user, I want to access the FAQ, so that I can see Frequently Asked Questions.|  
 
