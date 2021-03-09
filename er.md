@@ -198,6 +198,7 @@ Figure 2: Homepage mobile
 
 
 ![homepage_elements](uploads/5c8e7576036f7d2c9a87c25bdd546c74/homepage_elements.png)
+
 Figure 3: Homepage with common features signaled
 
 
@@ -284,7 +285,7 @@ Invision sketchs can be found at: https://projects.invisionapp.com/freehand/docu
 
 * [UI16: Edit post](#UI16-Edit-post)
 
-* [UI17: Edit post](#UI17-My-post)
+* [UI17: My post](#UI17-My-post)
 
 
 #### UI01: HomePage
@@ -295,7 +296,7 @@ This is the page that displays all posts, where all posts appear in an infinite 
 
 ![homepage_mobile](uploads/843a42ce4190d05feb7b3f4f89dd53cf/homepage_mobile.png)
 
-Figura 10: Homepage 
+Figura 10: Homepage() 
 
 #### UI02: Advanced Search
 
@@ -305,7 +306,7 @@ This is the page where the user can do an advanced search and filter the posts.
 
 ![advanced_search_mobile](uploads/311a6ee1a35109310f80f46aed268a28/advanced_search_mobile.png)
 
-Figura 11: Advanced Search
+Figura 11: ![Advanced Search]()
 
 #### UI03: Category Page
 
@@ -315,7 +316,7 @@ A page only containing post of a certain category of the website posts.
 
 ![category_mobile](uploads/a5306c666477c2f9aad3990958f01a8f/category_mobile.png)
 
-Figura 12: Category Page 
+Figura 12: ![Category Page]() 
 
 
 #### UI04: Manage Users
@@ -326,7 +327,7 @@ This is the page where the system manager can add or remove the moderator role t
 
 ![system_manager_mobile](uploads/4a83f20ca2f861aabe0d01a85892853d/system_manager_mobile.png)
 
-Figura 13: Manage Users
+Figura 13: ![Manage Users]()
 
 #### UI05: Moderator Dashboard
 
@@ -336,7 +337,7 @@ This is the page that contains the reports made, either on posts or comments. Mo
 
 ![moderator_dashboard_mobile](uploads/50efb3d248608d4c25368674db852db1/moderator_dashboard_mobile.png)
 
-Figura 14: Moderator Dashboard
+Figura 14: ![Moderator Dashboard]()
 
 #### UI06: User's Profile
 
@@ -346,7 +347,7 @@ On this page, the user can see other user's profile, like their info and bio and
 
 ![userprofile_mobile](uploads/0ea429d8b81e8f9f8a7ef59a6686730e/userprofile_mobile.png)
 
-Figura 15: User's Profile
+Figura 15: ![User's Profile]()
 
 #### UI07: My profile
 
@@ -356,7 +357,7 @@ This page represents the user profile, where they can edit their information, se
 
 ![my_profile_mobile](uploads/8fdbbbef1e2142c28c0cc90099c862f3/my_profile_mobile.png)
 
-Figura 16: My profile
+Figura 16: ![My profile]()
 
 #### UI08: Settings
 
@@ -366,13 +367,15 @@ This is the page where the user can edit their account, add/update their social 
 
 ![settings_mobile](uploads/c32a147d7a43ca7fb47c346319213683/settings_mobile.png)
 
-Figura 17: Settings
+Figura 17: ![Settings]()
 
 #### UI09: Login
 
 The page where the user can authenticate themself into the system.
 
-Figura 18: Login
+* add image of login
+
+Figura 18: ![Login]()
 
 #### UI10: Register
 
@@ -380,7 +383,7 @@ The page where the user can create an account and register themself in the websi
 
 * add image of register
 
-Figura 19: Register 
+Figura 19: ![Register]()
 
 #### UI11: About Us
 
@@ -390,7 +393,7 @@ The page where the user can find the aim of the website, the website rules and t
 
 ![about_mobile](uploads/af84da2e7cbdb75d82690fa552bd25f1/about_mobile.png)
 
-Figura 20: About Us
+Figura 20: ![About Us]()
 
 #### UI12: FAQ
 
@@ -400,7 +403,7 @@ On this page the most common questions.
 
 ![faq_mobile](uploads/d73ca6edd6790ff7bb723bd07b36f4d4/faq_mobile.png)
 
-Figura 21: FAQ
+Figura 21: ![FAQ]()
 
 #### UI13: Support page
 
@@ -410,7 +413,7 @@ The page where the user can report any problem that has experienced with the web
 
 ![support_mobile](uploads/e50e44e1c24d6f2c11fe1bc997928aaf/support_mobile.png)
 
-Figura 22: Support page
+Figura 22: ![Support page]()
 
 #### UI14: Post page
 
@@ -420,7 +423,7 @@ The page contains the full post content and its comments.
 
 ![post_mobile](uploads/eb8f58448ab643496ab5fc044d247a8d/post_mobile.png)
 
-Figura 23: Post page
+Figura 23: ![Post page]()
 
 #### UI15: Create post
 
@@ -430,7 +433,7 @@ The page where the user can create their own post.
 
 ![create_post_mobile](uploads/9439687fa6eddca4562629865c228a09/create_post_mobile.png)
 
-Figura 24: Creare post
+Figura 24: ![Create post]()
 
 #### UI16: Edit post
 
@@ -440,7 +443,7 @@ The page where the user can edit their own post.
 
 ![edit_post_mobile](uploads/989fe7a1068f0cd9e6077252b4c657ad/edit_post_mobile.png)
 
-Figura 25: Edit post          
+Figura 25: ![Edit post]()          
 
 
 #### UI17: My post
@@ -451,7 +454,7 @@ The page where the user can see their post.
 
 ![my_post_mobile](uploads/170bf737404d3b08436553241353eaa0/my_post_mobile.png)
 
-Figura 26: My post       
+Figura 26: ![My post]()       
 
 ### Revision history
 
