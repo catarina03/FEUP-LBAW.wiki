@@ -306,7 +306,9 @@ Figura 11: Advanced Search
 
 A page only containing post of a certain category of the website posts.
 
-* add image of category page
+![category_desktop](uploads/66f53d096ed2df74d90aeefde28da568/category_desktop.png)
+
+![category_mobile](uploads/a5306c666477c2f9aad3990958f01a8f/category_mobile.png)
 
 Figura 12: Category Page 
 
