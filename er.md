@@ -189,15 +189,16 @@ This artifact aims to identify and describe the user requirements, show the main
 
 AltArt is a web application developed using HTML, CSS and JavaScript. The user interface also used the Bootstrap framework.
 
-![homepage](uploads/5da39b7a8c9db15da9868fbf908288db/homepage.png)
+![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png)
+
 Figure 1: Homepage desktop
 
-![homepage_mobile](uploads/e39dc87db0f39556b0bab4a85e4fc673/homepage_mobile.png)
+![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)
 
 Figure 2: Homepage mobile
 
 
-![homepage_elements](uploads/5c8e7576036f7d2c9a87c25bdd546c74/homepage_elements.png)
+![homepage_desktop_sections](uploads/4317d24f3a38462c084ca33d96a0bce9/homepage_desktop_sections.png)
 
 Figure 3: Homepage with common features signaled
 
@@ -212,7 +213,7 @@ The homepage contains the common elements throughout the web application:
 
 4. Aside Menu
 
-5. Search and filter mechanisms 
+5. Search and Filter Menu 
 
 6. Footer
 
@@ -292,9 +293,9 @@ Invision sketchs can be found at: https://projects.invisionapp.com/freehand/docu
  
 This is the page that displays all posts, where all posts appear in an infinite scroll and the user can search and filter them.
 
-![homepage](uploads/b336d53a91de8e06260533f586c37a10/homepage.png)
+![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png)
 
-![homepage_mobile](uploads/843a42ce4190d05feb7b3f4f89dd53cf/homepage_mobile.png)
+![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)
 
 Figura 10: [Homepage](http://lbaw2123-piu.lbaw-prod.fe.up.pt/) 
 
