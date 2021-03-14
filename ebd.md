@@ -4,12 +4,16 @@
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artefact goals.
+AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
+
+The goal of this artifact is to identify and describe the entities of our domain and relationships between them in a UML Class Diagram.
 
 ### 1. Class diagram
 
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
+
+Figure 1: UML Class Diagram for the representation of the entities and their attributes and the relationships between them
 
 ### 2. Additional Business Rules
  
