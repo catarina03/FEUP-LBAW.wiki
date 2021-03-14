@@ -189,11 +189,11 @@ This artifact aims to identify and describe the user requirements, show the main
 
 AltArt is a web application developed using HTML, CSS and JavaScript. The user interface also used the Bootstrap framework.
 
-| ![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png) | ![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)  |
+| ![homepage_desktop](uploads/68551af74308a9338d1026edac4fba93/homepage_desktop.png)| ![homepage_mobile](uploads/d25ad85bddab12b2f3fe011435ee0c5c/homepage_mobile.png)  |
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
-Figure 1: Homepage desktop
+Figure 1: Homepage 
 
 
 ![homepage_desktop_sections](uploads/4317d24f3a38462c084ca33d96a0bce9/homepage_desktop_sections.png)
@@ -245,7 +245,7 @@ Figure 7: Website authentication storyboard
 
 Figure 8: Website advance search storyboard
 
-Invision sketchs can be found at: https://projects.invisionapp.com/freehand/document/rcowiK46S
+Link to Invision project: https://projects.invisionapp.com/freehand/document/rcowiK46S
 
 
 ### 4. Interfaces
@@ -292,7 +292,7 @@ Invision sketchs can be found at: https://projects.invisionapp.com/freehand/docu
 This is the page that displays all posts, where all posts appear in an infinite scroll and the user can search and filter them.
 
 
-| ![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png) | ![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)  |
+| ![homepage_desktop](uploads/68551af74308a9338d1026edac4fba93/homepage_desktop.png)| ![homepage_mobile](uploads/d25ad85bddab12b2f3fe011435ee0c5c/homepage_mobile.png)  |
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
@@ -303,7 +303,7 @@ Figura 9: [Homepage](http://lbaw2123-piu.lbaw-prod.fe.up.pt/)
 
 This is the page where the user can do an advanced search and filter the posts.
 
-| ![advanced_search_desktop](uploads/a0dbd7444429ec43a008ac8b3c07b99b/advanced_search_desktop.png) | ![advanced_search_mobile](uploads/311a6ee1a35109310f80f46aed268a28/advanced_search_mobile.png)  |
+| ![advanced_search_desktop](uploads/f33ec7d7313066f6b518a1dd71ad465d/advanced_search_desktop.png) | ![advanced_search_mobile](uploads/df928f5cc613503cf586daf1f6f4880d/advanced_search_mobile.png)  |
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
@@ -313,7 +313,7 @@ Figura 10: [Advanced Search](http://lbaw2123-piu.lbaw-prod.fe.up.pt/advanced_sea
 
 A page only containing post of a certain category of the website posts.
 
-| ![category_desktop](uploads/27c5771bb0bfbb821795d87a7d00e9f9/category_desktop.png) | ![category_mobile](uploads/82be178a66d14c1a8ffaf2f67b055384/category_mobile.png)  |
+| ![category_desktop](uploads/36f2ba410af5cffa900b28ece624777d/category_desktop.png) | ![category_mobile](uploads/75348caae4c51aac174385ed3d62bedb/category_mobile.png)  |
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
@@ -344,9 +344,9 @@ Figura 13: [Moderator Dashboard](http://lbaw2123-piu.lbaw-prod.fe.up.pt/post_das
 
 On this page, the user can see other user's profile, like their info and bio and posts, can also follow/unfollow, block/unblock them.
 
-![userprofile_desktop](uploads/dc63807070a7303e265d6b50b22f8c61/userprofile_desktop.png)
-
-![userprofile_mobile](uploads/0ea429d8b81e8f9f8a7ef59a6686730e/userprofile_mobile.png)
+| ![usersprofile_desktop](uploads/cb54d18e098b6ce63e24d85b6e46e814/usersprofile_desktop.png) | ![usersprofile_mobile](uploads/f06cab2ddf5a8c3da7e045fc9e71d0a4/usersprofile_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
 Figura 14: [User's Profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/userprofile.php)
 
@@ -354,9 +354,9 @@ Figura 14: [User's Profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/userprofile.p
 
 This page represents the user profile, where they can edit their information, see the posts saved by them and the posts they made.
 
-![my_profile_desktop](uploads/d3421ccafbcc2f3f4120017b57825590/my_profile_desktop.png)
-
-![my_profile_mobile](uploads/8fdbbbef1e2142c28c0cc90099c862f3/my_profile_mobile.png)
+| ![myprofile_desktop](uploads/c580d24b26fc85a9a8de2c00870d4e8e/myprofile_desktop.png) | ![myprofile_mobile](uploads/bf512e5486cd89373d59168a9b30cee7/myprofile_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
 Figura 15: [My profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/myprofile.php)
 
@@ -374,19 +374,21 @@ Figura 16: [Settings](http://lbaw2123-piu.lbaw-prod.fe.up.pt/settings.php)
 
 The page where the user can authenticate themself into the system.
 
-| ![login_desktop](uploads/ffbc7ef72ec7c2d87ab44874a49d201d/login_desktop.png) | ![login_mobile](uploads/42984580eafa2eaf762e052272d9cbc8/login_mobile.png)  |
+| ![login_desktop](uploads/faaea855a2cf551d4c1e567fe7b043d6/login_desktop.png) | ![login_mobile](uploads/f89f00048785133ecdc499f4eb291610/login_mobile.png)  |
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
-Figura 17: [Login]()
+Figura 17: [Login](http://lbaw2123-piu.lbaw-prod.fe.up.pt/login.php)
 
 #### UI10: Register
 
 The page where the user can create an account and register themself in the website.
 
-* add image of register
+| ![register_desktop](uploads/e2363c72b2966a08502d36944211af47/register_desktop.png) | ![register_mobile](uploads/6650b45f37bafd6445abbe04ae4f1bfd/register_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile|
 
-Figura 18: [Register]()
+Figura 18: [Register](http://lbaw2123-piu.lbaw-prod.fe.up.pt/register.php)
 
 #### UI11: About Us
 
@@ -433,9 +435,9 @@ Figura 22: [Post page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/post.php)
 
 The page where the user can create their own post.
 
-![create_post_desktop](uploads/77f16fe3f3cc99b00db6cce2886b4072/create_post_desktop.png)
-
-![create_post_mobile](uploads/9439687fa6eddca4562629865c228a09/create_post_mobile.png)
+| ![createpost_desktop](uploads/c192120563a93d11a5dc37660e0edf12/createpost_desktop.png) | ![createpost_mobile](uploads/75713e2d76049787b04e27e917e43090/createpost_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
 Figura 23: [Create post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/createpost.php)
 
@@ -443,9 +445,9 @@ Figura 23: [Create post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/createpost.php)
 
 The page where the user can edit their own post.
 
-![edit_post_desktop](uploads/ae0b3b28bd38b0c5337015b62d2704c5/edit_post_desktop.png)
-
-![edit_post_mobile](uploads/989fe7a1068f0cd9e6077252b4c657ad/edit_post_mobile.png)
+| ![editpost_desktop](uploads/95b03e2562e284c4ec3cff7a2f7ea275/editpost_desktop.png) | ![editpost_mobile](uploads/ca668b19adf139b30c08d0f83ff983b1/editpost_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
 Figura 24: [Edit post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/editpost.php)          
 
