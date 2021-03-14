@@ -320,15 +320,15 @@ A page only containing post of a certain category of the website posts.
 Figura 11: [Category Page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/category_page.php) 
 
 
-#### UI04: Manage Users
+#### UI04: Manage Moderators
 
 This is the page where the system manager can add or remove the moderator role to the users.
 
-![system_manager_desktop](uploads/fcbb9b9043d8cdc8523e4af1661ab9fb/system_manager_desktop.png)
+| ![manage_moderators_desktop](uploads/2662e7d3d240bf0526876f4805e097b3/manage_moderators_desktop.png) | ![manage_moderators_mobile](uploads/a42e2141cdbb9a88d89f6b12fbaf18d7/manage_moderators_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-![system_manager_mobile](uploads/4a83f20ca2f861aabe0d01a85892853d/system_manager_mobile.png)
-
-Figura 12: [Manage Users](http://lbaw2123-piu.lbaw-prod.fe.up.pt/role_manager.php)
+Figura 12: [Manage Users](http://lbaw2123-piu.lbaw-prod.fe.up.pt/manage_moderators.php)
 
 #### UI05: Moderator Dashboard
 
