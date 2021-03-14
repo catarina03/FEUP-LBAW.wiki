@@ -189,18 +189,16 @@ This artifact aims to identify and describe the user requirements, show the main
 
 AltArt is a web application developed using HTML, CSS and JavaScript. The user interface also used the Bootstrap framework.
 
-![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png)
+| ![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png) | ![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
 Figure 1: Homepage desktop
-
-![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)
-
-Figure 2: Homepage mobile
 
 
 ![homepage_desktop_sections](uploads/4317d24f3a38462c084ca33d96a0bce9/homepage_desktop_sections.png)
 
-Figure 3: Homepage with common features signaled
+Figure 2: Homepage with common features signaled
 
 
 The homepage contains the common elements throughout the web application:
@@ -219,33 +217,33 @@ The homepage contains the common elements throughout the web application:
 
 ### 2. Sitemap
 
-Figure 4 portrays a sitemap, which is a visual representation of the relationship between the pages of a website that shows how all the information fits together.
+Figure 3 portrays a sitemap, which is a visual representation of the relationship between the pages of a website that shows how all the information fits together.
 
 ![sitemap](uploads/9cb16e8c9ced56f32b23a707b0271938/sitemap.png)
 
-Figure 4: Sitemap
+Figure 3: Sitemap
 
 ### 3. Storyboards
 
 ![wireflow_1](uploads/bf417d46b10790f517dba6d528d5374a/wireflow_1.png)
 
-Figure 5: Website homepage storyboard
+Figure 4: Website homepage storyboard
 
 ![wireflow_2](uploads/e2da0af442526b2a28666763af69c32f/wireflow_2.png)
 
-Figure 6: Website authenticated user storyboard
+Figure 5: Website authenticated user storyboard
 
 ![wireflow_3](uploads/ee1626360b84565f2c74a15c179b729f/wireflow_3.png)
 
-Figure 7: Website moderator storyboard
+Figure 6: Website moderator storyboard
 
 ![wireflow_4](uploads/9ade8afe7bb2644a556b70f3d7bd8dd2/wireflow_4.png)
 
-Figure 8: Website authentication storyboard
+Figure 7: Website authentication storyboard
 
 ![wireflow_5](uploads/0f548c3efdf5b9ce59110f721797aba4/wireflow_5.png)
 
-Figure 9: Website advance search storyboard
+Figure 8: Website advance search storyboard
 
 Invision sketchs can be found at: https://projects.invisionapp.com/freehand/document/rcowiK46S
 
@@ -293,31 +291,33 @@ Invision sketchs can be found at: https://projects.invisionapp.com/freehand/docu
  
 This is the page that displays all posts, where all posts appear in an infinite scroll and the user can search and filter them.
 
-![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png)
 
-![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)
+| ![homepage_desktop](uploads/c5092d1232de7173a7598b274e3ec58c/homepage_desktop.png) | ![homepage_mobile](uploads/51de9d0497dc7a97f8f15d705abd8b38/homepage_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-Figura 10: [Homepage](http://lbaw2123-piu.lbaw-prod.fe.up.pt/) 
+
+Figura 9: [Homepage](http://lbaw2123-piu.lbaw-prod.fe.up.pt/) 
 
 #### UI02: Advanced Search
 
 This is the page where the user can do an advanced search and filter the posts.
 
-![advanced_search_desktop](uploads/a0dbd7444429ec43a008ac8b3c07b99b/advanced_search_desktop.png)
+| ![advanced_search_desktop](uploads/a0dbd7444429ec43a008ac8b3c07b99b/advanced_search_desktop.png) | ![advanced_search_mobile](uploads/311a6ee1a35109310f80f46aed268a28/advanced_search_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-![advanced_search_mobile](uploads/311a6ee1a35109310f80f46aed268a28/advanced_search_mobile.png)
-
-Figura 11: [Advanced Search](http://lbaw2123-piu.lbaw-prod.fe.up.pt/advanced_search.php)
+Figura 10: [Advanced Search](http://lbaw2123-piu.lbaw-prod.fe.up.pt/advanced_search.php)
 
 #### UI03: Category Page
 
 A page only containing post of a certain category of the website posts.
 
-![category_desktop](uploads/66f53d096ed2df74d90aeefde28da568/category_desktop.png)
+| ![category_desktop](uploads/27c5771bb0bfbb821795d87a7d00e9f9/category_desktop.png) | ![category_mobile](uploads/82be178a66d14c1a8ffaf2f67b055384/category_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-![category_mobile](uploads/a5306c666477c2f9aad3990958f01a8f/category_mobile.png)
-
-Figura 12: [Category Page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/category_page.php) 
+Figura 11: [Category Page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/category_page.php) 
 
 
 #### UI04: Manage Users
@@ -328,7 +328,7 @@ This is the page where the system manager can add or remove the moderator role t
 
 ![system_manager_mobile](uploads/4a83f20ca2f861aabe0d01a85892853d/system_manager_mobile.png)
 
-Figura 13: [Manage Users](http://lbaw2123-piu.lbaw-prod.fe.up.pt/role_manager.php)
+Figura 12: [Manage Users](http://lbaw2123-piu.lbaw-prod.fe.up.pt/role_manager.php)
 
 #### UI05: Moderator Dashboard
 
@@ -338,7 +338,7 @@ This is the page that contains the reports made, either on posts or comments. Mo
 
 ![moderator_dashboard_mobile](uploads/50efb3d248608d4c25368674db852db1/moderator_dashboard_mobile.png)
 
-Figura 14: [Moderator Dashboard](http://lbaw2123-piu.lbaw-prod.fe.up.pt/post_dashboard.php)
+Figura 13: [Moderator Dashboard](http://lbaw2123-piu.lbaw-prod.fe.up.pt/post_dashboard.php)
 
 #### UI06: User's Profile
 
@@ -348,7 +348,7 @@ On this page, the user can see other user's profile, like their info and bio and
 
 ![userprofile_mobile](uploads/0ea429d8b81e8f9f8a7ef59a6686730e/userprofile_mobile.png)
 
-Figura 15: [User's Profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/userprofile.php)
+Figura 14: [User's Profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/userprofile.php)
 
 #### UI07: My profile
 
@@ -358,7 +358,7 @@ This page represents the user profile, where they can edit their information, se
 
 ![my_profile_mobile](uploads/8fdbbbef1e2142c28c0cc90099c862f3/my_profile_mobile.png)
 
-Figura 16: [My profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/myprofile.php)
+Figura 15: [My profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/myprofile.php)
 
 #### UI08: Settings
 
@@ -368,15 +368,17 @@ This is the page where the user can edit their account, add/update their social 
 
 ![settings_mobile](uploads/c32a147d7a43ca7fb47c346319213683/settings_mobile.png)
 
-Figura 17: [Settings](http://lbaw2123-piu.lbaw-prod.fe.up.pt/settings.php)
+Figura 16: [Settings](http://lbaw2123-piu.lbaw-prod.fe.up.pt/settings.php)
 
 #### UI09: Login
 
 The page where the user can authenticate themself into the system.
 
-* add image of login
+| ![login_desktop](uploads/ffbc7ef72ec7c2d87ab44874a49d201d/login_desktop.png) | ![login_mobile](uploads/42984580eafa2eaf762e052272d9cbc8/login_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-Figura 18: [Login]()
+Figura 17: [Login]()
 
 #### UI10: Register
 
@@ -384,37 +386,38 @@ The page where the user can create an account and register themself in the websi
 
 * add image of register
 
-Figura 19: [Register]()
+Figura 18: [Register]()
 
 #### UI11: About Us
 
 The page where the user can find the aim of the website, the website rules and the team.
 
-![about_desktop](uploads/18736f3ff4ffab5b7ea186f31f241151/about_desktop.png)
+| ![about-us_desktop](uploads/e7f8f5b9269901638e4c5925209e72b4/about-us_desktop.png) | ![about-us-mobile](uploads/90ea02155900c3f147b38d3b2260dd61/about-us-mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-![about_mobile](uploads/af84da2e7cbdb75d82690fa552bd25f1/about_mobile.png)
-
-Figura 20: [About Us](http://lbaw2123-piu.lbaw-prod.fe.up.pt/about.php)
+Figura 19: [About Us](http://lbaw2123-piu.lbaw-prod.fe.up.pt/about.php)
 
 #### UI12: FAQ
 
 On this page the most common questions.
 
-![faq_desktop](uploads/1cbdd5baee44fc168b454e910d4268bf/faq_desktop.png)
+| ![faq_desktop](uploads/e206eb82673c2f267ab3dcc55962aaca/faq_desktop.png) | ![faq_mobile](uploads/cbfbbd87e75cf68bf2a808e1cdedaa83/faq_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-![faq_mobile](uploads/d73ca6edd6790ff7bb723bd07b36f4d4/faq_mobile.png)
-
-Figura 21: [FAQ](http://lbaw2123-piu.lbaw-prod.fe.up.pt/faq.php)
+Figura 20: [FAQ](http://lbaw2123-piu.lbaw-prod.fe.up.pt/faq.php)
 
 #### UI13: Support page
 
 The page where the user can report any problem that has experienced with the website.
 
-![support_desktop](uploads/95e621074c83df0f9003d3ebfc27d281/support_desktop.png)
+| ![support_desktop](uploads/83840f6ac0d3248b4ace4f3eb3423bac/support_desktop.png) | ![support_mobile](uploads/6aec917121dbbe0442f55561dcf99893/support_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
-![support_mobile](uploads/e50e44e1c24d6f2c11fe1bc997928aaf/support_mobile.png)
 
-Figura 22: [Support page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/support.php)
+Figura 21: [Support page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/support.php)
 
 #### UI14: Post page
 
@@ -424,7 +427,7 @@ The page contains the full post content and its comments.
 
 ![post_mobile](uploads/eb8f58448ab643496ab5fc044d247a8d/post_mobile.png)
 
-Figura 23: [Post page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/post.php)
+Figura 22: [Post page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/post.php)
 
 #### UI15: Create post
 
@@ -434,7 +437,7 @@ The page where the user can create their own post.
 
 ![create_post_mobile](uploads/9439687fa6eddca4562629865c228a09/create_post_mobile.png)
 
-Figura 24: [Create post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/createpost.php)
+Figura 23: [Create post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/createpost.php)
 
 #### UI16: Edit post
 
@@ -444,7 +447,7 @@ The page where the user can edit their own post.
 
 ![edit_post_mobile](uploads/989fe7a1068f0cd9e6077252b4c657ad/edit_post_mobile.png)
 
-Figura 25: [Edit post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/editpost.php)          
+Figura 24: [Edit post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/editpost.php)          
 
 
 #### UI17: My post
@@ -455,7 +458,7 @@ The page where the user can see their post.
 
 ![my_post_mobile](uploads/170bf737404d3b08436553241353eaa0/my_post_mobile.png)
 
-Figura 26: [My post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/mypost.php)       
+Figura 25: [My post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/mypost.php)       
 
 ### Revision history
 
