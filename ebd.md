@@ -11,6 +11,8 @@ The goal of this artifact is to identify and describe the entities of our domain
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
+![UML_A4](uploads/d86d2cdf732105754b00faa4da70f4d1/UML_A4.png)
+
 Figure 1: UML Class Diagram for the representation of the entities and their attributes and the relationships between them
 
 ### 2. Additional Business Rules
