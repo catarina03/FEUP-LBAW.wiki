@@ -227,25 +227,25 @@ Figure 3: Sitemap
 
 In this first storyboard, we have the main pages of the website: the homepage, category page, advanced search; the footer pages: about us, support and frequently asked questions; and the create post page. The last one is only accessible if the user is authenticated.
 
-![main_pages_wireflow](uploads/039c2b41a0ab37b3f326a3c3b4646f50/main_pages_wireflow.png)
+![main_pages_wireflow](uploads/96292d65c659df90532d5dc5c38764a0/main_pages_wireflow.png)
 
 Figure 4: Website homepage storyboard
 
 In this second storyboard, there is the profile pages, account settings, 'My Post' page and the edit and delete the post.
 
-![profile_post_wireflow](uploads/e0b49542e4e71570088b7042ce4dba56/profile_post_wireflow.png)
+![profile_post_wireflow](uploads/d1c93d9074427de31a8e2f2405965011/profile_post_wireflow.png)
 
 Figure 5: Website authenticated user storyboard
 
 The third storyboard is the moderator storyboard, describing how moderation is made.
 
-![moderator_wireflow](uploads/8d52b0d1b7a7ca38c33ba626e776ee9e/moderator_wireflow.png)
+![moderator_wireflow](uploads/4e82ed31dba2a6a1ebb1eb1c6ddc134e/moderator_wireflow.png)
 
 Figure 6: Website moderator storyboard
 
 The fourth storyboard describes the login with the different user accounts, register and the manage roles page accessible from the system managers' navbar.
 
-![login_wireflow](uploads/43f506f5c87c26a11dd59df794862dc3/login_wireflow.png)
+![login_wireflow](uploads/db2132fa422c3f454b8d6d07220ea4d2/login_wireflow.png)
 
 Figure 7: Website authentication and system manager storyboard
 
