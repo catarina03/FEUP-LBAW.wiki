@@ -333,7 +333,7 @@ Figura 11: [Manage Users](http://lbaw2123-piu.lbaw-prod.fe.up.pt/manage_moderato
 
 This is the page that contains the reports made, either on posts or comments. Moderators can assign reports to them and act on the reports that are assigned to them.
 
-| ![moderatordashboard_desktop](uploads/b4e241e110bf48cdb50b8996bf6e591a/moderatordashboard_desktop.png) | ![moderatordashboard_mobile](uploads/6b75d982135f14e28f60b920255ce3e2/moderatordashboard_mobile.png)  |
+| ![moderatordashboard_desktop](uploads/b4e241e110bf48cdb50b8996bf6e591a/moderatordashboard_desktop.png) | ![moderatordashboard_mobile](uploads/265d1463ca604f7c1932d5b1a17ca350/moderatordashboard_mobile.png)  |
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
@@ -363,7 +363,7 @@ Figura 14: [My profile](http://lbaw2123-piu.lbaw-prod.fe.up.pt/myprofile.php)
 
 This is the page where the user can edit their account, add/update their social media and set their preferences.
 
-| ![settings_desktop](uploads/ff69a818bd30e94e67749580a0df0951/settings_desktop.png) | ![settings_mobile](uploads/7259f878d22b2c7d1890442dfb8c98e1/settings_mobile.png)  |
+| ![settings_desktop](uploads/ff69a818bd30e94e67749580a0df0951/settings_desktop.png) | ![settings_mobile](uploads/12e838183bca3ab05900e696dbe1f7aa/settings_mobile.png)  |
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
