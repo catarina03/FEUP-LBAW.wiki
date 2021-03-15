@@ -254,7 +254,6 @@ Link to Invision project: https://projects.invisionapp.com/freehand/document/rco
 
 ### 4. Interfaces
 
-> Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
 
 * [UI01: HomePage](#UI01-Homepage)
 
@@ -474,7 +473,7 @@ Changes made to the first submission:
 
 ---
 
-GROUP2123, DD/MM/2021
+GROUP2123, 15/03/2021
 
 * Allan Sousa, up201800149@fe.up.pt
 * Catarina Fernandes, up201806610@fe.up.pt
