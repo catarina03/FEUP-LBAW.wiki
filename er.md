@@ -251,42 +251,42 @@ Link to Invision project: https://projects.invisionapp.com/freehand/document/rco
 ### 4. Interfaces
 
 
-* [UI01: HomePage](#UI01-Homepage)
+* [UI01: HomePage](#ui01-homepage)
 
-* [UI02: Advanced Search](#UI02-Advanced-Search)
+* [UI02: Advanced Search](#ui02-advanced-search)
 
-* [UI03: Category Page](#UI03-Category-Page)
+* [UI03: Category Page](#ui03-category-page)
 
-* [UI04: Manage Users](#UI04-Manage-User)
+* [UI04: Manage Users](#ui04-manage-user)
 
-* [UI05: Moderator Dashboard](#UI05-Moderator-Dashboard)
+* [UI05: Moderator Dashboard](#ui05-moderator-dashboard)
 
-* [UI06: User's Profile](#UI06-User's-Profile)
+* [UI06: User's Profile](#ui06-user's-profile)
 
-* [UI07: My profile](#UI07-My-Profile)
+* [UI07: My profile](#ui07-my-profile)
 
-* [UI08: Settings](#UI08-Settings)
+* [UI08: Settings](#ui08-settings)
 
-* [UI09: Login](#UI09-Login)
+* [UI09: Login](#ui09-login)
 
-* [UI10: Register](#UI10-Register)
+* [UI10: Register](#ui10-register)
 
-* [UI11: About Us](#UI11-About-us)
+* [UI11: About Us](#ui11-about-us)
 
-* [UI12: FAQ](#UI12-FAQ)
+* [UI12: FAQ](#ui12-faq)
 
-* [UI13: Support page](#UI13-Support-page)
+* [UI13: Support page](#ui13-support-page)
 
-* [UI14: Post page](#UI14-Post-page)
+* [UI14: Post page](#ui14-post-page)
 
-* [UI15: Create post](#UI15-Create-post)
+* [UI15: Create post](#ui15-create-post)
 
-* [UI16: Edit post](#UI16-Edit-post)
+* [UI16: Edit post](#ui16-edit-post)
 
-* [UI17: My post](#UI17-My-post)
+* [UI17: My post](#ui17-my-post)
 
 
-#### UI01: HomePage
+#### UI01: Homepage
  
 This is the page that displays all posts, where all posts appear in an infinite scroll and the user can search and filter them.
 
@@ -471,7 +471,7 @@ Changes made to the first submission:
 
 GROUP2123, 15/03/2021
 
-* Allan Sousa, up201800149@fe.up.pt
+* Allan Sousa, up201800149@fe.up.pt (Editor)
 * Catarina Fernandes, up201806610@fe.up.pt
 * Mariana Truta, up201806543@fe.up.pt
 * Rita Peixoto, up201806257@fe.up.pt
