@@ -155,17 +155,10 @@ Table 8: System's business rules
 
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
-| TR01 | Availability | The system must be available 99 percent of the time in each 24-hour period.|
-| TR02 | Accessibility | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use. |
-| TR03 | Usability* |  One of the main goals of the system is to present its content in an aesthetically pleasing format. A feature greatly enhanced by an intuitive and user-friendly design.|
-| TR04 | Performance* |  With text as its main content, it's crucial to ensure a fast response speed (<3s), to maintain the user's attention in the system and its pages. |
-| TR05 | Web application |  The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). |
-| TR06 | Portability |  The server-side system should work across multiple platforms (Linux, Mac OS, etc.). |
-| TR07 | Database |      The PostgreSQL 9.4 database management system must be used. |
-| TR08 | Security |      The system shall protect information from unauthorised access through the use of an authentication and verification system. |
-| TR09 | Robustness |      The system must be prepared to handle and continue operating when runtime errors occur. |
-| TR010 | Scalability* |  In order to support a high number of users, the database structure must ensure a fast query response time, for many tables and high quantities of data(posts). |
-| TR011 | Ethics |      The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it). |
+
+| TR01 | Usability* |  One of the main goals of the system is to present its content in an aesthetically pleasing format. A feature greatly enhanced by an intuitive and user-friendly design.|
+| TR02 | Performance* |  With text as its main content, it's crucial to ensure a fast response speed (<3s), to maintain the user's attention in the system and its pages. |
+| TR03| Scalability* |  In order to support a high number of users, the database structure must ensure a fast query response time, for many tables and high quantities of data(posts). |
 
 Table 9: System's technical requirements
 
