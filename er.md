@@ -155,10 +155,9 @@ Table 8: System's business rules
 
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
-
-| TR01 | Usability* |  One of the main goals of the system is to present its content in an aesthetically pleasing format. A feature greatly enhanced by an intuitive and user-friendly design.|
-| TR02 | Performance* |  With text as its main content, it's crucial to ensure a fast response speed (<3s), to maintain the user's attention in the system and its pages. |
-| TR03| Scalability* |  In order to support a high number of users, the database structure must ensure a fast query response time, for many tables and high quantities of data(posts). |
+| TR01 | Usability |  One of the main goals of the system is to present its content in an aesthetically pleasing format. A feature greatly enhanced by an intuitive and user-friendly design.|
+| TR02 | Performance |  With text as its main content, it's crucial to ensure a fast response speed (<3s), to maintain the user's attention in the system and its pages. |
+| TR03| Scalability |  In order to support a high number of users, the database structure must ensure a fast query response time, for many tables and high quantities of data(posts). |
 
 Table 9: System's technical requirements
 
