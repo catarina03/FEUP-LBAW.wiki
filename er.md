@@ -249,7 +249,7 @@ Link to Invision project: https://projects.invisionapp.com/freehand/document/rco
 
 * [UI03: Category Page](#ui03-category-page)
 
-* [UI04: Manage Users](#ui04-manage-user)
+* [UI04: Manage Users](#ui04-manage-users)
 
 * [UI05: Moderator Dashboard](#ui05-moderator-dashboard)
 
