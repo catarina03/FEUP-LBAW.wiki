@@ -424,9 +424,9 @@ Figura 20: [Support page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/support.php)
 
 The page contains the full post content and its comments.
 
-![post_desktop](uploads/3c1aeeb8651eb16abe01a835894f6793/post_desktop.png)
-
-![post_mobile](uploads/eb8f58448ab643496ab5fc044d247a8d/post_mobile.png)
+| ![post_dekstop](uploads/a470914ed6609c0c2a0065e5c6b7b939/post_dekstop.png) | ![post_mobile](uploads/d90fcf914daaca861a81f557192df520/post_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
 Figura 21: [Post page](http://lbaw2123-piu.lbaw-prod.fe.up.pt/post.php)
 
@@ -455,9 +455,9 @@ Figura 23: [Edit post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/editpost.php)
 
 The page where the user can see their post.
 
-![my_post_desktop](uploads/6dd81f52d9727bc0108d81e4b0affd99/my_post_desktop.png)
-
-![my_post_mobile](uploads/170bf737404d3b08436553241353eaa0/my_post_mobile.png)
+| ![mypost_desktop](uploads/8bb4950d5ef1138f43db1b1a27ab34af/mypost_desktop.png)| ![mypost_mobile](uploads/e15b5f7e12f1de6cd8119df97f4d7fc3/mypost_mobile.png)  |
+|:-----------------:|:-------------:|
+| Desktop | Mobile| 
 
 Figura 24: [My post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/mypost.php)       
 
