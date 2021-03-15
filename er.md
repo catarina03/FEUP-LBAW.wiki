@@ -6,11 +6,11 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 This project aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
-These days, there are large amounts of opinions and news about art scattered all over the internet. However, this information is most likely found in a very formal and it is not so accessible for discussion way. We provide a community website where people can connect and talk to one another about their favorite art-related topics, keeping everything organized and open to everyone.
+These days, there are large amounts of opinions and news about art scattered all over the internet. However, this information is most likely found in a very formal and it is not so accessible for discussion way. We provide a community website where people can connect and talk to one another about their favourite art-related topics, keeping everything organized and open to everyone.
 
 The website will have an intuitive and appealing design. When authenticated, each user will be able to write news’ posts, opinion articles, and reviews on topics of their choice with the corresponding tags and categories to be easily found. It will be possible to interact with others’ posts by adding and rating comments, liking/disliking, sharing, and saving the posts to be viewed later. When coming across any fake information or hate speech, users will also have the option to report it. Additionally, users can follow each other and receive notifications whenever that user posts something new. Readers can perform advanced searches using text and filter posts by criteria such as topic, category, date, popularity, or author, for instance, people they follow. Finally, each user will define a set of topics they are interested in, which can be changed at any time and will be used to enhance their experience on the website.
 
-The website complies with five user roles: system manager, moderator, author, authenticated user (reader), and unauthenticated user (visitor). The system manager is the only one who can make any changes to the system, manage roles and access privileged information (for example, which moderator deleted a specific comment). The moderator manages information, being responsible for searching for inappropriate content, evaluating the reports made and acting accordingly and deleting any abusive content and hate speech. The author is the user that produces content for the website. The unauthenticated user can only navigate the website, seeing all posts, articles and suggestions. The user must authenticate to interact in any way on the website, this includes liking/disliking, adding a post/article, following people, and much more.
+The website complies with five user roles: system manager, moderator, author, the authenticated user (reader), and unauthenticated user (visitor). The system manager is the only one who can make any changes to the system, manage roles and access privileged information (for example, which moderator deleted a specific comment). The moderator manages information, being responsible for searching for inappropriate content, evaluating the reports made and acting accordingly and deleting any abusive content and hate speech. The author is the user that produces content for the website. The unauthenticated user can only navigate the website, seeing all posts, articles and suggestions. The user must authenticate to interact in any way on the website, this includes liking/disliking, adding a post/article, following people, and much more.
 
 ## A2: Actors and User stories
 
@@ -31,7 +31,7 @@ Figure 1: System's actors
 | Authenticated User | Generic authenticated user that can sign out, delete and edit account, consult information and interact with it by voting on it or leaving comments | ana_sousa |
 | Author | Authenticated user that produces content | ana_sousa |
 | Moderator | Authenticated user that is responsible for managing and supervising all content | ana_sousa |
-| System Manager | Actor that makes changes to the system, manages roles and accesses privileged information | admin |
+| System Manager | Actor that makes changes to the system manages roles and accesses privileged information | admin |
 | Google API | External API that can be used to register or authenticate into the system | n/a |
 
 Table 1: Actor's description
@@ -87,7 +87,7 @@ Table 3: Visitor's user stories
 | US214 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
 | US215 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
 | US216 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
-| US217 | Notification on publication | Low | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, so that I can stay up to date with their activity. |
+| US217 | Notification on publication | Low | As an authenticated user, I want to receive a notification when a user that I follow publishes something new so that I can stay up to date with their activity. |
 | US218 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
 | US219 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
 
@@ -117,7 +117,7 @@ Table 4: Author's user stories
 | ---------- | ---- | -------- | ----------- |  
 | US401 | Dashboard | High | As a moderator, I want to be able to access a Dashboard with reported content, so that I can keep track of all reported content. |  
 | US402 | Assign report | Medium | As a moderator, I want to be able to assign myself to a report, so that other moderators don't work on the same reported post as me. |  
-| US403 | Filter reports | Medium | As a moderator, I want to filter reports, so that I can decide on what reports to work. |  
+| US403 | Filter reports | Medium | As a moderator, I want to filter reports, so that I can decide on what reports to work on. |  
 | US404 | Ban posts | Medium | As a moderator, I want to be able to archive/delete inappropriate posts, so that I stop the spread of fake news and hate speech publications on the platform. |  
 | US405 | Ban comments | Medium | As a moderator, I want to be able to archive/delete inappropriate comments, so that I stop hate speech on the platform. |  
 
@@ -194,7 +194,7 @@ Figure 1: Homepage
 
 ![homepage_desktop_sections](uploads/4317d24f3a38462c084ca33d96a0bce9/homepage_desktop_sections.png)
 
-Figure 2: Homepage with common features signaled
+Figure 2: Homepage with common features signalled
 
 
 The homepage contains the common elements throughout the web application:
@@ -239,7 +239,7 @@ The third storyboard is the moderator storyboard, describing how moderation is m
 
 Figure 6: Website moderator storyboard
 
-The fourth storyboard describes the login with the different user accounts, register and the manage roles page accessible from the system managers' navbar.
+The fourth storyboard describes the login with the different user accounts, register and the 'manage roles' page accessible from the system managers' navbar.
 
 ![login_wireflow](uploads/db2132fa422c3f454b8d6d07220ea4d2/login_wireflow.png)
 
@@ -381,7 +381,7 @@ Figura 16: [Login](http://lbaw2123-piu.lbaw-prod.fe.up.pt/login.php)
 
 #### UI10: Register
 
-The page where the user can create an account and register themself in the website.
+The page where the user can create an account and register themself on the website.
 
 | ![register_desktop](uploads/e2363c72b2966a08502d36944211af47/register_desktop.png) | ![register_mobile](uploads/6650b45f37bafd6445abbe04ae4f1bfd/register_mobile.png)  |
 |:-----------------:|:-------------:|
