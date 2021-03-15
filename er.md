@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-> Project vision
+AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
 ## A1: Collaborative News
 
@@ -13,8 +13,6 @@ The website will have an intuitive and appealing design. When authenticated, eac
 The website complies with five user roles: system manager, moderator, author, authenticated user (reader), and unauthenticated user (visitor). The system manager is the only one who can make any changes to the system, manage roles and access privileged information (for example, which moderator deleted a specific comment). The moderator manages information, being responsible for searching for inappropriate content, evaluating the reports made and acting accordingly and deleting any abusive content and hate speech. The author is the user that produces content for the website. The unauthenticated user can only navigate the website, seeing all posts, articles and suggestions. The user must authenticate to interact in any way on the website, this includes liking/disliking, adding a post/article, following people, and much more.
 
 ## A2: Actors and User stories
-
-AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
 The goal of this artifact is to specify the system's actors, user stories and other project requirements.
 
@@ -180,8 +178,6 @@ Table 9: System's technical requirements
 Table 10: System's restrictions
 
 ## A3: User Interface Prototype
-
-AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
 This artifact aims to identify and describe the user requirements, show the main interactions with the system and preview a draft of the user interface. It consists of 3 sections: an overview of the interface elements and the common features to all pages, a sitemap and the main interaction with the system organized as wire flows.
 
