@@ -141,7 +141,7 @@ This section contains business rules, technical requirements and restrictions on
 
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |  
-| BR01 | Vote | An authenticated user cannot vote its own post or comment and can only vote once at each individual thing. |
+| BR01 | Vote | An authenticated user cannot vote its own post or comment and can only vote once at each thing. |
 | BR02 | Follow | An authenticated user cannot follow himself. |
 | BR03 | Comment | An authenticated user cannot comment on their own post unless they are replying to someone. |
 | BR04 | Moderator | Moderators cannot respond to reports about themselves. |
