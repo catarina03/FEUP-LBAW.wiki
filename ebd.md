@@ -1,12 +1,10 @@
 # EBD: Database Specification Component
 
-> Project vision
+AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
 ## A4: Conceptual Data Model
 
-AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
-
-The goal of this artifact is to identify and describe the entities of our domain and relationships between them in a UML Class Diagram.
+The goal of this artifact is to identify and describe the entities of our domain and the relationships between them in a UML Class Diagram.
 
 ### 1. Class diagram
 
