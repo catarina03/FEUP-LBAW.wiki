@@ -319,7 +319,7 @@ This is the page where the system manager can add or remove the moderator role t
 |:-----------------:|:-------------:|
 | Desktop | Mobile| 
 
-Figura 11: [Manage Users](http://lbaw2123-piu.lbaw-prod.fe.up.pt/manage_moderators.php)
+Figura 11: [Manage Moderators](http://lbaw2123-piu.lbaw-prod.fe.up.pt/manage_moderators.php)
 
 #### UI05: Moderator Dashboard
 
