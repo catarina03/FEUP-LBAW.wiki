@@ -8,17 +8,22 @@ The goal of this artifact is to identify and describe the entities of our domain
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.  
-> For each class, the attributes, associations and constraints are included in the class diagram.
-
-![UML_A4](uploads/d86d2cdf732105754b00faa4da70f4d1/UML_A4.png)
+![UML_A4](uploads/898e4065548c91284ff71db2d61bebe7/UML_A4.png)
 
 Figure 1: UML Class Diagram for the representation of the entities and their attributes and the relationships between them
 
 ### 2. Additional Business Rules
  
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+* A user can not  save their own post.
+* A user cannot vote on their own post. True means like and  false dislike.
+* A user cannot  comment its own post, they can only answer in thread.
+* There can only be 2 levels of comments (comments and thread comments), thread comments in a thread comment is not allowed.
+* A user cannot vote on their own post. 
+* In the like attribute of the vote class, true means like and false dislike.
+* A user can not report their own post/comment and cannot assign themselves to a report regarding their post/comment.
+* birthdate.year < actualyear-13
 
+All other business rules are presented on the UML class diagram as UML notes.
 
 ---
 
