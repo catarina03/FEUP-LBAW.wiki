@@ -739,8 +739,9 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2123, DD/MM/2021
  
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Allan Sousa, [up201800149@fe.up.pt](mailto:up201800149@fe.up.pt) (Editor)
+* Catarina Fernandes, [up201806610@fe.up.pt](mailto:up201806610@fe.up.pt)
+* Mariana Truta, [up201806543@fe.up.pt](mailto:up201806543@fe.up.pt)
+* Rita Peixoto, [up201806257@fe.up.pt](mailto:up201806257@fe.up.pt)
