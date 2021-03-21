@@ -356,7 +356,7 @@ As it has been proved, all relation schemas are in Boyce–Codd Normal Form and 
 
 The SQL code needed to build the database of the presented Relational Schema:
 
-```
+```sql
 DROP TABLE IF EXISTS post;
 DROP TABLE IF EXISTS authenticated_user;
 DROP TABLE IF EXISTS category;
