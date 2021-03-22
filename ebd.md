@@ -57,7 +57,7 @@ Relation schemas are specified in the compact notation in the following table:
 | R17                | assign_report(<ins>id_user</ins> -> authenticated_user, <ins>id_report</ins> -> report) |
 | R18                | vote_post(<ins>id_user</ins>->authenticated_user, <ins>id_post</ins>->post, like) |
 | R19                | follow_tag(<ins>id_user</ins>->authenticated_user, <ins>id_tag</ins>->tag) |
-| R20                | follow_category(id_user->authenticated_usert, id_category->category) |
+| R20                | follow_category(<ins>id_user</ins>->authenticated_user, <ins>id_category</ins>->category) |
 | R21                | follow_type(<ins>id_user</ins>->authenticated_user, <ins>id_type</ins>->type) |
 | R22                | thread_comment(<ins>id_comment</ins>->comment, id_initial_comment->comment NN) |
 | R23                | vote_comment(<ins>id_user</ins>->authenticated_user, <ins>id_comment</ins>->comment, like) |
