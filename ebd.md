@@ -38,37 +38,37 @@ Relation schemas are specified in the compact notation in the following table:
 
 | Relation Identifier | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R01                | post(<u>id</u>, title NN, thumbnail NN, content NN, is_spoiler NN DF false, created_at NN, n_views NN DF 0, id_type->type NN, id_category->category NN)           |
-| R02                | authenticated_user(<u>id</u>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (Today - birthdate)>13, instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, is_moderator NN DF false, is_system_manager NN DF false, id_photo->photo)            |
-| R03                | category(<u>id</u>, name UK NN CK name in CategoryTypes)   |
-| R04                | tag(<u>id</u>, name UK NN) |
-| R05                | type(<u>id</u>, name UK NN CK name in PostTypes) |
-| R06                | photo(<u>id</u>, path NN, id_post -> post NN) |
-| R07                | comment(<u>id</u>, content NN, comment_date NN, id_post -> post NN) |
-| R08                | notification(<u>id</u>,message_text NN ,received_date NN)  |
-| R09                | support(<u>id</u>, problem NN, browser NN, frequency NN, impact NN, contact NN) |
-| R10                | faq(<u>id</u>,question NN, answer NN) |
-| R11                | report_motive(<u>id</u>, motive NN)  |
-| R12                | post_tag(id_post->post, id_tag->tag) |
-| R13                | authors(id_user->authenticated_user, id_post->post) |
-| R14                | saves(id_user->authenticated_user, id_post->post) |
-| R15                | block_user(id_user->authenticated_user, id_user->authenticated_user) |
-| R16                | follow_user(id_user->authenticated_user, id_user->authenticated_user) |
-| R17                | assign_report(id_user -> authenticated_user, id_report -> report) |
-| R18                | vote_post(id_user->authenticated_user, id_post->post, like) |
-| R19                | follow_tag(id_user->authenticated_user, id_tag->tag) |
+| R01                | post(<ins>id</ins>, title NN, thumbnail NN, content NN, is_spoiler NN DF false, created_at NN, n_views NN DF 0, id_type->type NN, id_category->category NN)           |
+| R02                | authenticated_user(<ins>id</ins>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (Today - birthdate)>13, instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, is_moderator NN DF false, is_system_manager NN DF false, id_photo->photo)            |
+| R03                | category(<ins>id</ins>, name UK NN CK name in CategoryTypes)   |
+| R04                | tag(<ins>id</ins>, name UK NN) |
+| R05                | type(<ins>id</ins>, name UK NN CK name in PostTypes) |
+| R06                | photo(<ins>id</ins>, path NN, id_post -> post NN) |
+| R07                | comment(<ins>id</ins>, content NN, comment_date NN, id_post -> post NN) |
+| R08                | notification(<ins>id</ins>,message_text NN ,received_date NN)  |
+| R09                | support(<ins>id</ins>, problem NN, browser NN, frequency NN, impact NN, contact NN) |
+| R10                | faq(<ins>id</ins>,question NN, answer NN) |
+| R11                | report_motive(<ins>id</ins>, motive NN)  |
+| R12                | post_tag(<ins>id_post</ins>->post, <ins>id_tag</ins>->tag) |
+| R13                | authors(<ins>id_user</ins>->authenticated_user, <ins>id_post</ins>->post) |
+| R14                | saves(<ins>id_user</ins>->authenticated_user, <ins>id_post</ins>->post) |
+| R15                | block_user(<ins>id_user</ins>->authenticated_user, <ins>id_user</ins>->authenticated_user) |
+| R16                | follow_user(<ins>id_user</ins>->authenticated_user, <ins>id_user</ins>->authenticated_user) |
+| R17                | assign_report(<ins>id_user</ins> -> authenticated_user, <ins>id_report</ins> -> report) |
+| R18                | vote_post(<ins>id_user</ins>->authenticated_user, <ins>id_post</ins>->post, like) |
+| R19                | follow_tag(<ins>id_user</ins>->authenticated_user, <ins>id_tag</ins>->tag) |
 | R20                | follow_category(id_user->authenticated_usert, id_category->category) |
-| R21                | follow_type(id_user->authenticated_user, id_type->type) |
-| R22                | thread_comment(id_comment->comment, id_initial_comment->comment NN) |
-| R23                | vote_comment(id_user->authenticated_user, id_comment->comment, like) |
-| R24                | post_report(<u>id</u>,reported_date NN, id_motive -> report_motive NN, closed NN, closed_date, id_post->post NN) |
-| R25                | comment_report(<u>id</u>, reported_date NN, id_motive -> report_motive NN, closed NN, closed_date, id_comment->comment NN) |
-| R26                | publish_notification(<u>id</u>,id_user->authenticated_user NN, message NN, received_date NN, id_post->post NN) |
-| R27                | follow_notification(<u>id</u>, id_receiver_user->authenticated_user NN, message NN, received_date NN, id_follower->authenticated_user NN) |
-| R28                | vote_notification(<u>id</u>, message NN, received_date NN, id_user->authenticated_user NN, id_post->post NN) |
-| R29                | comment_notification(<u>id</u>,id_user->authenticated_user NN, message NN, received_date NN,  id_comment->comment NN) |
-| R30                | post_report_notification(<u>id</u>, id_user->authenticated_user NN, message NN, received_date NN, id_post_report->post_report NN) |
-| R31                | comment_report_notification(<u>id</u>, id_user->authenticated_user NN, message NN, received_date NN, id_comment_report->comment_report NN) |
+| R21                | follow_type(<ins>id_user</ins>->authenticated_user, <ins>id_type</ins>->type) |
+| R22                | thread_comment(<ins>id_comment</ins>->comment, id_initial_comment->comment NN) |
+| R23                | vote_comment(<ins>id_user</ins>->authenticated_user, <ins>id_comment</ins>->comment, like) |
+| R24                | post_report(<ins>id</ins>,reported_date NN, id_motive -> report_motive NN, closed NN, closed_date, id_post->post NN) |
+| R25                | comment_report(<ins>id</ins>, reported_date NN, id_motive -> report_motive NN, closed NN, closed_date, id_comment->comment NN) |
+| R26                | publish_notification(<ins>id</ins>,id_user->authenticated_user NN, message NN, received_date NN, id_post->post NN) |
+| R27                | follow_notification(<ins>id</ins>, id_receiver_user->authenticated_user NN, message NN, received_date NN, id_follower->authenticated_user NN) |
+| R28                | vote_notification(<ins>id</ins>, message NN, received_date NN, id_user->authenticated_user NN, id_post->post NN) |
+| R29                | comment_notification(<ins>id</ins>,id_user->authenticated_user NN, message NN, received_date NN,  id_comment->comment NN) |
+| R30                | post_report_notification(<ins>id</ins>, id_user->authenticated_user NN, message NN, received_date NN, id_post_report->post_report NN) |
+| R31                | comment_report_notification(<ins>id</ins>, id_user->authenticated_user NN, message NN, received_date NN, id_comment_report->comment_report NN) |
 
 Note: UK means UNIQUE KEY, NN means NOT NULL, DF means DEFAULT and CK means CHECK.
 
