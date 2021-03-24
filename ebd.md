@@ -8,7 +8,7 @@ The goal of this artifact is to identify and describe the entities of our domain
 
 ### 1. Class diagram
 
-![UML_A4](uploads/898e4065548c91284ff71db2d61bebe7/UML_A4.png)
+![UML_A4](uploads/766147e34f114f8b8071289e880e5608/UML_A4.png)
 
 Figure 1: UML Class Diagram for the representation of the entities and their attributes and the relationships between them
 
@@ -22,6 +22,10 @@ Figure 1: UML Class Diagram for the representation of the entities and their att
 * In the like attribute of the vote class, true means like and false dislike.
 * A user can not report their own post/comment and cannot assign themselves to a report regarding their post/comment.
 * birthdate.year < actualyear-13
+* reported_date < closed_date
+* 1 <= impact <= 5
+* In the comment class, the id_comment references the main comment of the thread, if the comment is not a thread comment, this attribute is null.
+* The message of the notification is generated automatically acording to what is being notified
 
 All other business rules are presented in the UML class diagram as UML notes.
 
@@ -38,38 +42,30 @@ Relation schemas are specified in the compact notation in the following table:
 
 | Relation Identifier | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R01                | post(<ins>id</ins>, title NN, thumbnail NN, content NN, is_spoiler NN DF false, created_at NN, n_views NN DF 0, id_type->type NN, id_category->category NN)           |
-| R02                | authenticated_user(<ins>id</ins>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (Today - birthdate)>13, instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, is_moderator NN DF false, is_system_manager NN DF false, id_photo->photo)            |
-| R03                | category(<ins>id</ins>, name UK NN CK name in CategoryTypes)   |
-| R04                | tag(<ins>id</ins>, name UK NN) |
-| R05                | type(<ins>id</ins>, name UK NN CK name in PostTypes) |
-| R06                | photo(<ins>id</ins>, path NN, id_post -> post NN) |
-| R07                | comment(<ins>id</ins>, content NN, comment_date NN, id_post -> post NN) |
-| R08                | notification(<ins>id</ins>,message_text NN ,received_date NN)  |
-| R09                | support(<ins>id</ins>, problem NN, browser NN, frequency NN, impact NN, contact NN) |
-| R10                | faq(<ins>id</ins>,question NN, answer NN) |
-| R11                | report_motive(<ins>id</ins>, motive NN)  |
-| R12                | post_tag(<ins>id_post</ins>->post, <ins>id_tag</ins>->tag) |
-| R13                | authors(<ins>id_user</ins>->authenticated_user, <ins>id_post</ins>->post) |
-| R14                | saves(<ins>id_user</ins>->authenticated_user, <ins>id_post</ins>->post) |
-| R15                | block_user(<ins>id_user</ins>->authenticated_user, <ins>id_user</ins>->authenticated_user) |
-| R16                | follow_user(<ins>id_user</ins>->authenticated_user, <ins>id_user</ins>->authenticated_user) |
-| R17                | assign_report(<ins>id_user</ins> -> authenticated_user, <ins>id_report</ins> -> report) |
-| R18                | vote_post(<ins>id_user</ins>->authenticated_user, <ins>id_post</ins>->post, like) |
-| R19                | follow_tag(<ins>id_user</ins>->authenticated_user, <ins>id_tag</ins>->tag) |
-| R20                | follow_category(<ins>id_user</ins>->authenticated_user, <ins>id_category</ins>->category) |
-| R21                | follow_type(<ins>id_user</ins>->authenticated_user, <ins>id_type</ins>->type) |
-| R22                | thread_comment(<ins>id_comment</ins>->comment, id_initial_comment->comment NN) |
-| R23                | vote_comment(<ins>id_user</ins>->authenticated_user, <ins>id_comment</ins>->comment, like) |
-| R24                | post_report(<ins>id</ins>,reported_date NN, id_motive -> report_motive NN, closed NN, closed_date, id_post->post NN) |
-| R25                | comment_report(<ins>id</ins>, reported_date NN, id_motive -> report_motive NN, closed NN, closed_date, id_comment->comment NN) |
-| R26                | publish_notification(<ins>id</ins>,id_user->authenticated_user NN, message NN, received_date NN, id_post->post NN) |
-| R27                | follow_notification(<ins>id</ins>, id_receiver_user->authenticated_user NN, message NN, received_date NN, id_follower->authenticated_user NN) |
-| R28                | vote_notification(<ins>id</ins>, message NN, received_date NN, id_user->authenticated_user NN, id_post->post NN) |
-| R29                | comment_notification(<ins>id</ins>,id_user->authenticated_user NN, message NN, received_date NN,  id_comment->comment NN) |
-| R30                | post_report_notification(<ins>id</ins>, id_user->authenticated_user NN, message NN, received_date NN, id_post_report->post_report NN) |
-| R31                | comment_report_notification(<ins>id</ins>, id_user->authenticated_user NN, message NN, received_date NN, id_comment_report->comment_report NN) |
+| R01                | post(<ins>id</ins>, title NN, thumbnail NN, content NN, is_spoiler NN DF false, created_at NN DF NOW(), n_views NN DF 0, type NN CK type in PostTypes , category NN CK category in CategoryTypes, user_id->authenticated_user NN)           |
+| R02                | authenticated_user(<ins>id</ins>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (NOW() - birthdate)>13, instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, user_type NN CK user_type in UserType, profile_photo_path)            |
+| R03                | tag(<ins>id</ins>, name UK NN) |
+| R04                | post_tag(<ins>post_id</ins>->post, <ins>tag_id </ins>->tag) |
+| R05                | photo(<ins>id</ins>, path NN, post_id -> post NN) |
+| R06                | comment(<ins>id</ins>, content NN, comment_date NN DF NOW(), comment_id-> comment, post_id -> post NN) |
+| R07                | user_comment(<ins>comment_id</ins>->comment, <ins>user_id</ins>->authenticated_user)| 
+| R08                | saves(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post) |
+| R09                | support(<ins>id</ins>, problem NN, browser NN, frequency NN CK frequency in  Frequency, impact NN CK impact >= 1 AND impact <= 5, email UK NN) | 
+| R10                | faq(<ins>id</ins>, question NN, answer NN) |
+| R11                | follow_tag(<ins>user_id</ins>->authenticated_user, <ins>tag_id</ins>->tag) |
+| R12                | vote_post(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post, like NN) | 
+| R13                | vote_comment(<ins>user_id</ins>->authenticated_user, <ins>comment_id</ins>->comment, like NN) |
+| R14                | block_user(<ins>user_id</ins>->authenticated_user, <ins>user_id</ins>->authenticated_user) |
+| R15                | follow_user(<ins>user_id</ins>->authenticated_user, <ins>user_id</ins>->authenticated_user) |
+| R16 | report(<ins>id</ins>, reported_date NN DF NOW(), closed NN DF false, closed_date, motive NN CK motive in Motive, user_assigned->authenticated_user DF NULL, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
+| R17                | notification(<ins>id</ins>, received_date NN, user_id->authenticated_user NN)  |
+| R18                | publish_notification(<ins>id</ins>, notification_id->notification NN, post_id->post NN) |
+| R19                | follow_notification(<ins>id</ins>, notification_id->notification NN, follower_id->authenticated_user NN) |
+| R20                | vote_notification(<ins>id</ins>, notification_id->notification NN, vote_id->vote NN) |
+| R21                | comment_notification(<ins>id</ins>, notification_id->notification NN, comment_id->comment NN) |
+| R22                | report_notification(<ins>id</ins>, notification_id->notification NN, reported_->report NN) |
 
+---
 Note: UK means UNIQUE KEY, NN means NOT NULL, DF means DEFAULT and CK means CHECK.
 
 ### 2. Domains
@@ -82,6 +78,9 @@ The Relational Schema requires the following additional domains:
 | CategoryTypes    | Enum(‘Music’,’ Tv Show’, ‘Cinema’, ‘Theatre’, ‘Literature’) |
 | PostTypes    | Enum(‘News’, ‘Article’, ’Review’) |
 | ReportMotive    | Enum(‘Fake news’, 'Inappropriate content', ’Abusive content’, ’Hate speech’, ’Other’) |
+| User Type | Enum('Regular', 'Moderator', 'System Manager') | 
+| Motive | Enum('Fake News', 'Innapropriate content', 'Abusive content', 'Hate speech', 'Other'  ) |
+| Frequency | Enum('Rarely', 'Often', 'Very Often') |
 
 ### 3. Functional Dependencies and schema validation
 
