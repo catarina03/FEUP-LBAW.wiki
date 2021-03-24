@@ -25,7 +25,7 @@ Figure 1: UML Class Diagram for the representation of the entities and their att
 * reported_date < closed_date
 * 1 <= impact <= 5
 * In the comment class, the id_comment references the main comment of the thread, if the comment is not a thread comment, this attribute is null.
-* The message of the notification is generated automatically acording to what is being notified
+* The message of the notification is generated automatically according to what is being notified.
 
 All other business rules are presented in the UML class diagram as UML notes.
 
