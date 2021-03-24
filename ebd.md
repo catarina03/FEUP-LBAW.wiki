@@ -55,8 +55,8 @@ Relation schemas are specified in the compact notation in the following table:
 | R11                | follow_tag(<ins>user_id</ins>->authenticated_user, <ins>tag_id</ins>->tag) |
 | R12                | vote_post(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post, like NN) | 
 | R13                | vote_comment(<ins>user_id</ins>->authenticated_user, <ins>comment_id</ins>->comment, like NN) |
-| R14                | block_user(<ins>user_id</ins>->authenticated_user, <ins>user_id</ins>->authenticated_user) |
-| R15                | follow_user(<ins>user_id</ins>->authenticated_user, <ins>user_id</ins>->authenticated_user) |
+| R14                | block_user(<ins>blocking_user</ins>->authenticated_user, <ins>blocked_user</ins>->authenticated_user) |
+| R15                | follow_user(<ins>following_user</ins>->authenticated_user, <ins>followed_user</ins>->authenticated_user) |
 | R16 | report(<ins>id</ins>, reported_date NN DF NOW(), closed NN DF false, closed_date, motive NN CK motive in Motive, user_reporting-> authenticated->user, user_assigned->authenticated_user DF NULL CK user_reporting != user_assigned, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
 | R17                | notification(<ins>id</ins>, created_date NN, user_id->authenticated_user NN)  |
 | R18                | publish_notification(<ins>id</ins>, notification_id->notification NN, post_id->post NN) |
@@ -90,67 +90,61 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | {id}  |
 | **Functional Dependencies:** |       |
-| FD0101          | id → {title, thumbnail, content, is_spoiler, created_at, n_views, id_type->type, id_category->category} |
+| FD0101          | id → {title, thumbnail, content, is_spoiler, created_at, n_views, type, category, user_id->authenticated_user} |
 | **NORMAL FORM** | BCNF               |
-
 
 | **TABLE R02**   | authenticated_user               |
 | --------------  | ---                |
 | **Keys**        | {id}, {username}, {email}  |
 | **Functional Dependencies:** |       |
-| FD0201          | id → {username, name, email, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, is_moderator, is_system_manager} |
-| FD0202          | username → {id, name, email, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, is_moderator, is_system_manager} |
-| FD0203          | email → {id, username, name, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, is_moderator, is_system_manager} |
+| FD0201          | id → {username, name, email, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow,user_type, profile_photo_path} |
+| FD0202          | username → {id, name, email, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, user_type, profile_photo_path} |
+| FD0203          | email → {id, username, name, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, user_type, profile_photo_path} |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R03**   | category               |
-| --------------  | ---                |
-| **Keys**        | {id}, {name} |
-| **Functional Dependencies:** |       |
-| FD0301          | id → {name} |
-| FD0302          | name → {id} |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R04**   | tag               |
+| **TABLE R03**   | tag               |
 | --------------  | ---                |
 | **Keys**        | { id }, { name }  |
 | **Functional Dependencies:** |       |
-| FD0401          | id → {name} |
-| FD0402          | name → {id} |
+| FD0301          | id → {name} |
+| FD0302          | name → {id} |
 | **NORMAL FORM** | BCNF               | 
 
-| **TABLE R05**   | type               |
+| **TABLE R04**   | post_tag               |
 | --------------  | ---                |
-| **Keys**        | { id },{name}      |
+| **Keys**        | {post_id, tag_id}  |
 | **Functional Dependencies:** |       |
-| FD0501          | id → {name} |
-| FD0502          | name → {id} |
-| **NORMAL FORM** | BCNF               | 
+| NONE          |  |
+| **NORMAL FORM** | BCNF               |
 
-
-| **TABLE R06**   | photo               |
+| **TABLE R05**   | photo               |
 | --------------  | ---                |
 | **Keys**        | {id}  |
-| **Functional Dependencies:** |       |
-| FD0601          | id → {path, id_post} |
+| **Functional Dependencies:** |       |    
+| FD0501          | id → {path, post_id} |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R07**   | comment               |
+| **TABLE R06**   | comment               |
 | --------------  | ---                |
 | **Keys**        | {id}  |
 | **Functional Dependencies:** |       |
-| FD0701          | id → {content, comment_date, id_post} |
+| FD0601          | id → {content, comment_date, post_id, comment_id} |
 | **NORMAL FORM** | BCNF               |
 
-
-| **TABLE R08**   | notification                |
+| **TABLE R07**   | user_comment               |
 | --------------  | ---                |
-| **Keys**        | { id }  |
+| **Keys**        | {comment_id, user_id}  |
 | **Functional Dependencies:** |       |
-| FD0801          | id → {message_text, received_date} |
+| NONE          |  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R08**   | saves             |
+| --------------  | ---                |
+| **Keys**        | {user_id, post_id}  |
+| **Functional Dependencies:** |       |
+| NONE          |  |
 | **NORMAL FORM** | BCNF               |
 
 
@@ -158,9 +152,8 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
-| FD0901          | id → {problem, browser, frequency, impact, contact} |
+| FD0901          | id → {problem, browser, frequency, impact, email} |
 | **NORMAL FORM** | BCNF               |
-
 
 | **TABLE R10**   | faq               |
 | --------------  | ---                |
@@ -172,183 +165,106 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R11**   | report_motive               |
+| **TABLE R11**   | follow_tag            |
 | --------------  | ---                |
-| **Keys**        | { id }, { motive }  |
-| **Functional Dependencies:** |       |
-| FD1101          | id → {motive} |
-| FD1102          | motive → {id} |
-| **NORMAL FORM** | BCNF               | 
-
-
-
-| **TABLE R12**   | post_tag               |
-| --------------  | ---                |
-| **Keys**        | {post_id, tag_id}  |
+| **Keys**        | {user_id,tag_id}  |
 | **Functional Dependencies:** |       |
 | NONE          |  |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R13**   | authors             |
+| **TABLE R12**   | vote_post             |
 | --------------  | ---                |
-| **Keys**        | {id_user,id_post}  |
+| **Keys**        | {user_id, post_id}  |
+| **Functional Dependencies:** |       |
+| FD1201          | user_id, post_id → {like} |
+| **NORMAL FORM** | BCNF               |
+
+
+| **TABLE R13**   | vote_comment               |
+| --------------  | ---                |
+| **Keys**        | {user_id, comment_id} |
+| **Functional Dependencies:** |       |
+| FD1301          | user_id, comment_id → {like} |
+| **NORMAL FORM** | BCNF               |
+
+
+| **TABLE R14**   | block_user             |
+| --------------  | ---                |
+| **Keys**        | {blocking_user, blocked_user}  |
 | **Functional Dependencies:** |       |
 | NONE          |  |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R14**   | saves             |
+| **TABLE R15**   | follow_user             |
 | --------------  | ---                |
-| **Keys**        | {id_user,id_post}  |
+| **Keys**        | {following_user , followed_user}  |
 | **Functional Dependencies:** |       |
 | NONE          |  |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R15**   | block             |
-| --------------  | ---                |
-| **Keys**        | {id_user,id_user}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R16**   | follow_user             |
-| --------------  | ---                |
-| **Keys**        | {id_user,id_user}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R17**   | assign_report             |
-| --------------  | ---                |
-| **Keys**        | {id_user,id_report}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
-
-
-
-| **TABLE R18**   | vote_post             |
-| --------------  | ---                |
-| **Keys**        | {id_user,id_post}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R19**   | follow_tag            |
-| --------------  | ---                |
-| **Keys**        | {id_user,id_tag}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
-
-
-
-| **TABLE R20**   | follow_category            |
-| --------------  | ---                |
-| **Keys**        | {id_user,id_category}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
-
-
-
-| **TABLE R21**   | follow_type            |
-| --------------  | ---                |
-| **Keys**        | {id_user,id_type}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R22**   | thread_comment               |
-| --------------  | ---                |
-| **Keys**        | {id_comment} |
-| **Functional Dependencies:** |       |
-| FD2201          | id_comment → {id_initial_comment} |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R23**   | vote_comment               |
-| --------------  | ---                |
-| **Keys**        | {id_user, id_comment} |
-| **Functional Dependencies:** |       |
-| FD2301          | id_user, id_comment → {like} |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R24**   | post_report             |
+| **TABLE R16**   | report             |
 | --------------  | ---                |
 | **Keys**        | {id} |
 | **Functional Dependencies:** |       |
-| FD2401          | id → {reported_date, id_motive, closed, closed_date, id_post} |
+| FD1601          | id → {reported_date, motive, closed, closed_date, user_reporting, user_assigned, post_reported, comment_reported} |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R25**   | comment_report             |
+| **TABLE R17**   | notification                |
 | --------------  | ---                |
-| **Keys**        | {id} |
+| **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
-| FD2501          | id → {reported_date, id_motive, closed, closed_date, id_comment} |
+| FD1701          | id → {created_date, user_id} |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R26**   | publish_notification            |
+| **TABLE R18**   | publish_notification            |
 | --------------  | ---                |
 | **Keys**        | {id} |
 | **Functional Dependencies:** |       |
-| FD2601          | id → {id_user, message, received_date, id_post} |
-| **NORMAL FORM** | BCNF               |
-
-
-
-| **TABLE R27**   | follow_notification            |
-| --------------  | ---                |
-| **Keys**        | {id} |
-| **Functional Dependencies:** |       |
-| FD2701          | id → {id_receiver_use, message, received_date, id_follower} |
+| FD1801          | id → {notification_id, post_id} |
 | **NORMAL FORM** | BCNF               |
 
 
 
-| **TABLE R28**   | vote_notification            |
+| **TABLE R19**   | follow_notification            |
 | --------------  | ---                |
 | **Keys**        | {id} |
 | **Functional Dependencies:** |       |
-| FD2801          | id → {message, received_date, id_user, id_post} |
+| FD1901          | id → {notification_id, follower_id} |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R29**   | comment_notification            |
+| **TABLE R20**   | vote_notification            |
 | --------------  | ---                |
 | **Keys**        | {id} |
 | **Functional Dependencies:** |       |
-| FD2901          | id → {id_user, message, received_date,  id_comment} |
+| FD2001          | id → {notification_id, post_vote_id, comment_vote_id} |
+| **NORMAL FORM** | BCNF               |
+
+
+| **TABLE R21**   | comment_notification            |
+| --------------  | ---                |
+| **Keys**        | {id} |
+| **Functional Dependencies:** |       |
+| FD2101          | id → {notification_id, comment_id} |
 | **NORMAL FORM** | BCNF               |
 
 
 
-| **TABLE R30**   | post_report_notification         |
+| **TABLE R22**   | report_notification         |
 | --------------  | ---                |
 | **Keys**        | {id} |
 | **Functional Dependencies:** |       |
-| FD3001          | id → {message, received_date, id_post_report} |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R31**   | comment_report_notification            |
-| --------------  | ---                |
-| **Keys**        | {id} |
-| **Functional Dependencies:** |       |
-| FD3101          | id → {message, received_date, id_comment_report} |
+| FD2201          | id → {notification_id, reported_id} |
 | **NORMAL FORM** | BCNF               |
 
 
 As it has been proved, all relation schemas are in Boyce–Codd Normal Form and therefore there is no need to do any normalization.
+
 
 
 ### 4. SQL Code
