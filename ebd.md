@@ -57,7 +57,7 @@ Relation schemas are specified in the compact notation in the following table:
 | R13                | vote_comment(<ins>user_id</ins>->authenticated_user, <ins>comment_id</ins>->comment, like NN) |
 | R14                | block_user(<ins>blocking_user</ins>->authenticated_user, <ins>blocked_user</ins>->authenticated_user) |
 | R15                | follow_user(<ins>following_user</ins>->authenticated_user, <ins>followed_user</ins>->authenticated_user) |
-| R16 | report(<ins>id</ins>, reported_date NN DF NOW(), closed NN DF false, closed_date, motive NN CK motive in Motive, user_reporting-> authenticated->user, user_assigned->authenticated_user DF NULL CK user_reporting != user_assigned, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
+| R16 | report(<ins>id</ins>, reported_date NN DF NOW(), closed NN DF false, closed_date, motive NN CK motive in ReportMotive, user_reporting-> authenticated->user, user_assigned->authenticated_user DF NULL CK user_reporting != user_assigned, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
 | R17                | notification(<ins>id</ins>, created_date NN, user_id->authenticated_user NN)  |
 | R18                | publish_notification(<ins>id</ins>, notification_id->notification NN, post_id->post NN) |
 | R19                | follow_notification(<ins>id</ins>, notification_id->notification NN, follower_id->authenticated_user NN) |
@@ -79,7 +79,6 @@ The Relational Schema requires the following additional domains:
 | PostTypes    | Enum(‘News’, ‘Article’, ’Review’) |
 | ReportMotive    | Enum(‘Fake news’, 'Inappropriate content', ’Abusive content’, ’Hate speech’, ’Other’) |
 | User Type | Enum('Regular', 'Moderator', 'System Manager') | 
-| Motive | Enum('Fake News', 'Innapropriate content', 'Abusive content', 'Hate speech', 'Other'  ) |
 | Frequency | Enum('Rarely', 'Often', 'Very Often') |
 
 ### 3. Functional Dependencies and schema validation
