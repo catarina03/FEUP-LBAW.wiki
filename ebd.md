@@ -8,7 +8,7 @@ The goal of this artifact is to identify and describe the entities of our domain
 
 ### 1. Class diagram
 
-![UML_A4](uploads/766147e34f114f8b8071289e880e5608/UML_A4.png)
+![UML_A4](uploads/e28ad15ff6b5fd55a888dab2a2e99130/UML_A4.png)
 
 Figure 1: UML Class Diagram for the representation of the entities and their attributes and the relationships between them
 
