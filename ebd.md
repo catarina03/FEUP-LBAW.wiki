@@ -57,13 +57,13 @@ Relation schemas are specified in the compact notation in the following table:
 | R13                | vote_comment(<ins>user_id</ins>->authenticated_user, <ins>comment_id</ins>->comment, like NN) |
 | R14                | block_user(<ins>user_id</ins>->authenticated_user, <ins>user_id</ins>->authenticated_user) |
 | R15                | follow_user(<ins>user_id</ins>->authenticated_user, <ins>user_id</ins>->authenticated_user) |
-| R16 | report(<ins>id</ins>, reported_date NN DF NOW(), closed NN DF false, closed_date, motive NN CK motive in Motive, user_assigned->authenticated_user DF NULL, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
-| R17                | notification(<ins>id</ins>, received_date NN, user_id->authenticated_user NN)  |
+| R16 | report(<ins>id</ins>, reported_date NN DF NOW(), closed NN DF false, closed_date, motive NN CK motive in Motive, user_reporting-> authenticated->user, user_assigned->authenticated_user DF NULL CK user_reporting != user_assigned, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
+| R17                | notification(<ins>id</ins>, created_date NN, user_id->authenticated_user NN)  |
 | R18                | publish_notification(<ins>id</ins>, notification_id->notification NN, post_id->post NN) |
 | R19                | follow_notification(<ins>id</ins>, notification_id->notification NN, follower_id->authenticated_user NN) |
-| R20                | vote_notification(<ins>id</ins>, notification_id->notification NN, vote_id->vote NN) |
+| R20                | vote_notification(<ins>id</ins>, notification_id->notification NN, post_vote_id->vote _post, comment_vote_id->vote_comment CK (post_vote_id is NULL OR comment_vote_id is NULL) AND NOT(post_vote_id is NULL AND comment_vote_id is NULL))  |
 | R21                | comment_notification(<ins>id</ins>, notification_id->notification NN, comment_id->comment NN) |
-| R22                | report_notification(<ins>id</ins>, notification_id->notification NN, reported_->report NN) |
+| R22                | report_notification(<ins>id</ins>, notification_id->notification NN, reported_id->report NN) |
 
 ---
 Note: UK means UNIQUE KEY, NN means NOT NULL, DF means DEFAULT and CK means CHECK.
