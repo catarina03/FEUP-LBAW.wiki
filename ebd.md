@@ -431,8 +431,8 @@ CREATE TABLE report(
     closed BOOLEAN NOT NULL DEFAULT false,
     closed_date DATE,
     motive report_motives NOT NULL,
-    user_reporting integer NOT NULL REFERENCES authenticated_user(id) ON DELETE CASCADE,
-    user_assigned integer NOT NULL REFERENCES authenticated_user(id) ON DELETE CASCADE,
+    user_reporting integer REFERENCES authenticated_user(id) ON DELETE CASCADE,
+    user_assigned integer REFERENCES authenticated_user(id) ON DELETE CASCADE,
     comment_reported integer REFERENCES comment(id) ON DELETE CASCADE,
     post_reported integer  REFERENCES post(id) ON DELETE CASCADE,
     CHECK(user_reporting IS DISTINCT FROM user_assigned), 
@@ -478,6 +478,7 @@ CREATE TABLE report_notification(
     notification_id integer NOT NULL REFERENCES notification(id) ON DELETE CASCADE,
     reported integer NOT NULL REFERENCES report(id) ON DELETE CASCADE
 );
+
 
 
 
