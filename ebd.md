@@ -8,7 +8,7 @@ The goal of this artifact is to identify and describe the entities of our domain
 
 ### 1. Class diagram
 
-![UML_A4](uploads/e28ad15ff6b5fd55a888dab2a2e99130/UML_A4.png)
+![UML_A4](uploads/4130c50207e99ab2c36a4c158fcfd02f/UML_A4.png)
 
 Figure 1: UML Class Diagram for the representation of the entities and their attributes and the relationships between them
 
@@ -43,7 +43,7 @@ Relation schemas are specified in the compact notation in the following table:
 | Relation Identifier | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
 | R01                | post(<ins>id</ins>, title NN, thumbnail NN, content NN, is_spoiler NN DF false, created_at NN DF NOW(), n_views NN DF 0, type NN CK type in PostTypes , category NN CK category in CategoryTypes, user_id->authenticated_user NN)           |
-| R02                | authenticated_user(<ins>id</ins>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (NOW() - birthdate)>13, instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, user_type NN CK user_type in UserType, profile_photo_path)            |
+| R02                | authenticated_user(<ins>id</ins>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (NOW() - birthdate)>13, bio NN DEFAULT "Welcome to my profile!", instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, user_type NN CK user_type in UserType, profile_photo)            |
 | R03                | tag(<ins>id</ins>, name UK NN) |
 | R04                | post_tag(<ins>post_id</ins>->post, <ins>tag_id </ins>->tag) |
 | R05                | photo(<ins>id</ins>, path NN, post_id -> post NN) |
@@ -96,9 +96,9 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | {id}, {username}, {email}  |
 | **Functional Dependencies:** |       |
-| FD0201          | id → {username, name, email, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow,user_type, profile_photo_path} |
-| FD0202          | username → {id, name, email, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, user_type, profile_photo_path} |
-| FD0203          | email → {id, username, name, password, birthdate, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, user_type, profile_photo_path} |
+| FD0201          | id → {username, name, email, password, birthdate, bio, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow,user_type, profile_photo} |
+| FD0202          | username → {id, name, email, password, birthdate, bio, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, user_type, profile_photo} |
+| FD0203          | email → {id, username, name, password, birthdate, bio, instagram, twitter, facebook, linkedin, show_people_i_follow, show_tags_i_follow, user_type, profile_photo} |
 | **NORMAL FORM** | BCNF               |
 
 
