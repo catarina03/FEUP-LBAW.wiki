@@ -43,7 +43,7 @@ Relation schemas are specified in the compact notation in the following table:
 | Relation Identifier | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
 | R01                | post(<ins>id</ins>, title NN, thumbnail NN, content NN, is_spoiler NN DF false, created_at NN DF NOW(), n_views NN DF 0, type NN CK type in PostTypes , category NN CK category in CategoryTypes, user_id->authenticated_user NN)           |
-| R02                | authenticated_user(<ins>id</ins>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (NOW() - birthdate)>13, bio NN DEFAULT "Welcome to my profile!", instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, user_type NN CK user_type in UserType, profile_photo)            |
+| R02                | authenticated_user(<ins>id</ins>, username UK NN, name NN, email UK NN, password NN, birthdate NN CK (NOW() - birthdate)>13, bio NN DF "Welcome to my profile!", instagram, twitter, facebook, linkedin, show_people_i_follow NN DF false,  show_tags_i_follow NN DF false, user_type NN CK user_type in UserType, profile_photo)            |
 | R03                | tag(<ins>id</ins>, name UK NN) |
 | R04                | post_tag(<ins>post_id</ins>->post, <ins>tag_id </ins>->tag) |
 | R05                | photo(<ins>id</ins>, path NN, post_id -> post NN) |
