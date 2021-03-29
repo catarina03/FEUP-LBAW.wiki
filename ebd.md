@@ -464,10 +464,9 @@ CREATE TABLE vote_notification(
     id SERIAL PRIMARY KEY,
     notification_id integer NOT NULL REFERENCES notification(id) ON DELETE CASCADE,
     comment_id integer,
-	user_id integer NOT NULL,
-	post_id integer,
+    post_id integer,
     CONSTRAINT pk_vote_post_not FOREIGN KEY (user_id, post_id) REFERENCES vote_post(user_id, post_id) ON DELETE CASCADE,
-	CONSTRAINT pk_vote_comment_not FOREIGN KEY (user_id, comment_id) REFERENCES vote_comment(user_id, comment_id) ON DELETE CASCADE,
+    CONSTRAINT pk_vote_comment_not FOREIGN KEY (user_id, comment_id) REFERENCES vote_comment(user_id, comment_id) ON DELETE CASCADE,
     CHECK((comment_id IS NULL AND post_id IS NOT NULL) OR (comment_id IS NOT NULL AND post_id IS NULL))
 );
 
