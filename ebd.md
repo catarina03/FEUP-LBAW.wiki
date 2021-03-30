@@ -493,22 +493,39 @@ Link to the above script can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
-> This artifact contains the physical schema of the database. It specifies the estimated growth of all relations, the proposed indexes, the triggers, and user-defined functions needed to enforce AltArt's business rules. It also defines the transactions needed to guarantee the data's integrity and the scripts needed to create and populate the database.
+This artifact contains the physical schema of the database, specifying the estimated growth of all relations. It also specifies the most frequent queries and updates, the identification and characterisations of the indexes, the triggers and the transactions necessary to ensure the data's integrity, and the scripts needed to create and populate the database.  
 
 ### 1. Database Workload
  
-> A study of the predicted system load (database load), organized in subsections.  
+A study of the predicted system load, including the estimated growth of all relations, most import queries and updates.
  
 #### 1.1. Tuple Estimation
  
-> Estimate of tuples at each relation.  
 
 | **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
 | ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
+| R01 | post | thousands | dozens per week |
+| R02 | authenticated_user | tens of thousands | dozens per week |
+| R03 | tag | hundreds | dozens per week |
+| R04 | post_tag | thousands | dozens per week |
+| R05 | photo | tens of thousands | dozens per week|
+| R06 | comment | thousands | dozens per week |
+| R07 | user_comment | thousands | dozens per week |
+| R08 | saves | thousands | dozens per week |
+| R09 | support | dozens | units |
+| R10 | faq | units | no growth |
+| R11 | follow_tag | hundreds of thousands | dozens per week |
+| R12 | vote_post | tens of thousands | hundreds per week |
+| R13 | vote_comment | tens of thousands | dozens per week |
+| R14 | block_user | hundreds | units per week |
+| R15 | follow_user | thousands | dozens per week |
+| R16 | report | units | no growth |
+| R17 | notification | thousands | thousands per week|
+| R18 | publish_notification | hundreds | dozens per week |
+| R19 | follow_notification | hundreds | dozens per week |
+| R20 | vote_notification | tens of thousands | hundreds per week |
+| R21 | comment_notification | tens of thousands | hundreds per week|
+| R22 | report_notification | tens | no growth |
 
 #### 1.2. Frequent Queries
  
