@@ -493,7 +493,7 @@ Link to the above script can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
-> Brief presentation of the artefact goals.
+> This artifact contains the physical schema of the database. It specifies the estimated growth of all relations, the proposed indexes, the triggers, and user-defined functions needed to enforce AltArt's business rules. It also defines the transactions needed to guarantee the data's integrity and the scripts needed to create and populate the database.
 
 ### 1. Database Workload
  
