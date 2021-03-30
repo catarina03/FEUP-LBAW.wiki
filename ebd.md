@@ -582,10 +582,617 @@ A study of the predicted system load, including the estimated growth of all rela
  
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
-| **Trigger**      | TRIGGER01                              |
-| ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
-| `SQL code`                                             ||
+
+|  **Trigger**  | TRIGGER01 |
+| ----- | ----- |
+|  **Description** | A blocked authenticated_user cannot follow or be followed by the authenticated_user who blocked them. |
+| `SQL code` | TRIGGER01 |
+
+| **Trigger**  | TRIGGER02 |
+| ----- | ----- |
+| **Description** | An authenticated_user cannot vote on their own post. |
+| `SQL code` | TRIGGER03 |
+
+| **Trigger**  | TRIGGER03 |
+| ----- | ----- |
+| **Description** | An authenticated_user cannot vote on their own comment. |
+| `SQL code` | TRIGGER03 |
+
+| **Trigger**  | TRIGGER04 |
+| ----- | ----- |
+| **Description** | An author cannot comment on their own post, only in thread comments. |
+| `SQL code` | TRIGGER04 |
+
+| **Trigger**  | TRIGGER06 |
+| ----- | ----- |
+| **Description** | A comment timestamp has to be more recent than the its post timestamp. |
+| `SQL code` | TRIGGER06 |
+
+| **Trigger**  | TRIGGER07 |
+| ----- | ----- |
+| **Description** | There can only be 2 levels of comments (comments and thread comments), a thread comment to a thread comment is not allowed. |
+| `SQL code` | TRIGGER07 |
+
+| **Trigger**  | TRIGGER08 |
+| ----- | ----- |
+| **Description** | An authenticated_user cannot report their own post. |
+| `SQL code` | TRIGGER08 |
+
+| **Trigger**  | TRIGGER09 |
+| ----- | ----- |
+| **Description** | An authenticated_user cannot report their own comment. |
+| `SQL code` | TRIGGER09 |
+
+| **Trigger**  | TRIGGER10 |
+| ----- | ----- |
+| **Description** | A moderator/system manager cannot be assigned to their own post. |
+| `SQL code` | TRIGGER10 |
+
+| **Trigger**  | TRIGGER11 |
+| ----- | ----- |
+| **Description** | A moderator/system manager cannot be assigned to their own comment. |
+| `SQL code` | TRIGGER11 |
+
+| **Trigger**  | TRIGGER12 |
+| ----- | ----- |
+| **Description** | Generates a follow notification every time an authenticated_user follows another authenticated_user. |
+| `SQL code` | TRIGGER12 |
+
+| **Trigger**  | TRIGGER13 |
+| ----- | ----- |
+| **Description** | Generates a vote notification every time an authenticated_user votes on another authenticated_user's post. |
+| `SQL code` | TRIGGER13 |
+
+| **Trigger**  | TRIGGER14 |
+| ----- | ----- |
+| **Description** | Generates a vote notification every time an authenticated_user votes on another authenticated_user's comment. |
+| `SQL code` | TRIGGER14 |
+
+| **Trigger**  | TRIGGER15 |
+| ----- | ----- |
+| **Description** | Generates a report notification every time an authenticated_user reports another authenticated_user's post or comment. |
+| `SQL code` | TRIGGER15 |
+
+| **Trigger**  | TRIGGER16 |
+| ----- | ----- |
+| **Description** | Generates a comment notification every time an authenticated_user comments on another authenticated_user's post. |
+| `SQL code` | TRIGGER16 |
+
+| **Trigger**  | TRIGGER17 |
+| ----- | ----- |
+| **Description** | Generates a comment notification every time an authenticated_user leaves a comment in thread. |
+| `SQL code` | TRIGGER17 |
+
+
+## TRIGGER01
+```sql 
+CREATE FUNCTION block_user() RETURNS TRIGGER AS 
+$BODY$ 
+BEGIN 
+	IF EXISTS (
+		SELECT *
+			FROM follow_user 
+			WHERE NEW.blocked_user = following_user AND NEW.blocking_user = followed_user
+         )  
+		THEN
+			DELETE
+				FROM follow_user
+				WHERE NEW.blocked_user = following_user AND NEW.blocking_user = followed_user; 
+	END IF;
+	
+	IF EXISTS (
+			SELECT *
+			FROM follow_user 
+	 		WHERE NEW.blocking_user = following_user AND NEW.blocked_user = followed_user
+          )  
+		THEN 
+			DELETE
+				FROM follow_user
+				WHERE NEW.blocking_user = following_user AND NEW.blocked_user = followed_user;
+	END IF;
+
+	RETURN NEW; 
+END 
+$BODY$ 
+LANGUAGE plpgsql;
+
+CREATE TRIGGER block_user 
+	AFTER INSERT ON block_user 
+	FOR EACH ROW 
+	EXECUTE PROCEDURE block_user();
+```
+
+
+## TRIGGER02
+```sql
+CREATE FUNCTION check_vote_post() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (
+		SELECT *
+			FROM post
+			WHERE NEW.post_id = id AND NEW.user_id = user_id)
+		THEN
+			RAISE EXCEPTION 'An authenticated_user cannot vote on their own post.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_vote_post
+    AFTER INSERT ON vote_post
+    FOR EACH ROW
+    EXECUTE PROCEDURE check_vote_post();
+```
+
+## TRIGGER03
+```sql
+CREATE FUNCTION check_vote_comment() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+   IF EXISTS (
+		SELECT *
+			FROM comment INNER JOIN user_comment ON comment.id = user_comment.comment_id 
+			WHERE NEW.comment_id = comment.id AND NEW.user_id = user_comment.user_id)
+		THEN
+			RAISE EXCEPTION 'An authenticated_user cannot vote on their own comment.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_vote_comment
+    AFTER INSERT ON vote_comment
+    FOR EACH ROW
+    EXECUTE PROCEDURE check_vote_comment();
+```
+
+
+## TRIGGER04
+```sql
+CREATE FUNCTION check_post_comment_author() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+   IF EXISTS (
+		SELECT comment.id
+		FROM comment INNER JOIN post
+        ON comment.post_id = post.id
+        WHERE NEW.user_id = post.user_id
+        )
+	THEN
+		RAISE EXCEPTION 'The author cannot comment on their own post, only in thread comments.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_post_comment_author
+    AFTER INSERT ON user_comment
+    FOR EACH ROW
+    EXECUTE PROCEDURE check_post_comment_author();
+```
+
+## TRIGGER05
+```sql
+CREATE FUNCTION check_comment_date() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (
+		SELECT *
+		FROM post
+		WHERE NEW.post_id = id AND NEW.comment_date::timestamp < created_at::timestamp
+    )
+		THEN
+			RAISE EXCEPTION 'A comment timestamp has to be more recent than the its post timestamp.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_comment_date
+   AFTER INSERT ON comment
+   FOR EACH ROW
+   EXECUTE PROCEDURE check_comment_date();
+```
+
+## TRIGGER06
+```sql
+CREATE FUNCTION check_thread_comment_date() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (
+		SELECT *
+		FROM comment
+		WHERE NEW.comment_id = id AND NEW.comment_date::timestamp < comment_date::timestamp
+        )
+	THEN
+		RAISE EXCEPTION 'A thread comment timestamp has to be more recent than the its comment timestamp.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_thread_comment_date
+    AFTER INSERT ON comment
+    FOR EACH ROW
+    EXECUTE PROCEDURE check_thread_comment_date();
+```
+
+## TRIGGER07
+```sql
+CREATE FUNCTION check_thread_comment() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (
+		SELECT *
+		FROM comment c1 INNER JOIN comment c2
+        ON (c1.comment_id = c2.id)
+        WHERE NEW.comment_id = c1.id AND c2.comment_id IS NOT NULL
+        ) 
+	THEN
+		RAISE EXCEPTION 'There can only be 2 levels of comments (comments and thread comments), a thread comment to a thread comment is not allowed.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_thread_comment
+    AFTER INSERT ON comment
+    FOR EACH ROW
+    EXECUTE PROCEDURE check_thread_comment();
+```
+
+
+## TRIGGER08
+```sql
+CREATE FUNCTION check_post_report_author() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NEW.post_reported IS NOT NULL AND EXISTS (
+		SELECT *
+		FROM report INNER JOIN post
+        ON NEW.post_reported = post.id
+        WHERE NEW.user_reporting = post.user_id
+        ) 
+	THEN
+		RAISE EXCEPTION 'An authenticated_user cannot report their own post.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_post_report_author
+   AFTER INSERT ON report
+   FOR EACH ROW
+   EXECUTE PROCEDURE check_post_report_author();
+```
+
+
+## TRIGGER09
+```sql
+CREATE FUNCTION check_comment_report_author() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NEW.comment_reported IS NOT NULL AND EXISTS (
+		SELECT *
+		FROM report INNER JOIN user_comment
+        ON NEW.comment_reported = user_comment.comment_id
+        WHERE NEW.user_reporting = user_comment.user_id
+        ) 
+	THEN
+		RAISE EXCEPTION 'An authenticated_user cannot report their own comment.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_comment_report_author
+   AFTER INSERT ON report
+   FOR EACH ROW
+   EXECUTE PROCEDURE check_comment_report_author();
+```
+
+
+## TRIGGER10
+```sql
+CREATE FUNCTION check_post_report_assignment() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NEW.post_reported IS NOT NULL AND EXISTS (
+		SELECT *
+		FROM report INNER JOIN post
+        ON NEW.post_reported = post.id
+        WHERE NEW.user_assigned = post.user_id
+        ) 
+	THEN
+		RAISE EXCEPTION 'A moderator/system manager cannot be assigned to their own post.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_post_report_assignment
+   AFTER INSERT ON report
+   FOR EACH ROW
+   EXECUTE PROCEDURE check_post_report_assignment();
+```
+
+
+## TRIGGER11
+```sql
+CREATE FUNCTION check_comment_report_assignment() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NEW.comment_reported IS NOT NULL AND EXISTS (
+		SELECT *
+		FROM report INNER JOIN user_comment
+        ON NEW.comment_reported = user_comment.comment_id
+        WHERE NEW.user_assigned = user_comment.user_id
+        ) 
+	THEN
+		RAISE EXCEPTION 'A moderator/system manager cannot be assigned to their own comment.';
+	END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER check_comment_report_assignment
+   AFTER INSERT ON report
+   FOR EACH ROW
+   EXECUTE PROCEDURE check_comment_report_assignment();
+```
+
+## TRIGGER12
+```sql
+CREATE FUNCTION generate_follow_notification() RETURNS TRIGGER AS
+$BODY$
+declare
+   new_notification_id integer;
+BEGIN
+   WITH temp_table AS (
+      INSERT INTO notification (user_id) VALUES (NEW.followed_user) RETURNING *
+   )
+
+   SELECT id INTO new_notification_id
+   FROM temp_table;
+
+   INSERT INTO follow_notification (notification_id, follower_id) 
+      VALUES ( new_notification_id, NEW.following_user);
+	
+	RETURN NULL;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER generate_follow_notification
+   AFTER INSERT ON follow_user
+   FOR EACH ROW
+   EXECUTE PROCEDURE generate_follow_notification();
+```
+
+## TRIGGER13
+```sql
+CREATE FUNCTION generate_vote_post_notification() RETURNS TRIGGER AS
+$BODY$
+declare
+   notification_receiver_id integer;
+   new_notification_id integer;
+BEGIN
+   IF NEW.like = true THEN
+      SELECT user_id INTO notification_receiver_id
+      FROM post
+      WHERE NEW.post_id = post.id;
+
+      WITH temp_table AS (
+         INSERT INTO notification (user_id) VALUES (notification_receiver_id) RETURNING *
+      )
+
+      SELECT id INTO new_notification_id
+      FROM temp_table;
+
+      INSERT INTO vote_notification (notification_id, user_id, post_id) 
+         VALUES (new_notification_id, NEW.user_id, NEW.post_id);
+   END IF;
+	
+	RETURN NULL;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER generate_vote_post_notification
+   AFTER INSERT ON vote_post
+   FOR EACH ROW
+   EXECUTE PROCEDURE generate_vote_post_notification();
+```
+
+
+## TRIGGER14
+```sql
+CREATE FUNCTION generate_vote_comment_notification() RETURNS TRIGGER AS
+$BODY$
+declare
+   notification_receiver_id integer;
+   new_notification_id integer;
+BEGIN
+   IF NEW.like = true THEN
+      SELECT user_comment.user_id INTO notification_receiver_id
+      FROM comment INNER JOIN user_comment 
+      ON comment.id = user_comment.comment_id
+      WHERE NEW.comment_id = comment.id;
+
+      WITH temp_table AS (
+         INSERT INTO notification (user_id) VALUES (notification_receiver_id) RETURNING *
+      )
+
+      SELECT id INTO new_notification_id
+      FROM temp_table;
+
+      INSERT INTO vote_notification (notification_id, user_id, comment_id) 
+         VALUES (new_notification_id, NEW.user_id, NEW.comment_id);
+   END IF;
+	
+	RETURN NULL;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER generate_vote_comment_notification
+   AFTER INSERT ON vote_comment
+   FOR EACH ROW
+   EXECUTE PROCEDURE generate_vote_comment_notification();
+```
+
+
+## TRIGGER15
+```sql
+CREATE FUNCTION generate_report_notification() RETURNS TRIGGER AS
+$BODY$
+declare                  
+   notification_user_id integer;
+   new_notification_id integer;
+BEGIN
+   IF New.post_reported IS NOT NULL THEN
+
+      SELECT post.user_id INTO notification_user_id
+      FROM post INNER JOIN authenticated_user
+      ON post.user_id = authenticated_user.id
+      WHERE new.post_reported = post.id;
+
+      with temp_table as (
+         INSERT INTO notification (user_id) VALUES (notification_user_id) RETURNING *
+      )
+
+      SELECT id INTO new_notification_id
+      FROM temp_table;
+
+      INSERT INTO report_notification (notification_id, reported) 
+         VALUES (new_notification_id, NEW.id);
+   END IF;
+
+   
+   IF New.comment_reported IS NOT NULL THEN
+
+      SELECT user_comment.user_id INTO notification_user_id
+      FROM comment INNER JOIN user_comment
+      ON comment.id = user_comment.comment_id
+      WHERE new.comment_reported = comment.id;
+
+      with temp_table as (
+         INSERT INTO notification (user_id) VALUES (notification_user_id) RETURNING *
+      )
+
+      SELECT id INTO new_notification_id
+      FROM temp_table;
+
+      INSERT INTO report_notification (notification_id, reported) 
+         VALUES (new_notification_id, NEW.id);
+   END IF;
+
+	RETURN NULL;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER generate_report_notification
+   AFTER INSERT ON report
+   FOR EACH ROW
+   EXECUTE PROCEDURE generate_report_notification();
+```
+
+
+## TRIGGER16
+```sql
+CREATE FUNCTION generate_comment_notification() RETURNS TRIGGER AS
+$BODY$
+declare                  
+   notification_user_id integer;
+   new_notification_id integer;
+BEGIN
+   IF New.comment_id IS NULL THEN
+
+      SELECT user_id INTO notification_user_id
+      FROM "comment" INNER JOIN post ON ("comment".post_id = post.id)
+      WHERE post.id = NEW.post_id;
+      
+      with temp_table as (
+         INSERT INTO notification (user_id) VALUES (notification_user_id) RETURNING *
+      )
+
+      SELECT id INTO new_notification_id
+      FROM temp_table;
+
+      INSERT INTO comment_notification (notification_id, comment_id) 
+         VALUES (new_notification_id, NEW.id);
+   END IF;
+
+	RETURN NULL;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER generate_comment_notification
+   AFTER INSERT ON "comment"
+   FOR EACH ROW
+   EXECUTE PROCEDURE generate_comment_notification();
+```
+
+
+## TRIGGER17
+```sql
+CREATE FUNCTION generate_thread_comment_notification() RETURNS TRIGGER AS
+$BODY$
+declare                  
+   notification_user_id integer;
+   new_notification_id integer;
+BEGIN
+   IF New.comment_id IS NOT NULL THEN
+
+      SELECT user_comment.user_id INTO notification_user_id
+      FROM user_comment 
+      WHERE NEW.comment_id = user_comment.comment_id;
+      
+      with temp_table as (
+         INSERT INTO notification (user_id) VALUES (notification_user_id) RETURNING *
+      )
+
+      SELECT id INTO new_notification_id
+      FROM temp_table;
+
+      INSERT INTO comment_notification (notification_id, comment_id) 
+         VALUES (new_notification_id, NEW.id);
+   END IF;
+
+	RETURN NULL;
+END
+$BODY$
+LANGUAGE plpgsql;
+ 
+CREATE TRIGGER generate_thread_comment_notification
+   AFTER INSERT ON "comment"
+   FOR EACH ROW
+   EXECUTE PROCEDURE generate_thread_comment_notification();
+```
+
 
 ### 4. Transactions
  
