@@ -605,63 +605,68 @@ A study of the predicted system load, including the estimated growth of all rela
 
 | **Trigger**  | TRIGGER05 |
 | ----- | ----- |
-| **Description** | A comment timestamp has to be more recent than the its post timestamp. |
+| **Description** | A comment timestamp has to be more recent than its post timestamp. |
 | `SQL code` | [TRIGGER05](#trigger05) |
 
 | **Trigger**  | TRIGGER06 |
 | ----- | ----- |
-| **Description** | There can only be 2 levels of comments (comments and thread comments), a thread comment to a thread comment is not allowed. |
+| **Description** | A thread comment timestamp has to be more recent than the timestamp of the main comment. |
 | `SQL code` | [TRIGGER06](#trigger06) |
 
 | **Trigger**  | TRIGGER07 |
 | ----- | ----- |
-| **Description** | An authenticated_user cannot report their own post. |
+| **Description** | There can only be 2 levels of comments (comments and thread comments), a thread comment to a thread comment is not allowed. |
 | `SQL code` | [TRIGGER07](#trigger07) |
 
 | **Trigger**  | TRIGGER08 |
 | ----- | ----- |
-| **Description** | An authenticated_user cannot report their own comment. |
+| **Description** | An authenticated_user cannot report their own post. |
 | `SQL code` | [TRIGGER08](#trigger08) |
 
 | **Trigger**  | TRIGGER09 |
 | ----- | ----- |
-| **Description** | A moderator/system manager cannot be assigned to their own post. |
+| **Description** | An authenticated_user cannot report their own comment. |
 | `SQL code` | [TRIGGER09](#trigger09) |
 
 | **Trigger**  | TRIGGER10 |
 | ----- | ----- |
-| **Description** | A moderator/system manager cannot be assigned to their own comment. |
+| **Description** | A moderator/system manager cannot be assigned to their own post. |
 | `SQL code` | [TRIGGER10](#trigger10) |
 
 | **Trigger**  | TRIGGER11 |
 | ----- | ----- |
-| **Description** | Generates a follow notification every time an authenticated_user follows another authenticated_user. |
+| **Description** | A moderator/system manager cannot be assigned to their own comment. |
 | `SQL code` | [TRIGGER11](#trigger11) |
 
 | **Trigger**  | TRIGGER12 |
 | ----- | ----- |
-| **Description** | Generates a vote notification every time an authenticated_user votes on another authenticated_user's post. |
+| **Description** | Generates a follow notification every time an authenticated_user follows another authenticated_user. |
 | `SQL code` | [TRIGGER12](#trigger12) |
 
 | **Trigger**  | TRIGGER13 |
 | ----- | ----- |
-| **Description** | Generates a vote notification every time an authenticated_user votes on another authenticated_user's comment. |
+| **Description** | Generates a vote notification every time an authenticated_user votes on another authenticated_user's post. |
 | `SQL code` | [TRIGGER13](#trigger13) |
 
 | **Trigger**  | TRIGGER14 |
 | ----- | ----- |
-| **Description** | Generates a report notification every time an authenticated_user reports another authenticated_user's post or comment. |
+| **Description** | Generates a vote notification every time an authenticated_user votes on another authenticated_user's comment. |
 | `SQL code` | [TRIGGER14](#trigger14) |
 
 | **Trigger**  | TRIGGER15 |
 | ----- | ----- |
-| **Description** | Generates a comment notification every time an authenticated_user comments on another authenticated_user's post. |
+| **Description** | Generates a report notification every time an authenticated_user reports another authenticated_user's post or comment. |
 | `SQL code` | [TRIGGER15](#trigger15) |
 
 | **Trigger**  | TRIGGER16 |
 | ----- | ----- |
-| **Description** | Generates a comment notification every time an authenticated_user leaves a comment in thread. |
+| **Description** | Generates a comment notification every time an authenticated_user comments on another authenticated_user's post. |
 | `SQL code` | [TRIGGER16](#trigger16) |
+
+| **Trigger**  | TRIGGER17 |
+| ----- | ----- |
+| **Description** | Generates a comment notification every time an authenticated_user leaves a comment in thread. |
+| `SQL code` | [TRIGGER17](#trigger17) |
 
 
 ## TRIGGER01
