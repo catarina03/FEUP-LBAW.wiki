@@ -549,46 +549,122 @@ A study of the predicted system load, including the estimated growth of all rela
 
 ### 2. Proposed Indices
 
+Indices proposed to allow a faster server access.
+
 #### 2.1. Performance Indices
 
-> Indices proposed to improve the performance of the identified queries.  
-
-| **Index**           | IDX01                                  |
-| ---                 | ---                                    |
-| **Related queries** | SELECT01, ...                          |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+ Indices proposed to improve the performance of the identified queries.  
  
+| **INDEX**  | INDEX01 |
+| ----- | ----- |
+| **Related Queries** | SELECT16 |
+| **Index Relation** | post |
+| **Index attribute** | user_id |
+| **Index type** | Hash |
+| **Cardinality** | Medium |
+| **Clustering** | No |
+| **Justification** | Cardinality is medium:not a good candidate for clustering. The query doesn’t need support for range search nor sorting. The query is executed frequently. |
+| `SQL code` | [INDEX01](#index01) |
+
+##### INDEX01
+```sql
+    CREATE INDEX author_post ON post USING HASH(user_id);
+```
+
+| **INDEX**  | INDEX02 |
+| ----- | ----- |
+| **Related Queries** | SELECT01 |
+| **Index Relation** | post |
+| **Index attribute** | created_at |
+| **Index type** | Btree |
+| **Cardinality** | low |
+| **Clustering** | No |
+| **Justification** | Cardinality is low(a lot of posts can be published at the same date). There is no need for clustering. The query must support sorting by the index attribute. The query is executed many times. |
+| `SQL code` | [INDEX02](#index02) | 
+
+##### INDEX02
+```sql
+    CREATE INDEX post_date ON post USING BTREE(created_at);
+```
+
+| **INDEX**  | INDEX03 |
+| ----- | ----- |
+| **Related Queries** | SELECT15 |
+| **Index Relation** | follow_tag |
+| **Index attribute** | user_id |
+| **Index type** | Hash |
+| **Cardinality** | low |
+| **Clustering** | No |
+| **Justification** | Cardinality is low(a user can follow a lot of tags). There is no need for clustering. The query doesn’t need support for range search nor sorting by the index attribute. The query is executed many times.|
+| `SQL code` | [INDEX03](#index03) | 
+
+##### INDEX03
+```sql
+    CREATE INDEX user_tags ON follow_tag USING HASH(user_id);
+```
+
+| **INDEX**  | INDEX04 |
+| ----- | ----- |
+| **Related Queries** | SELECT11 |
+| **Index Relation** | authenticated_user |
+| **Index attribute** | username |
+| **Index type** | Hash |
+| **Cardinality** | low |
+| **Clustering** | No |
+| **Justification** | Cardinality is high(username is unique) : not a good candidate for clustering. The query doesn’t need support for range search. The query is executed many times. |
+| `SQL code` | [INDEX04](#index04) |  
+
+##### INDEX04
+```sql
+    CREATE INDEX user_type_idx ON authenticated_user USING HASH(username);
+```
+
+| **INDEX**  | INDEX05 |
+| ----- | ----- |
+| **Related Queries** | SELECT06 |
+| **Index Relation** | comment |
+| **Index attribute** | post_id |
+| **Index type** | Hash |
+| **Cardinality** | low |
+| **Clustering** | No |
+| **Justification** | Cardinality is low(a post can have many comments). The query doesn’t need support for range search. The query is executed many times. |
+| `SQL code` | [INDEX05](#index05) |
+
+##### INDEX05
+```sql
+    CREATE INDEX post_comments ON comment USING HASH(post_id);
+```
+
 #### 2.2. Full-text Search Indices 
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
+Indices created to implement full-text search 
 
-| **Index**           | IDX01                                  |
-| ---                 | ---                                    |
-| **Related queries** | SELECT01, ...                          |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+| **INDEX**  | INDEX06 |
+| ----- | ----- |
+| **Related Queries** | SELECT21 |
+| **Index Relation** | post |
+| **Index attribute** | title,content |
+| **Index type** | GIN |
+| **Clustering** | No |
+| **Justification** | Even though post data is dynamic, updates to the index attributes will be rare.GIN's lookup time is lower than GISTs. |
+| `SQL code` | [INDEX06](#index06) |
+
+##### INDEX06
+```sql
+    CREATE INDEX search_post ON post USING GIN(to_tsvector('english',content || ' ' || title));
+```
+
 
 ### 3. Triggers
  
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
-
+User-defined functions and triggers to maintain the systems overall data integrity.
 
 |  **Trigger**  | TRIGGER01 |
 | ----- | ----- |
 |  **Description** | A blocked authenticated_user cannot follow or be followed by the authenticated_user who blocked them. |
 | `SQL code` | [TRIGGER01](#trigger01) |
 
-## TRIGGER01
+#### TRIGGER01
 ```sql 
 CREATE FUNCTION block_user() RETURNS TRIGGER AS 
 $BODY$ 
@@ -631,7 +707,7 @@ CREATE TRIGGER block_user
 | **Description** | An authenticated_user cannot vote on their own post. |
 | `SQL code` | [TRIGGER02](#trigger02) |
 
-## TRIGGER02
+#### TRIGGER02
 ```sql
 CREATE FUNCTION check_vote_post() RETURNS TRIGGER AS
 $BODY$
@@ -660,7 +736,7 @@ CREATE TRIGGER check_vote_post
 | **Description** | An authenticated_user cannot vote on their own comment. |
 | `SQL code` | [TRIGGER03](#trigger03) |
 
-## TRIGGER03
+#### TRIGGER03
 ```sql
 CREATE FUNCTION check_vote_comment() RETURNS TRIGGER AS
 $BODY$
@@ -689,7 +765,7 @@ CREATE TRIGGER check_vote_comment
 | **Description** | An author cannot comment on their own post, only in thread comments. |
 | `SQL code` | [TRIGGER04](#trigger04) |
 
-## TRIGGER04
+#### TRIGGER04
 ```sql
 CREATE FUNCTION check_post_comment_author() RETURNS TRIGGER AS
 $BODY$
@@ -720,7 +796,7 @@ CREATE TRIGGER check_post_comment_author
 | **Description** | A comment timestamp has to be more recent than its post timestamp. |
 | `SQL code` | [TRIGGER05](#trigger05) |
 
-## TRIGGER05
+#### TRIGGER05
 ```sql
 CREATE FUNCTION check_comment_date() RETURNS TRIGGER AS
 $BODY$
@@ -750,7 +826,7 @@ CREATE TRIGGER check_comment_date
 | **Description** | A thread comment timestamp has to be more recent than the timestamp of the main comment. |
 | `SQL code` | [TRIGGER06](#trigger06) |
 
-## TRIGGER06
+#### TRIGGER06
 ```sql
 CREATE FUNCTION check_thread_comment_date() RETURNS TRIGGER AS
 $BODY$
@@ -780,7 +856,7 @@ CREATE TRIGGER check_thread_comment_date
 | **Description** | There can only be 2 levels of comments (comments and thread comments), a thread comment to a thread comment is not allowed. |
 | `SQL code` | [TRIGGER07](#trigger07) |
 
-## TRIGGER07
+#### TRIGGER07
 ```sql
 CREATE FUNCTION check_thread_comment() RETURNS TRIGGER AS
 $BODY$
@@ -811,7 +887,7 @@ CREATE TRIGGER check_thread_comment
 | **Description** | An authenticated_user cannot report their own post. |
 | `SQL code` | [TRIGGER08](#trigger08) |
 
-## TRIGGER08
+#### TRIGGER08
 ```sql
 CREATE FUNCTION check_post_report_author() RETURNS TRIGGER AS
 $BODY$
@@ -842,7 +918,7 @@ CREATE TRIGGER check_post_report_author
 | **Description** | An authenticated_user cannot report their own comment. |
 | `SQL code` | [TRIGGER09](#trigger09) |
 
-## TRIGGER09
+#### TRIGGER09
 ```sql
 CREATE FUNCTION check_comment_report_author() RETURNS TRIGGER AS
 $BODY$
@@ -873,7 +949,7 @@ CREATE TRIGGER check_comment_report_author
 | **Description** | A moderator/system manager cannot be assigned to their own post. |
 | `SQL code` | [TRIGGER10](#trigger10) |
 
-## TRIGGER10
+#### TRIGGER10
 ```sql
 CREATE FUNCTION check_post_report_assignment() RETURNS TRIGGER AS
 $BODY$
@@ -904,7 +980,7 @@ CREATE TRIGGER check_post_report_assignment
 | **Description** | A moderator/system manager cannot be assigned to their own comment. |
 | `SQL code` | [TRIGGER11](#trigger11) |
 
-## TRIGGER11
+#### TRIGGER11
 ```sql
 CREATE FUNCTION check_comment_report_assignment() RETURNS TRIGGER AS
 $BODY$
