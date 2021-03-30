@@ -47,8 +47,7 @@ Relation schemas are specified in the compact notation in the following table:
 | R03                | tag(<ins>id</ins>, name UK NN) |
 | R04                | post_tag(<ins>post_id</ins>->post, <ins>tag_id </ins>->tag) |
 | R05                | photo(<ins>id</ins>, path NN, post_id -> post NN) |
-| R06                | comment(<ins>id</ins>, content NN,         
-user_id->authenticated_user NN, comment_date NN DF NOW(), comment_id-> comment, post_id -> post NN) |
+| R06                | comment(<ins>id</ins>, content NN, user_id->authenticated_user NN, comment_date NN DF NOW(), comment_id-> comment, post_id -> post NN) |
 | R07                | saves(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post) |
 | R08                | support(<ins>id</ins>, problem NN, browser NN, frequency NN CK frequency in  Frequency, impact NN CK impact >= 1 AND impact <= 5, email UK NN) | 
 | R09                | faq(<ins>id</ins>, question NN, answer NN) |
@@ -58,21 +57,7 @@ user_id->authenticated_user NN, comment_date NN DF NOW(), comment_id-> comment, 
 | R13                | block_user(<ins>blocking_user</ins>->authenticated_user, <ins>blocked_user</ins>->authenticated_user) |
 | R14                | follow_user(<ins>following_user</ins>->authenticated_user, <ins>followed_user</ins>->authenticated_user) |
 | R15 | report(<ins>id</ins>, reported_date NN DF NOW(), accepted, closed_date CK (reported_date < closed_date, motive NN CK motive in ReportMotive, user_reporting-> authenticated->user, user_assigned->authenticated_user DF NULL CK user_reporting != user_assigned, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
-
-| R16                | notification(<ins>id</ins>, created_date NN, notificated_user->authenticated_user NN), read NN DF false, type in NotificationType NN, post_id->post, follower_id->authenticated_user, comment_id->comment, voted_comment, voted_post, voted_user, reported_id
-CK(
-        (type = 'publish' AND post_id is not null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> publish notification
-        OR
-        (type = 'follow' AND post_id is null AND follower_id is not null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> follow notification
-        OR
-        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is not null AND voted_post is null AND voted_user is not null AND report_id is null) --> vote comment notification
-        OR
-        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is not null AND voted_user is not null AND report_id is null) --> vote post notification
-        OR
-        (type = 'comment' AND post_id is null AND follower_id is null AND comment_id is not null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> comment notification
-        OR
-        (type = 'report' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is not null) --> report notification
-    ) |
+| R16                | notification(<ins>id</ins>, created_date NN, notificated_user->authenticated_user NN), read NN DF false, type in NotificationType NN, post_id->post, follower_id->authenticated_user, comment_id->comment, voted_comment, voted_post, voted_user, reported_id, CK((type = 'publish' AND post_id is not null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> publish notification OR (type = 'follow' AND post_id is null AND follower_id is not null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> follow notification OR (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is not null AND voted_post is null AND voted_user is not null AND report_id is null) --> vote comment notification OR (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is not null AND voted_user is not null AND report_id is null) --> vote post notification OR (type = 'comment' AND post_id is null AND follower_id is null AND comment_id is not null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> comment notification OR (type = 'report' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is not null) --> report notification) |
 
 
 ---
@@ -407,27 +392,27 @@ CREATE TABLE notification(
     notificated_user integer NOT NULL REFERENCES authenticated_user(id) ON DELETE CASCADE,
     read BOOLEAN DEFAULT FALSE NOT NULL,
     type notification_types NOT NULL,
-    post_id integer REFERENCES post(id) ON DELETE CASCADE, --> publish notification
-    follower_id integer REFERENCES authenticated_user(id) ON DELETE CASCADE, --> follow notification
-    comment_id integer REFERENCES "comment"(id) ON DELETE CASCADE, --> comment notification
-    voted_comment integer, --> vote comment notification
-    voted_post integer, --> vote post notification
-    voted_user integer, --> vote notification
-    CONSTRAINT pk_vote_post_not FOREIGN KEY (voted_user, voted_post) REFERENCES vote_post(user_id, post_id) ON DELETE CASCADE, --> vote post notification
-    CONSTRAINT pk_vote_comment_not FOREIGN KEY (voted_user, voted_comment) REFERENCES vote_comment(user_id, comment_id) ON DELETE CASCADE, --> vote comment notification
-    report_id integer REFERENCES report(id) ON DELETE CASCADE, --> report notification
+    post_id integer REFERENCES post(id) ON DELETE CASCADE,
+    follower_id integer REFERENCES authenticated_user(id) ON DELETE CASCADE,
+    comment_id integer REFERENCES "comment"(id) ON DELETE CASCADE,
+    voted_comment integer, 
+    voted_post integer,
+    voted_user integer, 
+    CONSTRAINT pk_vote_post_not FOREIGN KEY (voted_user, voted_post) REFERENCES vote_post(user_id, post_id) ON DELETE CASCADE,
+    CONSTRAINT pk_vote_comment_not FOREIGN KEY (voted_user, voted_comment) REFERENCES vote_comment(user_id, comment_id) ON DELETE CASCADE,
+    report_id integer REFERENCES report(id) ON DELETE CASCADE,
     CHECK(
-        (type = 'publish' AND post_id is not null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> publish notification
+        (type = 'publish' AND post_id is not null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null)
         OR
-        (type = 'follow' AND post_id is null AND follower_id is not null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> follow notification
+        (type = 'follow' AND post_id is null AND follower_id is not null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null)
         OR
-        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is not null AND voted_post is null AND voted_user is not null AND report_id is null) --> vote comment notification
+        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is not null AND voted_post is null AND voted_user is not null AND report_id is null)
         OR
-        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is not null AND voted_user is not null AND report_id is null) --> vote post notification
+        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is not null AND voted_user is not null AND report_id is null)
         OR
-        (type = 'comment' AND post_id is null AND follower_id is null AND comment_id is not null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> comment notification
+        (type = 'comment' AND post_id is null AND follower_id is null AND comment_id is not null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null)
         OR
-        (type = 'report' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is not null) --> report notification
+        (type = 'report' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is not null) 
     )
 
 );
