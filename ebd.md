@@ -47,23 +47,33 @@ Relation schemas are specified in the compact notation in the following table:
 | R03                | tag(<ins>id</ins>, name UK NN) |
 | R04                | post_tag(<ins>post_id</ins>->post, <ins>tag_id </ins>->tag) |
 | R05                | photo(<ins>id</ins>, path NN, post_id -> post NN) |
-| R06                | comment(<ins>id</ins>, content NN, comment_date NN DF NOW(), comment_id-> comment, post_id -> post NN) |
-| R07                | user_comment(<ins>comment_id</ins>->comment, <ins>user_id</ins>->authenticated_user)| 
-| R08                | saves(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post) |
-| R09                | support(<ins>id</ins>, problem NN, browser NN, frequency NN CK frequency in  Frequency, impact NN CK impact >= 1 AND impact <= 5, email UK NN) | 
-| R10                | faq(<ins>id</ins>, question NN, answer NN) |
-| R11                | follow_tag(<ins>user_id</ins>->authenticated_user, <ins>tag_id</ins>->tag) |
-| R12                | vote_post(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post, like NN) | 
-| R13                | vote_comment(<ins>user_id</ins>->authenticated_user, <ins>comment_id</ins>->comment, like NN) |
-| R14                | block_user(<ins>blocking_user</ins>->authenticated_user, <ins>blocked_user</ins>->authenticated_user) |
-| R15                | follow_user(<ins>following_user</ins>->authenticated_user, <ins>followed_user</ins>->authenticated_user) |
-| R16 | report(<ins>id</ins>, reported_date NN DF NOW(), closed NN DF false, closed_date, motive NN CK motive in ReportMotive, user_reporting-> authenticated->user, user_assigned->authenticated_user DF NULL CK user_reporting != user_assigned, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
-| R17                | notification(<ins>id</ins>, created_date NN, user_id->authenticated_user NN)  |
-| R18                | publish_notification(<ins>id</ins>, notification_id->notification NN, post_id->post NN) |
-| R19                | follow_notification(<ins>id</ins>, notification_id->notification NN, follower_id->authenticated_user NN) |
-| R20                | vote_notification(<ins>id</ins>, notification_id->notification NN, post_vote_id->vote _post, comment_vote_id->vote_comment CK (post_vote_id is NULL OR comment_vote_id is NULL) AND NOT(post_vote_id is NULL AND comment_vote_id is NULL))  |
-| R21                | comment_notification(<ins>id</ins>, notification_id->notification NN, comment_id->comment NN) |
-| R22                | report_notification(<ins>id</ins>, notification_id->notification NN, reported_id->report NN) |
+| R06                | comment(<ins>id</ins>, content NN,         
+user_id->authenticated_user NN, comment_date NN DF NOW(), comment_id-> comment, post_id -> post NN) |
+| R07                | saves(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post) |
+| R08                | support(<ins>id</ins>, problem NN, browser NN, frequency NN CK frequency in  Frequency, impact NN CK impact >= 1 AND impact <= 5, email UK NN) | 
+| R09                | faq(<ins>id</ins>, question NN, answer NN) |
+| R10                | follow_tag(<ins>user_id</ins>->authenticated_user, <ins>tag_id</ins>->tag) |
+| R11                | vote_post(<ins>user_id</ins>->authenticated_user, <ins>post_id</ins>->post, like NN) | 
+| R12                | vote_comment(<ins>user_id</ins>->authenticated_user, <ins>comment_id</ins>->comment, like NN) |
+| R13                | block_user(<ins>blocking_user</ins>->authenticated_user, <ins>blocked_user</ins>->authenticated_user) |
+| R14                | follow_user(<ins>following_user</ins>->authenticated_user, <ins>followed_user</ins>->authenticated_user) |
+| R15 | report(<ins>id</ins>, reported_date NN DF NOW(), accepted, closed_date CK (reported_date < closed_date, motive NN CK motive in ReportMotive, user_reporting-> authenticated->user, user_assigned->authenticated_user DF NULL CK user_reporting != user_assigned, post_reported->post, comment_reported->comment CK (post_reported is NULL OR comment_reported is NULL) AND NOT(post_reported is NULL AND comment_reported is NULL)) | 
+
+| R16                | notification(<ins>id</ins>, created_date NN, notificated_user->authenticated_user NN), read NN DF false, type in NotificationType NN, post_id->post, follower_id->authenticated_user, comment_id->comment, voted_comment, voted_post, voted_user, reported_id
+CK(
+        (type = 'publish' AND post_id is not null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> publish notification
+        OR
+        (type = 'follow' AND post_id is null AND follower_id is not null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> follow notification
+        OR
+        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is not null AND voted_post is null AND voted_user is not null AND report_id is null) --> vote comment notification
+        OR
+        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is not null AND voted_user is not null AND report_id is null) --> vote post notification
+        OR
+        (type = 'comment' AND post_id is null AND follower_id is null AND comment_id is not null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> comment notification
+        OR
+        (type = 'report' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is not null) --> report notification
+    ) |
+
 
 ---
 Note: UK means UNIQUE KEY, NN means NOT NULL, DF means DEFAULT and CK means CHECK.
@@ -78,8 +88,9 @@ The Relational Schema requires the following additional domains:
 | CategoryTypes    | Enum(‘Music’,’ Tv Show’, ‘Cinema’, ‘Theatre’, ‘Literature’) |
 | PostTypes    | Enum(‘News’, ‘Article’, ’Review’) |
 | ReportMotive    | Enum(‘Fake news’, 'Inappropriate content', ’Abusive content’, ’Hate speech’, ’Other’) |
-| User Type | Enum('Regular', 'Moderator', 'System Manager') | 
+| UserType | Enum('Regular', 'Moderator', 'System Manager') | 
 | Frequency | Enum('Rarely', 'Often', 'Very Often') |
+| NotificationType| ENUM ('publish', 'follow', 'vote', 'comment', 'report')|
 
 ### 3. Functional Dependencies and schema validation
 
@@ -129,17 +140,11 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | {id}  |
 | **Functional Dependencies:** |       |
-| FD0601          | id → {content, comment_date, post_id, comment_id} |
+| FD0601          | id → {content, user_id, comment_date, post_id, comment_id} |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R07**   | user_comment               |
-| --------------  | ---                |
-| **Keys**        | {comment_id, user_id}  |
-| **Functional Dependencies:** |       |
-| NONE          |  |
-| **NORMAL FORM** | BCNF               |
 
-| **TABLE R08**   | saves             |
+| **TABLE R07**   | saves             |
 | --------------  | ---                |
 | **Keys**        | {user_id, post_id}  |
 | **Functional Dependencies:** |       |
@@ -147,7 +152,7 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R09**   | support                |
+| **TABLE R08**   | support                |
 | --------------  | ---                |
 | **Keys**        | { id, email }  |
 | **Functional Dependencies:** |       |
@@ -155,7 +160,7 @@ Validation of the relational schema:
 | FD0902 | email → {id, problem, browser, frequency, impact} |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R10**   | faq               |
+| **TABLE R09**   | faq               |
 | --------------  | ---                |
 | **Keys**        | {id},{question},{answer}    |
 | **Functional Dependencies:** |       |
@@ -165,7 +170,7 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R11**   | follow_tag            |
+| **TABLE R10**   | follow_tag            |
 | --------------  | ---                |
 | **Keys**        | {user_id,tag_id}  |
 | **Functional Dependencies:** |       |
@@ -173,7 +178,7 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R12**   | vote_post             |
+| **TABLE R11**   | vote_post             |
 | --------------  | ---                |
 | **Keys**        | {user_id, post_id}  |
 | **Functional Dependencies:** |       |
@@ -181,7 +186,7 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R13**   | vote_comment               |
+| **TABLE R12**   | vote_comment               |
 | --------------  | ---                |
 | **Keys**        | {user_id, comment_id} |
 | **Functional Dependencies:** |       |
@@ -189,7 +194,7 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R14**   | block_user             |
+| **TABLE R13**   | block_user             |
 | --------------  | ---                |
 | **Keys**        | {blocking_user, blocked_user}  |
 | **Functional Dependencies:** |       |
@@ -197,7 +202,7 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R15**   | follow_user             |
+| **TABLE R14**   | follow_user             |
 | --------------  | ---                |
 | **Keys**        | {following_user , followed_user}  |
 | **Functional Dependencies:** |       |
@@ -205,61 +210,19 @@ Validation of the relational schema:
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R16**   | report             |
+| **TABLE R15**   | report             |
 | --------------  | ---                |
 | **Keys**        | {id} |
 | **Functional Dependencies:** |       |
-| FD1601          | id → {reported_date, motive, closed, closed_date, user_reporting, user_assigned, post_reported, comment_reported} |
+| FD1601          | id → {reported_date, motive, accepted, closed_date, user_reporting, user_assigned, post_reported, comment_reported} |
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R17**   | notification                |
+| **TABLE R16**   | notification                |
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
-| FD1701          | id → {created_date, user_id} |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R18**   | publish_notification            |
-| --------------  | ---                |
-| **Keys**        | {id} |
-| **Functional Dependencies:** |       |
-| FD1801          | id → {notification_id, post_id} |
-| **NORMAL FORM** | BCNF               |
-
-
-
-| **TABLE R19**   | follow_notification            |
-| --------------  | ---                |
-| **Keys**        | {id} |
-| **Functional Dependencies:** |       |
-| FD1901          | id → {notification_id, follower_id} |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R20**   | vote_notification            |
-| --------------  | ---                |
-| **Keys**        | {id} |
-| **Functional Dependencies:** |       |
-| FD2001          | id → {notification_id, post_vote_id, comment_vote_id} |
-| **NORMAL FORM** | BCNF               |
-
-
-| **TABLE R21**   | comment_notification            |
-| --------------  | ---                |
-| **Keys**        | {id} |
-| **Functional Dependencies:** |       |
-| FD2101          | id → {notification_id, comment_id} |
-| **NORMAL FORM** | BCNF               |
-
-
-
-| **TABLE R22**   | report_notification         |
-| --------------  | ---                |
-| **Keys**        | {id} |
-| **Functional Dependencies:** |       |
-| FD2201          | id → {notification_id, reported_id} |
+| FD1701          | id → {created_date, notificated_user, read, type, post_id, follower_id, comment_id, voted_comment, voted_post, voted_user, report_id } |
 | **NORMAL FORM** | BCNF               |
 
 
@@ -361,7 +324,7 @@ CREATE TABLE post_tag(
 CREATE TABLE "comment"(
     id SERIAL PRIMARY KEY,
     content text NOT NULL,
-    user_id integer REFERENCES authenticated_user(id) ON DELETE CASCADE,
+    user_id integer NOT NULL REFERENCES authenticated_user(id) ON DELETE CASCADE,
     comment_date TIMESTAMP DEFAULT NOW() NOT NULL,
     post_id integer NOT NULL REFERENCES post(id) ON DELETE CASCADE,
     comment_id integer  REFERENCES "comment"(id) ON DELETE CASCADE
