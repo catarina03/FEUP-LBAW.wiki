@@ -440,26 +440,21 @@ A study of the predicted system load, including the estimated growth of all rela
 | ------------------ | ------------- | ------------------------- | -------- |
 | R01 | post | tens of thousands| dozens per week |
 | R02 | authenticated_user | tens of thousands | dozens per week |
-| R03 | tag | thousands | dozens per week |
-| R04 | post_tag | thousands | dozens per week |
+| R03 | tag | tens of thousands | dozens per week |
+| R04 | post_tag | tens of thousands | dozens per week |
 | R05 | photo | tens of thousands | dozens per week|
-| R06 | comment | thousands | dozens per week |
-| R07 | user_comment | thousands | dozens per week |
-| R08 | saves | thousands | dozens per week |
-| R09 | support | dozens | units |
-| R10 | faq | units | no growth |
-| R11 | follow_tag | hundreds of thousands | dozens per week |
-| R12 | vote_post | tens of thousands | hundreds per week |
-| R13 | vote_comment | tens of thousands | dozens per week |
-| R14 | block_user | hundreds | units per week |
-| R15 | follow_user | thousands | dozens per week |
-| R16 | report | units | no growth |
-| R17 | notification | thousands | thousands per week|
-| R18 | publish_notification | hundreds | dozens per week |
-| R19 | follow_notification | hundreds | dozens per week |
-| R20 | vote_notification | tens of thousands | hundreds per week |
-| R21 | comment_notification | tens of thousands | hundreds per week|
-| R22 | report_notification | tens | no growth |
+| R06 | comment | tens of thousands | dozens per week |
+| R07 | saves | tens of thousands | dozens per week |
+| R08 | support | dozens | no growth |
+| R09 | faq | units | no growth |
+| R10 | follow_tag | tens of thousands | dozens per week |
+| R11 | vote_post | hundreds of thousands | hundreds per week |
+| R12 | vote_comment | tens of thousands | dozens per week |
+| R13 | block_user | hundreds | units per week |
+| R14 | follow_user | tens of thousands | dozens per week |
+| R15 | report | dozens| no growth |
+| R16 | notification | hundreds of thousands| thousands per week|
+
 
 #### 1.2. Frequent Queries
  
