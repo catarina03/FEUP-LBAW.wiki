@@ -580,7 +580,8 @@ Indices created to implement full-text search
 
 ##### INDEX06
 ```sql
-    CREATE INDEX search_post ON post USING GIN( (setweight(to_tsvector('english',title),'A') || setweight(to_tsvector('english',content),'B')));
+    CREATE INDEX search_post ON post USING GIN( 
+        (setweight(to_tsvector('english',title),'A') ||  setweight(to_tsvector('english',content),'B')));
 ```
 
 
