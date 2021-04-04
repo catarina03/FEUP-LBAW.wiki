@@ -253,7 +253,7 @@ DROP TYPE IF EXISTS notification_types;
 CREATE TYPE category_types AS ENUM ('music', 'tv show', 'cinema', 'theatre', 'literature');
 CREATE TYPE post_types AS ENUM ('news', 'article','review');
 CREATE TYPE report_motives AS ENUM ('Fake news', 'Innapropriate content', 'Abusive content', 'Hate speech', 'Other');
-CREATE TYPE user_types AS ENUM ('Regular' , 'Moderator', 'System Manager');
+CREATE TYPE user_types AS ENUM ('System Manager', 'Moderator', 'Regular');
 CREATE TYPE frequency_types AS ENUM ('Rarely', 'Often', 'Very Often');
 CREATE TYPE notification_types AS ENUM ('publish', 'follow', 'vote', 'comment', 'report');
 
@@ -311,8 +311,9 @@ CREATE TABLE "comment"(
     content text NOT NULL,
     user_id integer NOT NULL REFERENCES authenticated_user(id) ON DELETE CASCADE,
     comment_date TIMESTAMP DEFAULT NOW() NOT NULL,
-    post_id integer NOT NULL REFERENCES post(id) ON DELETE CASCADE,
-    comment_id integer  REFERENCES "comment"(id) ON DELETE CASCADE
+    post_id integer REFERENCES post(id) ON DELETE CASCADE,
+    comment_id integer REFERENCES "comment"(id) ON DELETE CASCADE,
+    CHECK ((post_id is not null and comment_id is null) or (comment_id is not null and post_id is null))
 );
 
 
@@ -392,27 +393,27 @@ CREATE TABLE notification(
     notificated_user integer NOT NULL REFERENCES authenticated_user(id) ON DELETE CASCADE,
     read BOOLEAN DEFAULT FALSE NOT NULL,
     type notification_types NOT NULL,
-    post_id integer REFERENCES post(id) ON DELETE CASCADE,
-    follower_id integer REFERENCES authenticated_user(id) ON DELETE CASCADE,
-    comment_id integer REFERENCES "comment"(id) ON DELETE CASCADE,
-    voted_comment integer, 
-    voted_post integer,
-    voted_user integer, 
-    CONSTRAINT pk_vote_post_not FOREIGN KEY (voted_user, voted_post) REFERENCES vote_post(user_id, post_id) ON DELETE CASCADE,
-    CONSTRAINT pk_vote_comment_not FOREIGN KEY (voted_user, voted_comment) REFERENCES vote_comment(user_id, comment_id) ON DELETE CASCADE,
-    report_id integer REFERENCES report(id) ON DELETE CASCADE,
+    post_id integer REFERENCES post(id) ON DELETE CASCADE, --> publish notification
+    follower_id integer REFERENCES authenticated_user(id) ON DELETE CASCADE, --> follow notification
+    comment_id integer REFERENCES "comment"(id) ON DELETE CASCADE, --> comment notification
+    voted_comment integer, --> vote comment notification
+    voted_post integer, --> vote post notification
+    voted_user integer, --> vote notification
+    CONSTRAINT pk_vote_post_not FOREIGN KEY (voted_user, voted_post) REFERENCES vote_post(user_id, post_id) ON DELETE CASCADE, --> vote post notification
+    CONSTRAINT pk_vote_comment_not FOREIGN KEY (voted_user, voted_comment) REFERENCES vote_comment(user_id, comment_id) ON DELETE CASCADE, --> vote comment notification
+    report_id integer REFERENCES report(id) ON DELETE CASCADE, --> report notification
     CHECK(
-        (type = 'publish' AND post_id is not null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null)
+        (type = 'publish' AND post_id is not null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> publish notification
         OR
-        (type = 'follow' AND post_id is null AND follower_id is not null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null)
+        (type = 'follow' AND post_id is null AND follower_id is not null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> follow notification
         OR
-        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is not null AND voted_post is null AND voted_user is not null AND report_id is null)
+        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is not null AND voted_post is null AND voted_user is not null AND report_id is null) --> vote comment notification
         OR
-        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is not null AND voted_user is not null AND report_id is null)
+        (type = 'vote' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is not null AND voted_user is not null AND report_id is null) --> vote post notification
         OR
-        (type = 'comment' AND post_id is null AND follower_id is null AND comment_id is not null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null)
+        (type = 'comment' AND post_id is null AND follower_id is null AND comment_id is not null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is null) --> comment notification
         OR
-        (type = 'report' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is not null) 
+        (type = 'report' AND post_id is null AND follower_id is null AND comment_id is null AND voted_comment is null AND voted_post is null AND voted_user is null AND report_id is not null) --> report notification
     )
 
 );
