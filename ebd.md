@@ -941,12 +941,22 @@ CREATE TRIGGER check_comment_report_assignment
  
 > Transactions needed to assure the integrity of the data.  
 
-| SQL Reference   | Transaction Name                    |
+| T01   | Create Post                   |
 | --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code`                                   ||
+| Justification   | When creating a post, all related tables must also be inserted correctly. Read committed(default isolation level) is enough to guarantee these constraints.  |
+| Isolation level | Read Commited |
+| `Complete SQL Code`| [TRANSACTION01](#transaction01)|
 
+##TRANSACTION01
+```sql
+BEGIN;
+INSERT INTO 
+  post(title, thumbnail, content, is_spoiler, created_at, n_views, type, category, user_id)
+  VALUES($title, $thumbnail, $content, $is_spoiler, $created_at, $n_views, $type, $category,                              $user_id);
+  INSERT INTO post_tag(post_id, tag_id) VALUES($post_id, $tag_id);
+  INSERT INTO photo(photo, post_id) VALUES($photo, $post_id);
+COMMIT;
+```
 ### 5. Complete SQL Code
  
 > The database script must also include the SQL to populate a database with test data with an amount of tuples suitable for testing and with plausible values for the fields of the database.  
