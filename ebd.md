@@ -945,14 +945,15 @@ CREATE TRIGGER check_comment_report_assignment
 | --------------- | ----------------------------------- |
 | Justification   | When creating a post, all related tables must also be inserted correctly. Read committed(default isolation level) is enough to guarantee these constraints.  |
 | Isolation level | Read Commited |
-| `Complete SQL Code`| [TRANSACTION01](#transaction01)|
+| `Complete SQL Code`     | [TRANSACTION01](#transaction01)|
 
-##TRANSACTION01
+### TRANSACTION01
 ```sql
 BEGIN;
-INSERT INTO 
-  post(title, thumbnail, content, is_spoiler, created_at, n_views, type, category, user_id)
-  VALUES($title, $thumbnail, $content, $is_spoiler, $created_at, $n_views, $type, $category,                     $user_id);
+  INSERT INTO 
+    post(title, thumbnail, content, is_spoiler, created_at, n_views, type, category, user_id)
+    VALUES($title, $thumbnail, $content, $is_spoiler, $created_at, $n_views, $type, $category,  
+ $user_id);
   INSERT INTO post_tag(post_id, tag_id) VALUES($post_id, $tag_id);
   INSERT INTO photo(photo, post_id) VALUES($photo, $post_id);
 COMMIT;
