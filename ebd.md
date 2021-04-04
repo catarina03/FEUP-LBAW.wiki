@@ -952,7 +952,7 @@ CREATE TRIGGER check_comment_report_assignment
 BEGIN;
 INSERT INTO 
   post(title, thumbnail, content, is_spoiler, created_at, n_views, type, category, user_id)
-  VALUES($title, $thumbnail, $content, $is_spoiler, $created_at, $n_views, $type, $category,                              $user_id);
+  VALUES($title, $thumbnail, $content, $is_spoiler, $created_at, $n_views, $type, $category,                     $user_id);
   INSERT INTO post_tag(post_id, tag_id) VALUES($post_id, $tag_id);
   INSERT INTO photo(photo, post_id) VALUES($photo, $post_id);
 COMMIT;
