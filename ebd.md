@@ -957,6 +957,36 @@ BEGIN;
   INSERT INTO post_tag(post_id, tag_id) VALUES($post_id, $tag_id);
   INSERT INTO photo(photo, post_id) VALUES($photo, $post_id);
 COMMIT;
+```  
+
+
+| T02   | Update Post                   |
+| --------------- | ----------------------------------- |
+| Justification   | When updating a post, all related tables must also be updated correctly. Read committed(default isolation level) is enough to guarantee these constraints.  |
+| Isolation level | Read Commited |
+| `Complete SQL Code`     | [TRANSACTION02](#transaction02)|
+
+### TRANSACTION02
+```sql
+BEGIN;
+  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE; 
+  UPDATE post 
+  SET title=$title,thumbnail=$thum, content=$content, is_spoiler=$spoiler, 
+  type=$type, category=$category 
+  WHERE user_id = $id;
+--Tags
+--(
+DELETE FROM post_tag WHERE id = $pt_id;
+--OR
+INSERT INTO post_tag(post_id, tag_id) VALUES($post_id, $tag_id);
+--)* -> Zero or more
+--Photos
+--(
+DELETE FROM photo WHERE id = $photo_id;
+--OR
+INSERT INTO photo(photo, post_id) VALUES($photo, $post_id);
+--)* -> Zero or more
+COMMIT;
 ```
 ### 5. Complete SQL Code
  
