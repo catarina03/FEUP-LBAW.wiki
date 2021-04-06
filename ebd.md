@@ -939,7 +939,7 @@ CREATE TRIGGER check_comment_report_assignment
 
 ### 4. Transactions
  
-> Transactions needed to assure the integrity of the data.  
+ Transactions needed to assure the integrity of the data.  
 
 | T01   | Create Post                   |
 | --------------- | ----------------------------------- |
