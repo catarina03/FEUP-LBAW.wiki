@@ -1105,7 +1105,7 @@ CREATE TRIGGER generate_publish_notification
 
 ### 4. Transactions
  
-> Transactions needed to assure the integrity of the data.  
+ Transactions needed to assure the integrity of the data.  
 
 | T01   | Create Post                   |
 | --------------- | ----------------------------------- |
@@ -1135,7 +1135,6 @@ COMMIT;
 ### TRANSACTION02
 ```sql
 BEGIN;
-  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE; 
   UPDATE post 
   SET title=$title,thumbnail=$thum, content=$content, is_spoiler=$spoiler, 
   type=$type, category=$category 
