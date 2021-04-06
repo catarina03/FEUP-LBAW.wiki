@@ -595,12 +595,14 @@ User-defined functions and triggers to maintain the systems overall data integri
 CREATE FUNCTION block_user() RETURNS TRIGGER AS 
 $BODY$ 
 BEGIN 
-	DELETE
-	FROM follow_user
-	WHERE NEW.blocked_user = following_user AND NEW.blocking_user = followed_user
-   OR NEW.blocking_user = following_user AND NEW.blocked_user = followed_user;
+   DELETE
+   FROM follow_user
+   WHERE 
+      NEW.blocked_user = following_user AND NEW.blocking_user = followed_user
+      OR 
+      NEW.blocking_user = following_user AND NEW.blocked_user = followed_user;
 
-	RETURN NEW; 
+   RETURN NEW; 
 END 
 $BODY$ 
 LANGUAGE plpgsql;
@@ -619,23 +621,23 @@ CREATE TRIGGER block_user
 CREATE FUNCTION check_vote_post() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF EXISTS (
-		SELECT *
-			FROM post
-			WHERE NEW.post_id = id AND NEW.user_id = user_id)
-		THEN
-			RAISE EXCEPTION 'The author of a post cant like/dislike their own post.';
-	END IF;
+   IF EXISTS (
+      SELECT *
+      FROM post
+      WHERE NEW.post_id = id AND NEW.user_id = user_id)
+   THEN
+      RAISE EXCEPTION 'The author of a post cant like/dislike their own post.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
  
 CREATE TRIGGER check_vote_post
-    AFTER INSERT ON vote_post
-    FOR EACH ROW
-    EXECUTE PROCEDURE check_vote_post();
+   AFTER INSERT ON vote_post
+   FOR EACH ROW
+   EXECUTE PROCEDURE check_vote_post();
 ```   
 
 
@@ -647,14 +649,14 @@ CREATE FUNCTION check_vote_comment() RETURNS TRIGGER AS
 $BODY$
 BEGIN
    IF EXISTS (
-		SELECT *
-			FROM comment 
-			WHERE NEW.comment_id = comment.id AND NEW.user_id = comment.user_id)
-		THEN
-			RAISE EXCEPTION 'The author of a comment cant like/dislike their own comment.';
-	END IF;
+      SELECT *
+      FROM comment 
+      WHERE NEW.comment_id = comment.id AND NEW.user_id = comment.user_id)
+   THEN
+      RAISE EXCEPTION 'The author of a comment cant like/dislike their own comment.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -674,14 +676,14 @@ CREATE FUNCTION check_post_comment_author() RETURNS TRIGGER AS
 $BODY$
 BEGIN
    IF EXISTS (
-		   SELECT NEW.id
-			FROM post
-         WHERE NEW.post_id = post.id AND NEW.user_id = post.user_id)
-		THEN
-			RAISE EXCEPTION 'The author cannot comment on their own post.';
-	END IF;
+      SELECT NEW.id
+      FROM post
+      WHERE NEW.post_id = post.id AND NEW.user_id = post.user_id)
+   THEN
+      RAISE EXCEPTION 'The author cannot comment on their own post.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -701,16 +703,15 @@ CREATE FUNCTION check_comment_date() RETURNS TRIGGER AS
 $BODY$
 BEGIN
    IF EXISTS (
-		SELECT *
-		FROM post
-		WHERE NEW.post_id = id 
-      AND NEW.comment_date::timestamp < created_at::timestamp
-      )
-	   THEN
-		   RAISE EXCEPTION 'The comment has to be made more recently than the post.';
-	END IF;
+      SELECT *
+      FROM post
+      WHERE NEW.post_id = id 
+      AND NEW.comment_date::timestamp < created_at::timestamp)
+   THEN
+      RAISE EXCEPTION 'The comment has to be made more recently than the post.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -730,14 +731,14 @@ CREATE FUNCTION check_thread_comment_date() RETURNS TRIGGER AS
 $BODY$
 BEGIN
    IF EXISTS (
-		SELECT *
-			FROM comment
-			WHERE NEW.comment_id = id AND NEW.comment_date::timestamp < comment_date::timestamp)
-		THEN
-			RAISE EXCEPTION 'The thread comment has to be made more recently than the main comment.';
-	END IF;
+      SELECT *
+      FROM comment
+      WHERE NEW.comment_id = id AND NEW.comment_date::timestamp < comment_date::timestamp)
+   THEN
+      RAISE EXCEPTION 'The thread comment has to be made more recently than the main comment.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -755,16 +756,15 @@ CREATE TRIGGER check_thread_comment_date
 CREATE FUNCTION check_thread_comment() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF EXISTS (
-		   SELECT *
-			FROM comment c1
-         WHERE NEW.comment_id = c1.id AND c1.comment_id IS NOT NULL
-      ) 
-		THEN
-			RAISE EXCEPTION 'Comments can only have 2 levels.';
-	END IF;
+   IF EXISTS (
+      SELECT *
+      FROM comment c1
+      WHERE NEW.comment_id = c1.id AND c1.comment_id IS NOT NULL) 
+   THEN
+      RAISE EXCEPTION 'Comments can only have 2 levels.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -783,16 +783,15 @@ CREATE TRIGGER check_thread_comment
 CREATE FUNCTION check_post_report_author() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF NEW.post_reported IS NOT NULL AND EXISTS (
-         SELECT *
-         FROM post
-         WHERE NEW.post_reported = post.id AND NEW.user_reporting = post.user_id
-      ) 
-		THEN
-			RAISE EXCEPTION 'An authenticated user cannot report their own post.';
-	END IF;
+   IF NEW.post_reported IS NOT NULL AND EXISTS (
+      SELECT *
+      FROM post
+      WHERE NEW.post_reported = post.id AND NEW.user_reporting = post.user_id) 
+   THEN
+      RAISE EXCEPTION 'An authenticated user cannot report their own post.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -812,15 +811,14 @@ CREATE FUNCTION check_comment_report_author() RETURNS TRIGGER AS
 $BODY$
 BEGIN
    IF NEW.comment_reported IS NOT NULL AND EXISTS (
-         SELECT *
-         FROM comment
-         WHERE NEW.comment_reported = comment.id AND NEW.user_reporting = comment.user_id
-      ) 
-		THEN
-			RAISE EXCEPTION 'An authenticated user cannot report their own comment.';
-	END IF;
+      SELECT *
+      FROM comment
+      WHERE NEW.comment_reported = comment.id AND NEW.user_reporting = comment.user_id) 
+   THEN
+      RAISE EXCEPTION 'An authenticated user cannot report their own comment.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -840,15 +838,14 @@ CREATE FUNCTION check_post_report_assignment() RETURNS TRIGGER AS
 $BODY$
 BEGIN
    IF NEW.post_reported IS NOT NULL AND EXISTS (
-         SELECT * 
-         FROM post
-         WHERE NEW.post_reported = post.id AND NEW.user_assigned = post.user_id
-      ) 
-      THEN
-         RAISE EXCEPTION 'A moderator/system manager cannot be assigned to their own post.';
-	END IF;
+      SELECT * 
+      FROM post
+      WHERE NEW.post_reported = post.id AND NEW.user_assigned = post.user_id) 
+   THEN
+      RAISE EXCEPTION 'A moderator/system manager cannot be assigned to their own post.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -868,16 +865,15 @@ CREATE FUNCTION check_comment_report_assignment() RETURNS TRIGGER AS
 $BODY$
 BEGIN
    IF NEW.comment_reported IS NOT NULL AND EXISTS (
-         SELECT *
-         FROM comment
-         WHERE NEW.comment_reported = comment.id
-         AND NEW.user_assigned = comment.user_id
-      ) 
-      THEN
-         RAISE EXCEPTION 'A moderator/system manager cannot be assigned to their own comment.';
-	END IF;
+      SELECT *
+      FROM comment
+      WHERE NEW.comment_reported = comment.id
+      AND NEW.user_assigned = comment.user_id) 
+   THEN
+      RAISE EXCEPTION 'A moderator/system manager cannot be assigned to their own comment.';
+   END IF;
 	
-	RETURN NEW;
+   RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -929,7 +925,7 @@ BEGIN
       VALUES (notification_receiver_id, 'vote', NEW.post_id, NEW.user_id);
    END IF;
 	
-	RETURN NULL;
+   RETURN NULL;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -959,7 +955,7 @@ BEGIN
       VALUES (notification_receiver_id, 'vote', NEW.comment_id, NEW.user_id);
    END IF;
 	
-	RETURN NULL;
+   RETURN NULL;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -998,7 +994,7 @@ BEGIN
       VALUES (notification_user_id, 'report', NEW.id);
    END IF;
 
-	RETURN NULL;
+   RETURN NULL;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -1029,7 +1025,7 @@ BEGIN
       VALUES (notification_user_id, 'comment', NEW.id);
    END IF;
 
-	RETURN NULL;
+   RETURN NULL;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -1059,7 +1055,7 @@ BEGIN
       VALUES (notification_user_id, 'comment', NEW.id);
    END IF;
 
-	RETURN NULL;
+   RETURN NULL;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -1084,12 +1080,12 @@ BEGIN
       SELECT following_user AS user_to_notify
       FROM follow_user
       WHERE new.user_id = follow_user.followed_user
-	loop
-		INSERT INTO notification (notificated_user, type, post_id)
+   loop
+      INSERT INTO notification (notificated_user, type, post_id)
       VALUES (to_notify.user_to_notify, 'publish', NEW.id);
-	end loop;
+   end loop;
 
-	RETURN NULL;
+   RETURN NULL;
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -1173,7 +1169,7 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUP2123, DD/MM/2021
+GROUP2123, 14/04/2021
  
 * Allan Sousa, [up201800149@fe.up.pt](mailto:up201800149@fe.up.pt) (Editor)
 * Catarina Fernandes, [up201806610@fe.up.pt](mailto:up201806610@fe.up.pt)
