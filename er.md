@@ -145,7 +145,7 @@ This section contains business rules, technical requirements and restrictions on
 | BR02 | Follow | An authenticated user cannot follow himself. |
 | BR03 | Comment | An authenticated user cannot comment on their own post unless they are replying to someone. |
 | BR04 | Moderator | Moderators cannot respond to reports about themselves. |
-| BR05 | Report | An authenticated user cannot report their own account, posts or comments. |
+| BR05 | Report | An authenticated user cannot report their own posts or comments. |
 | BR06 | Privacy | When an authenticated user deletes their account, all the content associated with it is deleted as well. |
 | BR07 | Birthday | Users must be older than 13 when creating the account. |
 
@@ -457,7 +457,7 @@ Figura 24: [My post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/mypost.php)
 
 Changes made to the first submission:
 
-1. ...
+1. BR05 updated: accounts cannot be reported, the text was updated to follow this constraint.
 
 ---
 
