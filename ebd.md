@@ -1158,6 +1158,7 @@ COMMIT;
 
 #### 5.2. Database population
 
+[populate.sql](uploads/f476fdab7fd663a9f221f71b4648e31e/populate.sql)
 
 ---
 
@@ -1169,7 +1170,7 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUP2123, 14/04/2021
+GROUP2123, 19/04/2021
  
 * Allan Sousa, [up201800149@fe.up.pt](mailto:up201800149@fe.up.pt) (Editor)
 * Catarina Fernandes, [up201806610@fe.up.pt](mailto:up201806610@fe.up.pt)
