@@ -969,7 +969,6 @@ COMMIT;
 ### TRANSACTION02
 ```sql
 BEGIN;
-  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE; 
   UPDATE post 
   SET title=$title,thumbnail=$thum, content=$content, is_spoiler=$spoiler, 
   type=$type, category=$category 
