@@ -458,23 +458,681 @@ A study of the predicted system load, including the estimated growth of all rela
 
 #### 1.2. Frequent Queries
  
-> Most important queries (SELECT) and their frequency.  
+Most important queries (SELECT) and their frequency.  
 
-| **Query**       | SELECT01                               |
-| ---             | ---                                    |
-| **Description** | One sentence describing the query goal |
-| **Frequency**   | magnitude per time                     |
-| `SQL code`                                              ||
+|Query|SELECT01|
+| --- | ------ |
+|Description| Posts order by publication date (visitor) |
+|Frequency| Thousands per day |
+|SQL code| [SELECT01](#select01) |
+
+##### SELECT01
+```sql 
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id
+ORDER BY created_at DESC; 
+```
+
+|Query|SELECT02|
+| --- | ------ |
+|Description| Posts order by number of views (visitor) |
+|Frequency| Thousands per day |
+|SQL code| [SELECT02](#select02) |
+
+##### SELECT02
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id
+ORDER BY n_views DESC; 
+```
+
+|Query|SELECT03|
+| --- | ------ |
+|Description| Posts order by number of likes (user is authenticated) |
+|Frequency| Thousands per day |
+|SQL code| [SELECT03](#select03) |
+
+##### SELECT03
+```sql
+SELECT DISTINCT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, block_user, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post WHERE vote_post.like GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND post.user_id NOT IN (SELECT blocked_user FROM block_user WHERE blocking_user = 3) AND post.user_id NOT IN (SELECT blocking_user FROM block_user WHERE blocked_user = 3)
+ORDER BY n_likes DESC; 
+```
+
+|Query|SELECT04|
+| --- | ------ |
+|Description| Category's posts |
+|Frequency| Thousands per day |
+|SQL code| [SELECT04](#select04) |
+
+##### SELECT04
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND category = $category
+ORDER BY created_at DESC; 
+```
+
+|Query|SELECT05|
+| --- | ------ |
+|Description| User's posts |
+|Frequency| Thousands per day |
+|SQL code| [SELECT05](#select05) |
+
+##### SELECT05
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND post.user_id = $user_id
+ORDER BY created_at DESC; 
+```
+
+|Query|SELECT06|
+| --- | ------ |
+|Description| Single comments of post |
+|Frequency| Thousands per day |
+|SQL code| [SELECT06](#select06) |
+
+##### SELECT06
+```sql
+SELECT content, comment_date 
+FROM comment
+WHERE post_id = $post_id and comment_id is null
+ORDER BY comment_date DESC;
+```
+
+|Query|SELECT07|
+| --- | ------ |
+|Description| Comments of comment |
+|Frequency| Thousands per day |
+|SQL code| [SELECT07](#select07) |
+
+##### SELECT07
+```sql
+SELECT content, comment_date 
+FROM comment
+WHERE comment_id = $comment_id
+ORDER BY comment_date DESC;
+```
+
+|Query|SELECT08|
+| --- | ------ |
+|Description| User's info for profile |
+|Frequency| Hundreds per day |
+|SQL code| [SELECT08](#select08) |
+
+##### SELECT08
+```sql
+SELECT username, name, instagram, twitter, facebook, linkedin, profile_photo
+FROM authenticated_user
+WHERE id = $id;
+```
+
+|Query|SELECT09|
+| --- | ------ |
+|Description| All user's info for settings page |
+|Frequency| Hundreds per day |
+|SQL code| [SELECT09](#select09) |
+
+##### SELECT09
+```sql
+SELECT *
+FROM authenticated_user
+WHERE id = $id;
+```
+
+|Query|SELECT10|
+| --- | ------ |
+|Description| Get type of all users |
+|Frequency| Hundreds per day |
+|SQL code| [SELECT10](#select10) |
+
+##### SELECT10
+```sql
+SELECT username, authenticated_user_type
+FROM authenticated_user
+ORDER BY authenticated_user_type;
+```
+
+|Query|SELECT11|
+| --- | ------ |
+|Description| All Posts with tags followed by a given user |
+|Frequency| Thousands per day |
+|SQL code| [SELECT11](#select11) |
+
+##### SELECT11
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, follow_tag, post_tag, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND follow_tag.user_id = $user_id AND post_tag.post_id = post.id AND post_tag.tag_id = follow_tag.tag_id
+ORDER BY created_at DESC; 
+```
+
+|Query|SELECT12|
+| --- | ------ |
+|Description| All posts from users followed by a certain user |
+|Frequency| Thousands per day |
+|SQL code| [SELECT12](#select12) |
+
+##### SELECT12
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, follow_user, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND follow_user.following_user = $id AND follow_user.followed_user = post.user_id
+ORDER BY created_at DESC;
+```
+
+|Query|SELECT13|
+| --- | ------ |
+|Description| Get all saved posts |
+|Frequency| Thousands per day |
+|SQL code| [SELECT13](#select13) |
+
+##### SELECT13
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, saves, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND saves.user_id = $user_id AND saves.post_id = post.id
+ORDER BY created_at DESC; 
+```
+
+|Query|SELECT14|
+| --- | ------ |
+|Description| Get all tags followed |
+|Frequency| Hundreds per day |
+|SQL code| [SELECT14](#select14) |
+
+##### SELECT14
+```sql
+SELECT tag.id, tag.name
+FROM tag, follow_tag
+WHERE follow_tag.user_id = $id AND tag.id = follow_tag.tag_id;
+```
+
+|Query|SELECT15|
+| --- | ------ |
+|Description| Get all posts from a certain tag |
+|Frequency| Hundreds per day |
+|SQL code| [SELECT15](#select15) |
+
+##### SELECT15
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, tag, post_tag, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND tag.name = $tag_name AND post_tag.tag_id = tag.id AND post_tag.post_id = post.id 
+ORDER BY created_at DESC;
+```
+
+|Query|SELECT16|
+| --- | ------ |
+|Description| Get all posts from a certain time interval |
+|Frequency| Hundreds per day |
+|SQL code| [SELECT16](#select16) |
+
+##### SELECT16
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND created_at >= $start_date AND created_at <= $end_date
+ORDER BY created_at DESC;
+```
+
+|Query|SELECT17|
+| --- | ------ |
+|Description| All reports main info |
+|Frequency| Thousands per day |
+|SQL code| [SELECT17](#select17) |
+
+##### SELECT17
+```sql
+(SELECT post.id, title, user_id AS content_author, count(user_reporting) AS n_reports, most_frequent_motive.motive
+FROM report, post, (SELECT post_reported, motive, count(motive) AS motive_freq FROM report WHERE comment_reported is null AND closed_date is null GROUP BY post_reported, motive) AS most_frequent_motive
+WHERE closed_date is null AND most_frequent_motive.post_reported = post.id AND most_frequent_motive.motive in (SELECT motive FROM report WHERE post_reported = post.id AND closed_date is null GROUP BY motive, post_reported ORDER BY COUNT(motive) DESC LIMIT 1) AND report.post_reported = post.id AND user_reporting <> $user_id AND (user_assigned = $user_id OR user_assigned is null)
+GROUP BY post.id, title, user_id, most_frequent_motive.motive)
+union
+(SELECT post.id, title, comment.user_id AS content_author, count(user_reporting) AS n_reports, most_frequent_motive.motive
+FROM report, post, "comment", (SELECT post_reported, motive, count(motive) AS motive_freq FROM report WHERE comment_reported is null AND closed_date is null GROUP BY post_reported, motive) AS most_frequent_motive
+WHERE closed_date is null AND most_frequent_motive.post_reported = post.id AND most_frequent_motive.motive in (SELECT motive FROM report WHERE post_reported = post.id AND closed_date is null GROUP BY motive, post_reported ORDER BY COUNT(motive) DESC LIMIT 1) AND report.comment_reported = comment.id AND post.id = comment.post_id AND user_reporting <> $user_id AND (user_assigned = $user_id OR user_assigned is null)
+GROUP BY post.id, title, comment.user_id, most_frequent_motive.motive)
+ORDER BY n_reports DESC
+```
+
+|Query|SELECT18|
+| --- | ------ |
+|Description| Search content/title of post |
+|Frequency| Thousands per day |
+|SQL code| [SELECT18](#select18) |
+
+##### SELECT18
+```sql
+SELECT DISTINCT title, thumbnail, content, is_spoiler, created_at, n_views, category, post.user_id, n_likes
+FROM post, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
+WHERE likes_post.post_id = post.id AND (to_tsvector('english', title || ' ' || content)) @@ plainto_tsquery('english',$input);
+ORDER BY created_at DESC;
+```
+
+|Query|SELECT19|
+| --- | ------ |
+|Description| All user's notifications  |
+|Frequency| Thousands per day |
+|SQL code| [SELECT19](#select19) |
+
+##### SELECT19
+```sql
+SELECT *
+FROM notification
+WHERE notificated_user = $user_id AND read = false
+ORDER BY created_date;
+```
+
+|Query|SELECT20|
+| --- | ------ |
+|Description| Information of post |
+|Frequency| Thousands per day |
+|SQL code| [SELECT20](#select20) |
+
+##### SELECT20
+```sql
+SELECT title, thumbnail, content, is_spoiler, created_at, n_views, type, category, user_id, n_likes, n_dislikes, n_comments
+FROM post, (SELECT post_id, COUNT(user_id) AS n_likes
+FROM vote_post
+WHERE vote_post.like
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_likes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post,
+(SELECT post_id, COUNT(user_id) AS n_dislikes
+FROM vote_post
+WHERE vote_post.like = false
+GROUP BY post_id
+union
+SELECT id AS post_id, 0 AS n_dislikes
+FROM post
+WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = false AND vote_post.post_id = post.id)) AS dislikes_post,
+(SELECT post_id, (number_comments + number_single_comments) AS n_comments 
+FROM 
+( SELECT C1.post_id AS post_id, count(C2.comment_id) AS number_comments
+FROM comment C1, comment C2
+WHERE C2.comment_id = C1.id AND C1.post_id IS NOT null
+GROUP BY C1.post_id
+ union
+ SELECT id AS post_id, 0 AS number_comments
+ FROM post
+ WHERE NOT EXISTS (SELECT * FROM comment C1, comment C2 WHERE C2.comment_id = C1.id AND C1.post_id = post.id)
+) AS t1 NATURAL JOIN
+(SELECT post_id, COUNT(id) AS number_single_comments
+FROM comment
+WHERE post_id IS NOT null
+GROUP BY post_id
+ union
+SELECT id AS post_id, 0 AS n_comments 
+FROM post
+WHERE NOT EXISTS (SELECT * from comment WHERE post.id = comment.post_id)
+) AS t2) AS comments_post
+WHERE post.id = likes_post.post_id AND post.id = dislikes_post.post_id AND post.id = comments_post.post_id  AND post.id = $post_id;
+```
 
 #### 1.3. Frequent Updates
 
-> Most important updates (INSERT, UPDATE, DELETE) and their frequency.  
+Most important updates (INSERT, UPDATE, DELETE) and their frequency.  
 
-| **Query**       | UPDATE01                               |
-| ---             | ---                                    |
-| **Description** | One sentence describing the query goal |
-| **Frequency**   | magnitude per time                     |
-| `SQL code`                                              ||
+|Query|INSERT01|
+| --- | ------ |
+|Description| New user registered |
+|Frequency| thousands per month |
+|SQL code| [INSERT01](#insert01) |
+
+##### INSERT01
+```sql 
+INSERT INTO authenticated_user(username, name, email, password, birthdate)
+VALUES ($username, $name, $email, $password, $birthdate); 
+```
+
+|Query|INSERT02|
+| --- | ------ |
+|Description| New Post |
+|Frequency| thousands per month |
+|SQL code| [INSERT02](#insert02) |
+
+##### INSERT02
+```sql 
+INSERT INTO post(title, thumbnail, content, is_spoiler, type, category, user_id)
+VALUES ($title, $thumbnail, $content, $is_spoiler, $type, $category, $user_id);
+```
+
+|Query|INSERT03|
+| --- | ------ |
+|Description| New Report |
+|Frequency| hundreds per month |
+|SQL code| [INSERT03](#insert03) |
+
+##### INSERT03
+```sql 
+INSERT INTO report(motive, user_reporting, comment_reported, post_reported)
+VALUES ($motive, $user_reporting, $comment_reported, $post_reported);
+```
+
+|Query|INSERT04|
+| --- | ------ |
+|Description| New Post Comment |
+|Frequency| thousands per week |
+|SQL code| [INSERT04](#insert04) |
+
+##### INSERT04
+```sql 
+INSERT INTO "comment"(content, user_id, post_id)
+VALUES ($content, $user_id, $post_id);
+```
+
+|Query|INSERT05|
+| --- | ------ |
+|Description| New Comment Comment |
+|Frequency| thousands per week |
+|SQL code| [INSERT05](#insert05) |
+
+##### INSERT05
+```sql 
+INSERT INTO "comment"(content, user_id, comment_id)
+VALUES ($content, $user_id, $comment_id);
+```
+
+|Query|INSERT06|
+| --- | ------ |
+|Description| New Post Vote |
+|Frequency| thousands per day |
+|SQL code| [INSERT06](#insert06) |
+
+##### INSERT06
+```sql
+INSERT INTO vote_post(user_id, post_id, "like")
+VALUES ($user_id, $post_id, $vote);
+```
+
+|Query|INSERT07|
+| --- | ------ |
+|Description| New Comment Vote |
+|Frequency| thousands per day |
+|SQL code| [INSERT07](#insert07) |
+
+##### INSERT07
+```sql
+INSERT INTO vote_comment(user_id, comment_id, "like")
+VALUES ($user_id, $post_id, $vote);
+```
+
+|Query|INSERT08|
+| --- | ------ |
+|Description| New Tag |
+|Frequency| hundreds per week |
+|SQL code| [INSERT08](#insert08) |
+
+
+##### INSERT08
+```sql
+INSERT INTO tag(name)
+VALUES ($name);
+```
+
+|Query|INSERT09|
+| --- | ------ |
+|Description| New block user |
+|Frequency| dozens per week |
+|SQL code| [INSERT09](#insert09) |
+
+##### INSERT09
+```sql
+INSERT INTO block_user(blocking_user, blocked_user)
+VALUES ($bloking, $blocked);
+```
+
+|Query|INSERT10|
+| --- | ------ |
+|Description| New follow user |
+|Frequency| thousands per week |
+|SQL code| [INSERT10](#insert10) |
+
+##### INSERT10
+```sql
+INSERT INTO follow_user(following_user, followed_user)
+VALUES ($following_user, $followed_user);
+```
+
+|Query|INSERT11|
+| --- | ------ |
+|Description| New report notification |
+|Frequency| dozens per month |
+|SQL code| [INSERT11](#insert11) |
+
+##### INSERT11
+```sql
+INSERT INTO report_notification(notification_id , reported )
+VALUES ($notification_id, $reported );
+```
+
+|Query|UPDATE01|
+| --- | ------ |
+|Description| Update type of user |
+|Frequency| dozens per month |
+|SQL code| [UPDATE01](#update01) |
+
+##### UPDATE01
+```sql
+UPDATE authenticated_user
+SET authenticated_user_type = $type
+WHERE id = $id;
+```
+
+|Query|UPDATE02|
+| --- | ------ |
+|Description| Update Social Media |
+|Frequency| dozens per month |
+|SQL code| [UPDATE02](#update02) |
+
+##### UPDATE02
+```sql
+UPDATE authenticated_user
+SET instagram = $instagram, twitter = $twitter, facebook = $facebook, linkedin = $linkedin
+WHERE id = $id;
+```
+
+|Query|UPDATE03|
+| --- | ------ |
+|Description| Update Post Content |
+|Frequency| dozens per month |
+|SQL code| [UPDATE03](#update03) |
+
+##### UPDATE03
+```sql
+UPDATE post
+SET content = $content
+WHERE id = $id;
+```
+
+|Query|DELETE01|
+| --- | ------ |
+|Description| Remove user |
+|Frequency| thousands per year |
+|SQL code| [DELETE01](#delete01) |
+
+##### DELETE01
+```sql
+DELETE FROM authenticated_user
+WHERE id = $id;
+```
+
+|Query|DELETE02|
+| --- | ------ |
+|Description| Remove Post |
+|Frequency| thousands per year |
+|SQL code| [DELETE02](#delete02) |
+
+##### DELETE02
+```sql
+DELETE FROM post
+WHERE id = $id;
+```
+
+|Query|DELETE03|
+| --- | ------ |
+|Description| Remove Report |
+|Frequency| thousands per year |
+|SQL code| [DELETE03](#delete03) |
+
+##### DELETE03
+```sql
+DELETE FROM report
+WHERE id = $id;
+```
+
+|Query|DELETE04|
+| --- | ------ |
+|Description| Remove Post Comment |
+|Frequency| thousands per week |
+|SQL code| [DELETE04](#delete04) |
+
+##### DELETE04
+```sql
+DELETE FROM "comment"
+WHERE id = $id;
+```
+
+|Query|DELETE05|
+| --- | ------ |
+|Description| Remove Post Vote |
+|Frequency| thousands per day |
+|SQL code| [DELETE05](#delete05) |
+
+##### DELETE05
+```sql
+DELETE FROM vote_post
+WHERE id = $id;
+```
+
+|Query|DELETE06|
+| --- | ------ |
+|Description| Remove Comment Vote |
+|Frequency| thousands per day |
+|SQL code| [DELETE06](#delete06) |
+
+##### DELETE06
+```sql
+DELETE FROM vote_comment
+where id = $id;
+```
+
+|Query|DELETE07|
+| --- | ------ |
+|Description| Remove Tag |
+|Frequency| hundreds per week |
+|SQL code| [DELETE07](#delete07) |
+
+##### DELETE07
+```sql
+DELETE FROM tag
+WHERE id = $id;
+```
+
+|Query|DELETE08|
+| --- | ------ |
+|Description| Remove block user |
+|Frequency| dozens per week  |
+|SQL code| [DELETE08](#delete08) |
+
+##### DELETE08
+```sql
+DELETE FROM block_user 
+WHERE id = $id;
+```
+
+|Query|DELETE09|
+| --- | ------ |
+|Description| Remove follow user |
+|Frequency| thousands per week  |
+|SQL code| [DELETE09](#delete09) |
+
+##### DELETE09
+```sql
+DELETE FROM follow_user
+WHERE id = $id;
+```
 
 ### 2. Proposed Indices
 
