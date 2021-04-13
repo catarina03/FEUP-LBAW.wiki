@@ -1236,6 +1236,8 @@ Indices proposed to allow a faster server access.
 ##### INDEX06
 ```sql
     CREATE INDEX comment_threads ON comment USING HASH(comment_id);
+```  
+
 
 #### 2.2. Full-text Search Indices 
 
