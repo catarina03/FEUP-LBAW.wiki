@@ -493,7 +493,7 @@ union
 SELECT id AS post_id, 0 AS n_likes
 FROM post WHERE not exists (SELECT DISTINCT post_id from vote_post WHERE vote_post.like = true AND vote_post.post_id = post.id)) AS likes_post
 WHERE likes_post.post_id = post.id AND post.user_id NOT IN (SELECT blocked_user FROM block_user WHERE blocking_user = 3) AND post.user_id NOT IN (SELECT blocking_user FROM block_user WHERE blocked_user = 3)
-ORDER BY n_likes DESC; 
+ORDER BY created_at DESC; 
 ```
 Note: Queries for posts order by the number of likes and number of views are similar to this one.
 
@@ -1021,96 +1021,75 @@ Indices proposed to allow a faster server access.
  
 | **INDEX**  | INDEX01 |
 | ----- | ----- |
-| **Related Queries** | SELECT16 |
+| **Related Queries** | SELECT04 |
 | **Index Relation** | post |
 | **Index attribute** | user_id |
 | **Index type** | Hash |
 | **Cardinality** | Medium |
 | **Clustering** | No |
-| **Justification** | Cardinality is medium:not a good candidate for clustering. The query doesn’t need support for range search nor sorting. The query is executed frequently. |
-| `SQL code` | [INDEX01](#index01) |
+| **Justification** | Cardinality is medium:not a good candidate for clustering. The query doesn’t need support for range search nor sorting. The query is executed frequently. |  
 
-##### INDEX01
+##### SQL Code  
 ```sql
     CREATE INDEX author_post ON post USING HASH(user_id);
 ```
 
 | **INDEX**  | INDEX02 |
 | ----- | ----- |
-| **Related Queries** | SELECT01 |
+| **Related Queries** | SELECT15 |
 | **Index Relation** | post |
 | **Index attribute** | created_at |
 | **Index type** | Btree |
 | **Cardinality** | low |
 | **Clustering** | No |
-| **Justification** | Cardinality is low(a lot of posts can be published at the same date). There is no need for clustering. The query must support sorting by the index attribute. The query is executed many times. |
-| `SQL code` | [INDEX02](#index02) | 
+| **Justification** | Cardinality is low(a lot of posts can be published at the same date). There is no need for clustering. The query must support sorting by the index attribute. The query is executed many times. |  
 
-##### INDEX02
+###### SQL Code  
 ```sql
     CREATE INDEX post_date ON post USING BTREE(created_at);
 ```
 
 | **INDEX**  | INDEX03 |
 | ----- | ----- |
-| **Related Queries** | SELECT15 |
+| **Related Queries** | SELECT10 |
 | **Index Relation** | follow_tag |
 | **Index attribute** | user_id |
 | **Index type** | Hash |
 | **Cardinality** | low |
 | **Clustering** | No |
-| **Justification** | Cardinality is low(a user can follow a lot of tags). There is no need for clustering. The query doesn’t need support for range search nor sorting by the index attribute. The query is executed many times.|
-| `SQL code` | [INDEX03](#index03) | 
-
-##### INDEX03
+| **Justification** | Cardinality is low(a user can follow a lot of tags). There is no need for clustering. The query doesn’t need support for range search nor sorting by the index attribute. The query is executed many times.|  
+ 
+##### SQL Code  
 ```sql
     CREATE INDEX user_tags ON follow_tag USING HASH(user_id);
 ```
 
 | **INDEX**  | INDEX04 |
 | ----- | ----- |
-| **Related Queries** | SELECT11 |
-| **Index Relation** | authenticated_user |
-| **Index attribute** | username |
-| **Index type** | Hash |
-| **Cardinality** | low |
-| **Clustering** | No |
-| **Justification** | Cardinality is high(username is unique) : not a good candidate for clustering. The query doesn’t need support for range search. The query is executed many times. |
-| `SQL code` | [INDEX04](#index04) |  
-
-##### INDEX04
-```sql
-    CREATE INDEX user_type_idx ON authenticated_user USING HASH(username);
-```
-
-| **INDEX**  | INDEX05 |
-| ----- | ----- |
-| **Related Queries** | SELECT06 |
+| **Related Queries** | SELECT05 |
 | **Index Relation** | comment |
 | **Index attribute** | post_id |
 | **Index type** | Hash |
 | **Cardinality** | low |
 | **Clustering** | No |
-| **Justification** | Cardinality is low(a post can have many comments). The query doesn’t need support for range search. The query is executed many times. |
-| `SQL code` | [INDEX05](#index05) |
+| **Justification** | Cardinality is low(a post can have many comments). The query doesn’t need support for range search. The query is executed many times. |  
 
-##### INDEX05
+##### SQL Code  
 ```sql
     CREATE INDEX post_comments ON comment USING HASH(post_id);
 ```  
 
-| **INDEX**  | INDEX06 |
+| **INDEX**  | INDEX05 |
 | ----- | ----- |
-| **Related Queries** | SELECT07 |
+| **Related Queries** | SELECT06 |
 | **Index Relation** | comment |
 | **Index attribute** | comment_id |
 | **Index type** | Hash |
 | **Cardinality** | low |
 | **Clustering** | No |
-| **Justification** | Cardinality is low(a comment can have many replies). The query doesn’t need support for range search. The query is executed many times. |
-| `SQL code` | [INDEX06](#index06) |
+| **Justification** | Cardinality is low(a comment can have many replies). The query doesn’t need support for range search. The query is executed many times. |  
 
-##### INDEX06
+##### SQL Code  
 ```sql
     CREATE INDEX comment_threads ON comment USING HASH(comment_id);
 ```  
@@ -1120,17 +1099,16 @@ Indices proposed to allow a faster server access.
 
 Indices created to implement full-text search 
 
-| **INDEX**  | INDEX07 |
+| **INDEX**  | INDEX06 |
 | ----- | ----- |
-| **Related Queries** | SELECT21 |
+| **Related Queries** | SELECT17 |
 | **Index Relation** | post |
 | **Index attribute** | title,content |
 | **Index type** | GIN |
 | **Clustering** | No |
-| **Justification** | Even though post data is dynamic, updates to the index attributes will be rare.GIN's lookup time is lower than GISTs. |
-| `SQL code` | [INDEX07](#index07) |
+| **Justification** | Even though post data is dynamic, updates to the index attributes will be rare.GIN's lookup time is lower than GISTs. |  
 
-##### INDEX07
+##### SQL Code  
 ```sql
     CREATE INDEX search_post ON post USING GIN( 
         (setweight(to_tsvector('english',title),'A') ||  setweight(to_tsvector('english',content),'B')));
