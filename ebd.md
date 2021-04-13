@@ -4,7 +4,7 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 ## A4: Conceptual Data Model
 
-The goal of this artifact is to identify and describe the entities of our domain and the relationships between them in a UML Class Diagram.
+The goal of this artefact is to identify and describe the entities of our domain and the relationships between them in a UML Class Diagram.
 
 ### 1. Class diagram
 
@@ -16,7 +16,7 @@ Figure 1: UML Class Diagram for the representation of the entities and their att
  
 * A user can not save their own post.
 * A user cannot vote on their own post. True means like and false dislike.
-* A user cannot comment its own post, they can only answer in thread.
+* A user cannot comment on its own post, they can only answer in a thread.
 * There can only be 2 levels of comments (comments and thread comments), thread comments in a thread comment is not allowed.
 * A user cannot vote on their own post. 
 * In the like attribute of the vote class, true means like and false dislike.
@@ -34,7 +34,7 @@ All other business rules are presented in the UML class diagram as UML notes.
 
 ## A5: Relational Schema, validation and schema refinement
 
-This artifact specifies the Relational Schema derived from the UML Class Diagram and validates the schema, checking that every relation is, as long as possible, in BCNF (Boyce-Codd Normal Form).
+This artefact specifies the Relational Schema derived from the UML Class Diagram and validates the schema, checking that every relation is, as long as possible, in BCNF (Boyce-Codd Normal Form).
 
 ### 1. Relational Schema
 
@@ -427,7 +427,7 @@ Link to the above script can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
-This artifact contains the physical schema of the database, specifying the estimated growth of all relations. It also specifies the most frequent queries and updates, the identification and characterisations of the indexes, the triggers and the transactions necessary to ensure the data's integrity, and the scripts needed to create and populate the database.  
+This artefact contains the physical schema of the database, specifying the estimated growth of all relations. It also specifies the most frequent queries and updates, the identification and characterisations of the indexes, the triggers and the transactions necessary to ensure the data's integrity, and the scripts needed to create and populate the database.  
 
 ### 1. Database Workload
  
@@ -793,6 +793,17 @@ WHERE NOT EXISTS (SELECT * from comment WHERE post.id = comment.post_id)
 WHERE post.id = likes_post.post_id AND post.id = dislikes_post.post_id AND post.id = comments_post.post_id  AND post.id = $post_id;
 ```
 
+|Query|SELECT20|
+| --- | ------ |
+|Description| Search users by username  |
+|Frequency| Hundreds per day |
+##### SQL Code
+```sql
+SELECT id, username, authenticated_user_type
+FROM authenticated_user
+WHERE username ILIKE '_username%';
+```
+
 #### 1.3. Frequent Updates
 
 Most important updates (INSERT, UPDATE, DELETE) and their frequency.  
@@ -1013,7 +1024,7 @@ WHERE id = $id;
 
 ### 2. Proposed Indices
 
-Indices proposed to allow a faster server access.
+Indices proposed to allow faster server access.
 
 #### 2.1. Performance Indices
 
@@ -1271,7 +1282,7 @@ BEGIN
       FROM comment
       WHERE NEW.comment_id = id AND NEW.comment_date::timestamp < comment_date::timestamp)
    THEN
-      RAISE EXCEPTION 'The thread comment has to be made more recently than the main comment.';
+      RAISE EXCEPTION 'The threaded comment has to be made more recently than the main comment.';
    END IF;
 	
    RETURN NEW;
@@ -1684,7 +1695,7 @@ CREATE TRIGGER delete_unused_tag
 | T01   | Create Post                   |
 | --------------- | ----------------------------------- |
 | Justification   | When creating a post, all related tables must also be inserted correctly. Read committed(default isolation level) is enough to guarantee these constraints.  |
-| Isolation level | Read Commited |
+| Isolation level | Read Committed |
 | `Complete SQL Code`     | [TRANSACTION01](#transaction01)|
 
 ### TRANSACTION01
@@ -1703,7 +1714,7 @@ COMMIT;
 | T02   | Update Post                   |
 | --------------- | ----------------------------------- |
 | Justification   | When updating a post, all related tables must also be updated correctly. Read committed(default isolation level) is enough to guarantee these constraints.  |
-| Isolation level | Read Commited |
+| Isolation level | Read Committed |
 | `Complete SQL Code`     | [TRANSACTION02](#transaction02)|
 
 ### TRANSACTION02
