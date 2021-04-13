@@ -1121,6 +1121,7 @@ User-defined functions and triggers to maintain the system's overall data integr
 | TRIGGER REFERENCE | TRIGGER01 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | A blocked authenticated_user cannot follow or be followed by the authenticated_user who blocked them. |
+##### SQL Code
 ```sql
 CREATE FUNCTION block_user() RETURNS TRIGGER AS 
 $BODY$ 
@@ -1147,6 +1148,7 @@ CREATE TRIGGER block_user
 | TRIGGER REFERENCE | TRIGGER02 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | An authenticated_user cannot vote on their own post. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_vote_post() RETURNS TRIGGER AS
 $BODY$
@@ -1174,6 +1176,7 @@ CREATE TRIGGER check_vote_post
 | TRIGGER REFERENCE | TRIGGER03 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | An authenticated_user cannot vote on their own comment. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_vote_comment() RETURNS TRIGGER AS
 $BODY$
@@ -1201,6 +1204,7 @@ CREATE TRIGGER check_vote_comment
 | TRIGGER REFERENCE | TRIGGER04 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | An author cannot comment on their own post, only in thread comments. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_post_comment_author() RETURNS TRIGGER AS
 $BODY$
@@ -1228,6 +1232,7 @@ CREATE TRIGGER check_post_comment_author
 | TRIGGER REFERENCE | TRIGGER05 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | A comment timestamp has to be more recent than its post timestamp. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_comment_date() RETURNS TRIGGER AS
 $BODY$
@@ -1256,6 +1261,7 @@ CREATE TRIGGER check_comment_date
 | TRIGGER REFERENCE | TRIGGER06 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | A thread comment's timestamp has to be more recent than the main comment's timestamp. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_thread_comment_date() RETURNS TRIGGER AS
 $BODY$
@@ -1282,6 +1288,7 @@ CREATE TRIGGER check_thread_comment_date
 | TRIGGER REFERENCE | TRIGGER07 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | There can only be 2 levels of comments (comments and thread comments), a thread comment to a thread comment is not allowed. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_thread_comment() RETURNS TRIGGER AS
 $BODY$
@@ -1309,6 +1316,7 @@ CREATE TRIGGER check_thread_comment
 | TRIGGER REFERENCE | TRIGGER08 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | An authenticated_user cannot report their own post. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_post_report_author() RETURNS TRIGGER AS
 $BODY$
@@ -1336,6 +1344,7 @@ CREATE TRIGGER check_post_report_author
 | TRIGGER REFERENCE | TRIGGER09 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | An authenticated_user cannot report their own comment. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_comment_report_author() RETURNS TRIGGER AS
 $BODY$
@@ -1363,6 +1372,7 @@ CREATE TRIGGER check_comment_report_author
 | TRIGGER REFERENCE | TRIGGER10 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | A moderator/system manager cannot be assigned to their own post. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_post_report_assignment() RETURNS TRIGGER AS
 $BODY$
@@ -1390,6 +1400,7 @@ CREATE TRIGGER check_post_report_assignment
 | TRIGGER REFERENCE | TRIGGER11 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | A moderator/system manager cannot be assigned to their own comment. |
+##### SQL Code
 ```sql
 CREATE FUNCTION check_comment_report_assignment() RETURNS TRIGGER AS
 $BODY$
@@ -1418,6 +1429,7 @@ CREATE TRIGGER check_comment_report_assignment
 | TRIGGER REFERENCE | TRIGGER12 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | Generates a follow notification every time an authenticated_user follows another authenticated_user. |
+##### SQL Code
 ```sql
 CREATE FUNCTION generate_follow_notification() RETURNS TRIGGER AS
 $BODY$
@@ -1440,6 +1452,7 @@ CREATE TRIGGER generate_follow_notification
 | TRIGGER REFERENCE | TRIGGER13 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | Generates a vote notification every time an authenticated_user votes on another authenticated_user's post. |
+##### SQL Code
 ```sql
 CREATE FUNCTION generate_vote_post_notification() RETURNS TRIGGER AS
 $BODY$
@@ -1470,6 +1483,7 @@ CREATE TRIGGER generate_vote_post_notification
 | TRIGGER REFERENCE | TRIGGER14 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | Generates a vote notification every time an authenticated_user votes on another authenticated_user's comment. |
+##### SQL Code
 ```sql
 CREATE FUNCTION generate_vote_comment_notification() RETURNS TRIGGER AS
 $BODY$
@@ -1500,6 +1514,7 @@ CREATE TRIGGER generate_vote_comment_notification
 | TRIGGER REFERENCE | TRIGGER15 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | Generates a report notification every time an authenticated_user reports another authenticated_user's post or comment. |
+##### SQL Code
 ```sql
 CREATE FUNCTION generate_report_notification() RETURNS TRIGGER AS
 $BODY$
@@ -1539,6 +1554,7 @@ CREATE TRIGGER generate_report_notification
 | TRIGGER REFERENCE | TRIGGER16 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | Generates a comment notification every time an authenticated_user comments on another authenticated_user's post. |
+##### SQL Code
 ```sql
 CREATE FUNCTION generate_comment_notification() RETURNS TRIGGER AS
 $BODY$
@@ -1570,6 +1586,7 @@ CREATE TRIGGER generate_comment_notification
 | TRIGGER REFERENCE | TRIGGER17 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | Generates a comment notification every time an authenticated_user leaves a comment in thread. |
+##### SQL Code
 ```sql
 CREATE FUNCTION generate_thread_comment_notification() RETURNS TRIGGER AS
 $BODY$
@@ -1600,6 +1617,7 @@ CREATE TRIGGER generate_thread_comment_notification
 | TRIGGER REFERENCE | TRIGGER18 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | Generates a publish notification every time an author an authenticated_user follows makes a new post. |
+##### SQL Code
 ```sql
 CREATE FUNCTION generate_publish_notification() RETURNS TRIGGER AS
 $BODY$
@@ -1626,6 +1644,36 @@ CREATE TRIGGER generate_publish_notification
    EXECUTE PROCEDURE generate_publish_notification();
 ```   
 
+
+| TRIGGER REFERENCE | TRIGGER19 |
+| ----- | ----- |
+| TRIGGER DESCRIPTION | Checks if, upon being removed from a post, a tag is still being used in other posts. If not, it deleted the tag. |
+##### SQL Code
+```sql
+CREATE FUNCTION delete_unused_tag() RETURNS TRIGGER AS 
+$BODY$ 
+DECLARE
+    post_tag_count integer;
+BEGIN 
+    SELECT COUNT(*) INTO post_tag_count
+    FROM tag INNER JOIN post_tag ON tag.id = post_tag.tag_id
+    WHERE OLD.tag_id = tag.id;
+    
+    IF (post_tag_count = 0) THEN
+        DELETE FROM tag
+        WHERE tag.id = OLD.tag_id;
+    END IF;
+    
+    RETURN NULL; 
+END 
+$BODY$ 
+LANGUAGE plpgsql;
+
+CREATE TRIGGER delete_unused_tag
+    AFTER DELETE ON post_tag 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE delete_unused_tag();
+```
 
 
 
