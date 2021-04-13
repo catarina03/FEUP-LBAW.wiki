@@ -141,17 +141,17 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | { id, email }  |
 | **Functional Dependencies:** |       |
-| FD0901          | id → {problem, browser, frequency, impact, email} |
-| FD0902 | email → {id, problem, browser, frequency, impact} |
+| FD0801          | id → {problem, browser, frequency, impact, email} |
+| FD0802 | email → {id, problem, browser, frequency, impact} |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R09**   | faq               |
 | --------------  | ---                |
 | **Keys**        | {id},{question},{answer}    |
 | **Functional Dependencies:** |       |
-| FD1001          | id → {question, answer}|
-| FD1002          | question → {id, answer} |
-| FD1003          | answer → {id, question} |
+| FD0901          | id → {question, answer}|
+| FD0902          | question → {id, answer} |
+| FD0903          | answer → {id, question} |
 | **NORMAL FORM** | BCNF               |
 
 
@@ -167,7 +167,7 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | {user_id, post_id}  |
 | **Functional Dependencies:** |       |
-| FD1201          | user_id, post_id → {like} |
+| FD1101          | user_id, post_id → {like} |
 | **NORMAL FORM** | BCNF               |
 
 
@@ -175,7 +175,7 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | {user_id, comment_id} |
 | **Functional Dependencies:** |       |
-| FD1301          | user_id, comment_id → {like} |
+| FD1201          | user_id, comment_id → {like} |
 | **NORMAL FORM** | BCNF               |
 
 
@@ -199,7 +199,7 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | {id} |
 | **Functional Dependencies:** |       |
-| FD1601          | id → {reported_date, motive, accepted, closed_date, user_reporting, user_assigned, post_reported, comment_reported} |
+| FD1501          | id → {reported_date, motive, accepted, closed_date, user_reporting, user_assigned, post_reported, comment_reported} |
 | **NORMAL FORM** | BCNF               |
 
 
@@ -207,7 +207,7 @@ Validation of the relational schema:
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
-| FD1701          | id → {created_date, notificated_user, read, type, post_id, follower_id, comment_id, voted_comment, voted_post, voted_user, report_id } |
+| FD1601          | id → {created_date, notificated_user, read, type, post_id, follower_id, comment_id, voted_comment, voted_post, voted_user, report_id } |
 | **NORMAL FORM** | BCNF               |
 
 
