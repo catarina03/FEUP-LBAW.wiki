@@ -1220,13 +1220,28 @@ Indices proposed to allow a faster server access.
 ##### INDEX05
 ```sql
     CREATE INDEX post_comments ON comment USING HASH(post_id);
-```
+```  
+
+| **INDEX**  | INDEX06 |
+| ----- | ----- |
+| **Related Queries** | SELECT07 |
+| **Index Relation** | comment |
+| **Index attribute** | comment_id |
+| **Index type** | Hash |
+| **Cardinality** | low |
+| **Clustering** | No |
+| **Justification** | Cardinality is low(a comment can have many replies). The query doesn’t need support for range search. The query is executed many times. |
+| `SQL code` | [INDEX06](#index06) |
+
+##### INDEX06
+```sql
+    CREATE INDEX comment_threads ON comment USING HASH(comment_id);
 
 #### 2.2. Full-text Search Indices 
 
 Indices created to implement full-text search 
 
-| **INDEX**  | INDEX06 |
+| **INDEX**  | INDEX07 |
 | ----- | ----- |
 | **Related Queries** | SELECT21 |
 | **Index Relation** | post |
@@ -1234,9 +1249,9 @@ Indices created to implement full-text search
 | **Index type** | GIN |
 | **Clustering** | No |
 | **Justification** | Even though post data is dynamic, updates to the index attributes will be rare.GIN's lookup time is lower than GISTs. |
-| `SQL code` | [INDEX06](#index06) |
+| `SQL code` | [INDEX07](#index07) |
 
-##### INDEX06
+##### INDEX07
 ```sql
     CREATE INDEX search_post ON post USING GIN( 
         (setweight(to_tsvector('english',title),'A') ||  setweight(to_tsvector('english',content),'B')));
@@ -1245,7 +1260,7 @@ Indices created to implement full-text search
 
 ### 3. Triggers
  
-User-defined functions and triggers to maintain the systems overall data integrity.
+User-defined functions and triggers to maintain the system's overall data integrity.
 | TRIGGER REFERENCE | TRIGGER01 |
 | ----- | ----- |
 | TRIGGER DESCRIPTION | A blocked authenticated_user cannot follow or be followed by the authenticated_user who blocked them. |
