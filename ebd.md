@@ -1696,9 +1696,8 @@ CREATE TRIGGER delete_unused_tag
 | --------------- | ----------------------------------- |
 | Justification   | When creating a post, all related tables must also be inserted correctly. Read committed(default isolation level) is enough to guarantee these constraints.  |
 | Isolation level | Read Committed |
-| `Complete SQL Code`     | [TRANSACTION01](#transaction01)|
 
-### TRANSACTION01
+##### SQL Code
 ```sql
 BEGIN;
   INSERT INTO 
@@ -1715,9 +1714,8 @@ COMMIT;
 | --------------- | ----------------------------------- |
 | Justification   | When updating a post, all related tables must also be updated correctly. Read committed(default isolation level) is enough to guarantee these constraints.  |
 | Isolation level | Read Committed |
-| `Complete SQL Code`     | [TRANSACTION02](#transaction02)|
 
-### TRANSACTION02
+##### SQL Code
 ```sql
 BEGIN;
   UPDATE post 
