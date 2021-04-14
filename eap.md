@@ -1,6 +1,6 @@
 # EAP: Architecture Specification and Prototype
 
-> Project vision
+AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
 ## A7: High-level architecture. Privileges. Web resources specification
 
