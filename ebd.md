@@ -1704,8 +1704,8 @@ BEGIN;
     post(title, thumbnail, content, is_spoiler, created_at, n_views, type, category, user_id)
     VALUES($title, $thumbnail, $content, $is_spoiler, $created_at, $n_views, $type, $category,  
  $user_id);
-  INSERT INTO post_tag(post_id, tag_id) VALUES($post_id, $tag_id);
-  INSERT INTO photo(photo, post_id) VALUES($photo, $post_id);
+  INSERT INTO post_tag(post_id, tag_id) VALUES(currval('post_id_seq'), $tag_id);
+  INSERT INTO photo(photo, post_id) VALUES($photo, currval('post_id_seq'));
 COMMIT;
 ```  
 
@@ -1721,18 +1721,18 @@ BEGIN;
   UPDATE post 
   SET title=$title,thumbnail=$thum, content=$content, is_spoiler=$spoiler, 
   type=$type, category=$category 
-  WHERE user_id = $id;
+  WHERE id = $id;
 --Tags
 --(
 DELETE FROM post_tag WHERE id = $pt_id;
 --OR
-INSERT INTO post_tag(post_id, tag_id) VALUES($post_id, $tag_id);
+INSERT INTO post_tag(post_id, tag_id) VALUES($id, $tag_id);
 --)* -> Zero or more
 --Photos
 --(
 DELETE FROM photo WHERE id = $photo_id;
 --OR
-INSERT INTO photo(photo, post_id) VALUES($photo, $post_id);
+INSERT INTO photo(photo, post_id) VALUES($photo, $id);
 --)* -> Zero or more
 COMMIT;
 ```
