@@ -16,30 +16,18 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 ### 3. Modules
 
-> Web resources organized by module  
-> Document and describe the web resources associated with each module, indicating the URL, HTTP method, request parameters and response.  
-> Follow the RESTful resource naming  
-> At the end of this page is presented some usual descriptors to document the web resources.
+OpenAPI specification in YAML format to describe the web application's web resources.
 
-#### 3.1 Module 1
+Link to the `.yaml` file in the group's repository.
 
-##### R105: Register Action
+Link to the Swagger generated documentation (e.g. `https://app.swaggerhub.com/apis-docs/...`).
 
-|   |   |   |
-|---|---|---|
-| **URL**          | `/register` ||
-| **Description**  | This web resource... ||
-| **Method**       | POST ||
-| **Request Body** | +name: string | Name  |
-|   | +email: string | Email  |
-|   | +password: string | Password  |
-|   | ?picture: file | Profile picture  |
-| **Redirects**    | [R106](#r106) | Success |
-|   | [R104](#r104) | Error |
-| **AJAX Calls** | [R110](#r110) ||
-| **Permissions** | PUB ||
+```
+openapi: 3.0.0
 
-#### 3.2 Module 2
+...
+```
+
 
 ### 4. JSON/XML Types
 
