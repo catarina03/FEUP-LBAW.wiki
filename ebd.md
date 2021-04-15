@@ -1740,11 +1740,11 @@ COMMIT;
  
 #### 5.1. Database schema
 
-[create.sql](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/create.sql)
+See the datatase creation script [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/create.sql).
 
 #### 5.2. Database population
 
-[populate.sql](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/populate.sql)
+See the database population script [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/populate.sql).
 
 ---
 
