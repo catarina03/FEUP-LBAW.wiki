@@ -1740,7 +1740,7 @@ COMMIT;
  
 #### 5.1. Database schema
 
-[create.sql](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/create.sq)
+[create.sql](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/create.sql)
 
 #### 5.2. Database population
 
