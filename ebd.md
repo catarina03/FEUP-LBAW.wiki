@@ -2486,6 +2486,9 @@ CREATE TRIGGER delete_unused_tag
 
 See the database population script [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/populate.sql).
 
+[populate.sql](uploads/782fd4c9870f73b45109d1d1194deeb3/populate.sql)
+
+
 ---
 
 
