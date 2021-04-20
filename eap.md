@@ -12,8 +12,8 @@ Identification and description of the modules.
 
 | Modules | Description |
 | ------- | ----------- |
-| **M01: Authentication and Individual Profile** | Web resources associated with user authentication and individual profile management, includes features such as: login/logout, register, password recovery, view and edit personal profile information, eliminate account, edit account, edit saved posts, remove followed tags and preferences. |
-| **M02: Post**   | Web resources associated with posts. Includes the following features: create post, edit post, delete post, report post, view post, like/dislike post as well as removing like/dislike.  |
+| **M01: Authentication and Individual Profile** | Web resources associated with user authentication and individual profile management, includes features such as: login/logout, register, password recovery, view and edit personal profile information, eliminate account, edit account, remove followed tags and preferences. |
+| **M02: Post**   | Web resources associated with posts. Includes the following features: create post, edit post, delete post, report post, view post, like/dislike post as well as removing like/dislike, add/delete bookmark.  |
 | **M03: Comment**   | Web resources associated with comments. Includes features such as adding comment, editing a comment, deleting a comment, comment a comment, like/dislike a comment as well as removing like/dislike, report a comment |
 | **M04: Notification**   | Web resources associated with notifications. Includes features as viewing and mark as viewed. |
 | **M05: Search**   | Web resource associated with the search of the websites' content. |
