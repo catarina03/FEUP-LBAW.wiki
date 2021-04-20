@@ -4,7 +4,7 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 ## A7: High-level architecture. Privileges. Web resources specification
 
-> Brief presentation of the artefact goals.
+This artifact aims to describe the architecture of our web application. It includes the modules and their description, the existing permission types and the OpenAPI standard specification using YAML.
 
 ### 1. Overview
 
@@ -26,20 +26,20 @@ Definition of the existing permissions necessary to access data and features.
 
 |         | Permission     | Description    |
 | ------- | -------------- | -------------- |
-| **PUB** | Public         |  Unathenticated user (visitors)|
-| **USR** | User           |  Authenticated user |
-| **OWN** | Owner          |  Users that are owners of information (e.g. own profile, own post, own coment, ...) |
-| **MOD** | Moderator      |  Authenticated user with moderator privileges |
-| **SM**  | System Manager | Administrator | 
+| **PUB** | Public         |  Unauthenticated user (visitors), can register itself, sign-in in the system and consult information|
+| **USR** | User           |  Authenticated user, can sign out, delete and edit account, consult information and interact with it by voting on it or leaving comments |
+| **OWN** | Owner          |  Users that are owners of information (e.g. own profile, own post, own comment, ...) |
+| **MOD** | Moderator      |  Authenticated user with moderator privileges, can manage reports |
+| **ADMIN**  | Administrator| System Manager, can change other users' roles| 
 
 
 ### 3. Modules
 
 OpenAPI specification in YAML format to describe the web application's web resources.
 
-Link to the `.yaml` file in the group's repository.
+See the .yaml file [here]().
 
-Link to the Swagger generated documentation (e.g. `https://app.swaggerhub.com/apis-docs/...`).
+See the Swagger generated documentation [here]() (e.g. `https://app.swaggerhub.com/apis-docs/...`).
 
 ```
 openapi: 3.0.0
@@ -94,12 +94,12 @@ openapi: 3.0.0
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
+1. ...
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2123, 04/05/2021
  
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Allan Sousa, [up201800149@fe.up.pt](mailto:up201800149@fe.up.pt) (Editor)
+* Catarina Fernandes, [up201806610@fe.up.pt](mailto:up201806610@fe.up.pt)
+* Mariana Truta, [up201806543@fe.up.pt](mailto:up201806543@fe.up.pt)
+* Rita Peixoto, [up201806257@fe.up.pt](mailto:up201806257@fe.up.pt)
