@@ -37,26 +37,26 @@ Definition of the existing permissions necessary to access data and features.
 
 OpenAPI specification in YAML format to describe the web application's web resources.
 
-See the .yaml file [here]().
+See the .yaml file [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/a7_openapi.yaml).
 
-See the Swagger generated documentation [here](https://app.swaggerhub.com/apis-docs/lbaw2123/lbaw2123/1.0.2).
+See the Swagger generated documentation [here](https://app.swaggerhub.com/apis-docs/lbaw2123/lbaw2123/1.0.0#/).
 
 ```
 openapi: 3.0.0
-
+ 
 info:
-  version: '1.0'
+  version: 1.0.0
   title: 'LBAW AltArt Web API'
   description: 'Web Resources Specification (A7) for AltArt'
-
+ 
 servers:
-- url: http://lbaw2123-piu.lbaw-prod.fe.up.pt/
+- url: http://lbaw2123.lbaw-prod.fe.up.pt/
   description: Production server
-
+ 
 externalDocs:
   description: Find more info here.
   url: https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/eap
-
+ 
 tags:
   - name: 'M01: Authentication and Individual Profile'
   - name: 'M02: Post'
@@ -65,8 +65,8 @@ tags:
   - name: 'M05: Search'
   - name: 'M06: Static pages'
   - name: 'M07: Administration'
-  
-
+ 
+ 
 paths:
   /login:
       get:
@@ -78,14 +78,14 @@ paths:
         responses:
           '200':
             description: 'Ok. Show [UI09](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui09-login)'
-   
+ 
       post:
         operationId: R102
         summary: 'R102: Login Action'
         description : 'Processes the login form submission. Access: PUB'
         tags:
           - 'M01: Authentication and Individual Profile'
-   
+ 
         requestBody:
           required: true
           content:
@@ -100,7 +100,7 @@ paths:
                 required:
                   - username
                   - password
-   
+ 
         responses:
           '302':
             description: 'Redirect after processing the login credentials.'
@@ -112,7 +112,7 @@ paths:
                   302Error:
                     description: 'Failed authentication. Redirect to login form.'
                     value: '/login'
-   
+ 
   /logout:
     post:
       operationId: R103
@@ -131,7 +131,7 @@ paths:
                 302Success:
                   description: 'Successful logout. Redirect to homepage.'
                   value: '/'
-
+ 
   /register:
     get:
       operationId: R104
@@ -189,7 +189,7 @@ paths:
                 302Failure:
                   description: 'Failed authentication. Redirect to register form.'
                   value: '/register'
-
+ 
   /user/{id}:
     get:
       operationId: R106
@@ -203,72 +203,58 @@ paths:
           schema:
             type: integer
           required: true
-        - in: query
-          name: name
-          schema:
-            type: string
-          required: true
-        - in: query
-          name: username
-          schema:
-            type: string
-          required: true
-        - in : query
-          name: bio
-          schema:
-            type: string
-          required: true
-        - in : query
-          name : instagram
-          schema:
-            type: string
-          required: true
-        - in : query
-          name : twitter
-          schema:
-            type: string
-          required: true
-        - in : query
-          name : linkedin
-          schema:
-            type: string
-          required: true
-        - in : query
-          name : facebook
-          schema:
-            type: string
-          required: true
-        - in : query
-          name : profile_photo
-          schema:
-            type: string
-          required: true
-        - in : query
-          name : number_followers
-          schema:
-            type: integer
-          required: true
-        - in : query
-          name : number_following
-          schema:
-            type: integer
-          required: true
-        - in : query
-          name : number_likes
-          schema:
-            type: integer
-          required: true
-        - in : query
-          name : posts
-          schema:
-            type: array
-            items:
-              type: string
-          required: true 
  
       responses:
         '200':
           description: 'Ok. Show [UI06](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui06-users-profile)'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    username:
+                      type: string
+                    bio:
+                      type: string
+                    instagram:
+                      type: string
+                    twitter: 
+                      type: string
+                    linkedin:
+                      type: string
+                    facebook:
+                      type: string
+                    profile_photo:
+                      type: string
+                    number_followers:
+                      type: integer
+                    number_following:
+                      type: integer
+                    number_likes:
+                      type: integer
+                    posts:
+                      type: array
+                      items: 
+                        type: string
+                      nullable: true
+                  example:
+                  - name: "Ana Sousa"
+                    username: "anasousa"
+                    bio: "Hi!"
+                    instagram: https://www.instagram.com/
+                    twitter: https://www.twitter.com/
+                    linkedin: https://www.linkedin.com/
+                    facebook: https://www.facebook.com/
+                    profile_photo: null
+                    number_followers: 0
+                    number_following: 20
+                    number_likes: 0
+                    posts: null  
+ 
         '404':
           description: 'Page not found: Show page not found UI'
  
@@ -296,9 +282,6 @@ paths:
                 302Success:
                   description: 'Successful account deletion. Redirect to homepage.'
                   value: '/'
-                302Failure:
-                  description: 'Failed account deletion. Redirect to user profile.'
-                  value: '/user/{id}'
         '403':
           description: 'Forbidden client: show no permission UI.'
  
@@ -322,12 +305,9 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 user_id:
                   type: integer
               required:
-                - id
                 - user_id
       responses:
         '200':
@@ -382,12 +362,10 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 user_id:
                   type: integer
               required:
-                - id
+                - user_id
       responses:
         '200':
           description: 'Ok, blocked user '
@@ -422,7 +400,6 @@ paths:
           description: 'Forbidden client: show no permission UI.'
  
   /api/user/{id}/edit_photo:
- 
     put:
       operationId: R112
       summary: 'R112: Update user photo action'
@@ -442,23 +419,20 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 photo:
                   type: string
               required:
-                - id
                 - photo
  
       responses:
         '200':
-          description: 'Ok, updated photo '
+          description: 'Ok, updated photo'
         '400':
           description: 'Bad request: Error updating photo'
         '403':
           description: 'Forbidden client: show no permission UI.'
  
-  /user/{id}/edit_bio:
+  /api/user/{id}/edit_bio:
     get:
       operationId: R113
       summary: 'R113: Update user bio'
@@ -471,9 +445,21 @@ paths:
           schema:
             type: integer
           required: true
+ 
       responses:
         '200':
-          description: 'Ok. Show [UI07](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui07-my-profile)'
+          description: 'Ok.'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    bio:
+                      type: string
+                  example:
+                    bio: "Hey!"
         '403':
           description: 'Forbidden client: show no permission UI.'
         '404':
@@ -498,33 +484,33 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 bio_content:
                   type: string
               required:
                 - bio_content
       responses:
-        '302':
-          description: 'Redirect after processing the bio update.'
-          headers:
-            Location:
+        '200':
+          description: 'Ok.'
+          content:
+            application/json:
               schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful bio update. Redirect to user profile page.'
-                  value: '/user/{id}'
-                302Failure:
-                  description: 'Failed bio update. Redirect to edit bio form.'
-                  value: '/user/{id}/edit_bio'
+                type: array
+                items:
+                  type: object
+                  properties:
+                    bio_content:
+                      type: string
+                  example:
+                    bio: "Hey, I'm Ana!"
         '403':
           description: 'Forbidden client: show no permission UI.'
-
-  /user/{id}/settings/edit_account:
+        '404':
+          description: 'Page not found: Show page not found UI'
+ 
+  /user/{id}/settings:
     get:
       operationId: R115
-      summary: 'R115: Edit user account form'
+      summary: 'R115: Settings forms'
       description: 'Edit user account form. Access: OWN'
       tags:
         - 'M01: Authentication and Individual Profile'
@@ -537,11 +523,59 @@ paths:
       responses:
         '200':
           description: 'Ok. Show [UI08](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui08-settings)'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    username:
+                      type: string
+                    email:
+                      type: string
+                    instagram:
+                      type: string
+                      nullable: true
+                    twitter: 
+                      type: string
+                      nullable: true
+                    linkedin:
+                      type: string
+                      nullable: true
+                    facebook:
+                      type: string
+                      nullable: true
+                    show_people_follow:
+                      type: boolean
+                    show_tags_follow:
+                      type: integer
+                    tags:
+                      type: array
+                      items: 
+                        type: string
+                      nullable: true
+                  example:
+                    name: "Ana Sousa"
+                    username: "anasousa"
+                    email: "anasousa@gmail.com"
+                    instagram: https://www.instagram.com/
+                    twitter: null
+                    linkedin: https://www.linkedin.com/
+                    facebook: https://www.facebook.com/
+                    show_people_follow: true
+                    show_tags_follow: false
+                    posts: ["art", "music"]  
+ 
         '403':
           description: 'Forbidden client: show no permission UI.'
         '404':
           description: 'Page not found: Show page not found UI'
  
+ 
+  /api/user/{id}/settings/edit_account:
     put:
       operationId: R116
       summary: 'R116: Edit user account action'
@@ -561,61 +595,40 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 name:
                   type: string
                 username:
                   type: string
                 email:
                   type: string
-              required:
-                - id
-                - name
-                - username
-                - type
  
-      responses:
-        '302':
-          description: 'Redirect after processing the new account information.'
-          headers:
-            Location:
-              schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful account update. Redirect to profile user page.'
-                  value: '/user/{id}'
-                302Failure:
-                  description: 'Failed account update. Redirect to edit account form.'
-                  value: '/user/{id}/settings/edit_account'
-        '403':
-          description: 'Forbidden client: show no permission UI.'
-
-  /user/{id}/settings/edit_social_networks:
-    get:
-      operationId: R117
-      summary: 'R117: Update social newtworks form'
-      description: 'Update social newtworks form. Access: OWN'
-      tags:
-        - 'M01: Authentication and Individual Profile'
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
       responses:
         '200':
-          description: 'Ok. Show [UI08](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui08-settings)'
+          description: 'Ok, account edited '
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  username:
+                    type: string
+                  email:
+                    type: string
+                example:
+                  name: "Ana Sousa"
+                  username: "anasousa"
+                  email: "anasousa@gmail.com"
+        '400':
+          description: 'Bad request: Error editing account'
         '403':
           description: 'Forbidden client: show no permission UI.'
-        '404':
-          description: 'Page not found: Show page not found UI'
  
+  /api/user/{id}/settings/edit_social_networks:
     put:
-      operationId: R118
-      summary: 'R118: Update social newtworks action'
+      operationId: R117
+      summary: 'R117: Update social newtworks action'
       description: 'Update social newtworks. Access: OWN'
       tags:
         - 'M01: Authentication and Individual Profile'
@@ -632,8 +645,6 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 twitter:
                   type: string
                 instagram:
@@ -642,49 +653,36 @@ paths:
                   type: string
                 linkedin:
                   type: string
-              required:
-                - id
-                - twitter
-                - instagram
-                - facebook
-                - linkedin
-      responses:
-        '302':
-          description: 'Redirect after processing the new social networks information.'
-          headers:
-            Location:
-              schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful social networks update. Redirect to profile user page.'
-                  value: '/user/{id}'
-                302Failure:
-                  description: 'Failed social networks update. Redirect to edit social networks form.'
-                  value: '/user/{id}/settings/edit_social_networks'
-        '403':
-          description: 'Forbidden client: show no permission UI.'
-
-  /user/{id}/settings/change_password:
-    get:
-      operationId: R119
-      summary: 'R119: Change password form'
-      description: 'Change password form. Access: OWN'
-      tags:
-        - 'M01: Authentication and Individual Profile'
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
       responses:
         '200':
-          description: 'Ok. Show [UI08](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui08-settings)'
+          description: 'Ok, social networks edited '
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                type: object
+                properties:
+                  twitter:
+                    type: string
+                  instagram:
+                    type: string
+                  facebook:
+                    type: string
+                  linkedin:
+                    type: string
+                example:
+                  instagram: https://www.instagram.com/
+                  twitter: https://www.twitter.com/
+                  linkedin: https://www.linkedin.com/
+                  facebook: https://www.facebook.com/ 
+        '400':
+          description: 'Bad request: Error editing social networks'
+        '403':
+          description: 'Forbidden client: show no permission UI.'
  
+  /user/{id}/settings/change_password:
     put:
-      operationId: R120
-      summary: 'R120: Change password action'
+      operationId: R118
+      summary: 'R118: Change password action'
       description: 'Change password action. Access: OWN'
       tags:
         - 'M01: Authentication and Individual Profile'
@@ -701,8 +699,6 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 password:
                   type: string
                 new_password:
@@ -710,46 +706,21 @@ paths:
                 confirm_password:
                   type: string
               required:
-                - id
                 - password
                 - new_password
                 - confirm_password
       responses:
-        '302':
-          description: 'Redirect after processing the new user password.'
-          headers:
-            Location:
-              schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful password update. Redirect to profile user page.'
-                  value: '/user/{id}'
-                302Failure:
-                  description: 'Failed password update. Redirect to change password form.'
-                  value: '/user/{id}/settings/change_password'
+        '200':
+          description: 'Ok, password changed '
+        '400':
+          description: 'Error changing password'
         '403':
           description: 'Forbidden client: show no permission UI.'
-
-  /user/{id}/settings/edit_preferences:
-    get:
-      operationId: R121
-      summary: 'R121: Edit preferences form'
-      description: 'Edit preferences form. Access: OWN'
-      tags:
-        - 'M01: Authentication and Individual Profile'
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-      responses:
-        '200':
-          description: 'Ok. Show [UI08](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui08-settings)'
-    post:
-      operationId: R122
-      summary: 'R122: Edit preferences action'
+ 
+  /api/user/{id}/settings/edit_preferences:
+    put:
+      operationId: R119
+      summary: 'R119: Edit preferences action'
       description: 'Edit preferences action. Access: OWN'
       tags:
         - 'M01: Authentication and Individual Profile'
@@ -766,8 +737,6 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 show_people_follow:
                   type: boolean
                 show_tags_follow:
@@ -776,103 +745,110 @@ paths:
                   type: array
                   items:
                     type: string
-              required:
-                - id
-                - show_people_follow
-                - show_tags_follow
-                - tags
       responses:
-        '302':
-          description: 'Redirect after processing the new preferences information.'
-          headers:
-            Location:
+        '200':
+          description: 'Ok, preferences edited '
+          content:
+            application/x-www-form-urlencoded:
               schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful preferences update. Redirect to profile user page.'
-                  value: '/user/{id}'
-                302Failure:
-                  description: 'Failed preferences update. Redirect to edit preferences form.'
-                  value: '/user/{id}/settings/edit_preferences'
+                type: object
+                properties:
+                  show_people_follow:
+                    type: boolean
+                  show_tags_follow:
+                    type: boolean
+                  tags:
+                    type: array
+                    items:
+                      type: string
+                example:
+                  show_people_follow: false
+                  show_tags_follow: true
+                  posts: ["art", "music"]  
+        '400':
+          description: 'Bad request: Error editing preferences'
         '403':
           description: 'Forbidden client: show no permission UI.'
   /addpost:
-    get:
-      operationId: R201
-      summary: 'R201: Add Post Form'
-      description: 'Provide add post form. Access: USR'
-      tags:
-        - 'M02: Post'
-      responses:
-        '200':
-          description: 'Ok. Show [UI15](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui15-create-post)'
-        '403':
-          description: 'Forbidden client: show no permission UI.'
-    post:
-      operationId: R202
-      summary: 'R202: Add Post Action'
-      description: 'Processes the new post form submission. Access: USR'
-      tags:
-        - 'M02: Post'
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
+      get:
+        operationId: R201
+        summary: 'R201: Add Post Form'
+        description: 'Provide add post form. Access: USR'
+        tags:
+          - 'M02: Post'
+        responses:
+          '200':
+            description: 'Ok. Show [UI15](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui15-create-post)'
+          '403':
+            description: 'Forbidden client: show no permission UI.'
+      post:
+        operationId: R202
+        summary: 'R202: Add Post Action'
+        description: 'Processes the new post form submission. Access: USR'
+        tags:
+          - 'M02: Post'
+        parameters:
+          - in: query
+            name: user_id
             schema:
-              type: object
-              properties:
-                title:
-                  type: string
-                thumbnail:
-                  type: string
-                content:
-                  type: string
-                is_spoiler:
-                  type: boolean
-                type:
-                  type: string
-                category:
-                  type: string
-                user_id:
-                  type: integer
-                photos:
-                  type: array
-                  items:
-                    type: string
-                    format: byte
-                tags:
-                  type: array
-                  items:
-                    type: string
-              required:
-                - title
-                - thumbnail
-                - is_spoiler
-                - content 
-                - type
-                - category
-                - user_id
-                - photos
-                - tags
-              
-      responses:
-        '302':
-          description: 'Redirect after processing the new post information.'
-          headers:
-            Location:
+              type: integer
+            required: true
+        requestBody:
+          required: true
+          content:
+            application/x-www-form-urlencoded:
               schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful post creation. Redirect to post page.'
-                  value: '/post/{id}'
-                302Failure:
-                  description: 'Failed post creation. Redirect to add post form page.'
-                  value: '/addpost'
-        '403':
-          description: 'Forbidden client: show no permission UI.'
-
+                type: object
+                properties:
+                  title:
+                    type: string
+                  thumbnail:
+                    type: string
+                  content:
+                    type: string
+                  is_spoiler:
+                    type: boolean
+                  type:
+                    type: string
+                  category:
+                    type: string
+                  photos:
+                    type: array
+                    items:
+                      type: string
+ 
+                  tags:
+                    type: array
+                    items:
+                      type: string
+                required:
+                  - title
+                  - thumbnail
+                  - is_spoiler
+                  - content 
+                  - type
+                  - category
+                  - user_id
+                  - photos
+                  - tags
+ 
+        responses:
+          '302':
+            description: 'Redirect after processing the new post information.'
+            headers:
+              Location:
+                schema:
+                  type: string
+                examples:
+                  302Success:
+                    description: 'Successful post creation. Redirect to post page.'
+                    value: '/post/{id}'
+                  302Failure:
+                    description: 'Failed post creation. Redirect to add post form page.'
+                    value: '/addpost'
+          '403':
+            description: 'Forbidden client: show no permission UI.'
+ 
   /post/{id}:
     get:
       operationId: R203
@@ -880,93 +856,63 @@ paths:
       description: 'Show the post. Access: PUB'
       tags:
          - 'M02: Post'
-
+ 
       parameters:
         - in: path
           name: id
           schema:
             type: integer
           required: true
-        - in: query
-          name: title
-          schema:
-            type: string
-          required: true
-        - in: query
-          name: thumbnail
-          schema:
-            type: string
-          required: true
-        - in: query
-          name: content
-          schema:
-            type: string
-          required: true
-        - in: query
-          name: is_spoiler
-          schema:
-            type: boolean
-          required: true
-        - in: query
-          name: created_at
-          schema:
-            type: string
-          required: true
-        - in: query
-          name: n_views
-          schema:
-            type: integer
-          required: true
-        - in: query
-          name: category
-          schema:
-            type: string
-          required: true
-        - in: query
-          name: user_id
-          schema:
-            type: integer
-          required: true
-        - in: query
-          name: upvotes
-          schema:
-            type: integer
-          required: true
-        - in: query
-          name: downvotes
-          schema:
-            type: integer
-          required: true
-        - in: query
-          name: photos
-          schema:
-            type: array
-            items:
-              type: string
-          required: true
-        - in: query
-          name: tags
-          schema:
-            type: array
-            items:
-              type: string
-          required: true
-        - in: query
-          name: comments
-          schema:
-            type: array
-            items:
-              type: object
-          required: true
-
+ 
       responses:
         '200':
           description: 'Ok. Show [UI14](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui14-post-page)'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    thumbnail:
+                      type: string
+                    content:
+                      type: string
+                    is_spoiler:
+                      type: boolean
+                    created_at:
+                      type: string
+                      format: date
+                    n_views:
+                      type: integer
+                    category:
+                      type: string
+                    author_name:
+                      type: string
+                    up_votes: 
+                      type: integer
+                    down_votes:
+                      type: integer
+                    photos:
+                      type: array
+                      items:
+                        type: string
+                    tags:
+                      type: array
+                      items:
+                        type: string
+                    comments:
+                      type: array
+                      items: 
+                        type: object
+ 
         '404':
           description: 'Page not found: Show page not found UI'
-        
-        
-
+ 
+ 
+ 
     delete:
       operationId: R204
       summary: 'R204: Delete post action'
@@ -995,8 +941,8 @@ paths:
                   value: '/post/{id}'
         '403':
           description: 'Forbidden client: show no permission UI.'
-                  
-    
+ 
+ 
   /editpost/{id}:
     get:
       operationId: R205
@@ -1013,6 +959,34 @@ paths:
       responses:
         '200':
           description: 'Ok. Show [UI16](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui16-edit-post)'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    thumbnail:
+                      type: string
+                    content:
+                      type: string
+                    is_spoiler:
+                      type: boolean
+                    type:
+                      type: string
+                    category:
+                      type: string
+                    photos:
+                      type: array
+                      items:
+                        type: string
+                    tags:
+                      type: array
+                      items:
+                        type: string
+ 
         '403':
           description: 'Forbidden client: show no permission UI.'
         '404':
@@ -1036,8 +1010,6 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
                 title:
                   type: string
                 thumbnail:
@@ -1050,17 +1022,10 @@ paths:
                   type: string
                 category:
                   type: string
-                user_id:
-                  type: integer
-                upvotes:
-                  type: integer
-                downvotes:
-                  type: integer
                 photos:
                   type: array
                   items:
                     type: string
-                    format: byte
                 tags:
                   type: array
                   items:
@@ -1077,7 +1042,7 @@ paths:
                 - downvotes
                 - photos
                 - tags
-              
+ 
       responses:
         '302':
           description: 'Redirect after processing the editing post information.'
@@ -1094,7 +1059,7 @@ paths:
                   value: '/editpost/{id}'
         '403':
           description: 'Forbidden client: show no permission UI.'
-
+ 
   /api/post/{id}/save:
     post:
       operationId: R207
@@ -1108,19 +1073,12 @@ paths:
           schema:
             type: integer
           required: true
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                id:
-                  type: integer
-                user_id:
-                  type: integer
-              required:
-                - vote
+        - in: query
+          name: user_id
+          schema:
+            type: integer
+          required: true
+ 
       responses:
         '200':
           description: 'Ok, post saved '
@@ -1128,14 +1086,14 @@ paths:
           description: 'Error saving post'
         '403':
           description: 'Forbidden client: show no permission UI.'
-
+ 
     delete:
       operationId: R208
       summary: 'R208: Delete saved post API'
       description: 'Delete saved post. Access: OWN'
       tags:
          - 'M02: Post'
-
+ 
       parameters:
         - in: path
           name: id
@@ -1146,7 +1104,7 @@ paths:
           name: user_id
           schema:
             type: integer
-          
+          required: true
       responses:
         '200':
           description: 'Ok, deleting saved post '
@@ -1154,7 +1112,7 @@ paths:
           description: 'Bad request: Error deleting save post'
         '403':
           description: 'Forbidden client: show no permission UI.'
-                  
+ 
   /api/post/{id}/vote:
     post:
       operationId: R209
@@ -1168,6 +1126,11 @@ paths:
           schema:
             type: integer
           required: true
+        - in: query
+          name: user_id
+          schema:
+            type: integer
+          required: true
       requestBody:
         required: true
         content:
@@ -1175,10 +1138,6 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
-                user_id:
-                  type: integer
                 vote:
                   type: boolean
               required:
@@ -1190,7 +1149,7 @@ paths:
           description: 'Error adding vote'
         '403':
           description: 'Forbidden client: show no permission UI.'
-
+ 
     put:
       operationId: R210
       summary: 'R210: Edit vote API'
@@ -1203,6 +1162,11 @@ paths:
           schema:
             type: integer
           required: true
+        - in: query
+          name: user_id
+          schema:
+            type: integer
+          required: true
       requestBody:
         required: true
         content:
@@ -1210,10 +1174,6 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
-                user_id:
-                  type: integer
                 vote:
                   type: boolean
               required:
@@ -1225,8 +1185,8 @@ paths:
           description: 'Error editing vote'
         '403':
           description: 'Forbidden client: show no permission UI.'
-    
-         
+ 
+ 
     delete:
       operationId: R211
       summary: 'R211: Delete vote API'
@@ -1243,7 +1203,7 @@ paths:
           name: user_id
           schema:
             type: integer
-          
+          required: true
       responses:
         '200':
           description: 'Ok, vote deleted '
@@ -1251,8 +1211,8 @@ paths:
           description: 'Bad request: Error deleting vote'
         '403':
           description: 'Forbidden client: show no permission UI.'
-    
-                
+ 
+ 
   /post/{id}/report:  
     post:
       operationId: R212
@@ -1266,6 +1226,11 @@ paths:
           schema:
             type: integer
           required: true
+        - in: query
+          name: user_id
+          schema:
+            type: integer
+          required: true
       requestBody:
         required: true
         content:
@@ -1273,17 +1238,11 @@ paths:
             schema:
               type: object
               properties:
-                id:
-                  type: integer
-                user_id:
-                  type: integer
                 motive:
                   type: string
               required:
-                - id
-                - user 
                 - motive
-              
+ 
       responses:
         '302':
           description: 'Redirect after processing the new report information.'
@@ -1300,8 +1259,8 @@ paths:
                   value: '/post/{id}'
         '403':
           description: 'Forbidden client: show no permission UI.'
-
-
+ 
+ 
   /home:
     get:
       operationId: R213
@@ -1312,8 +1271,18 @@ paths:
       responses:
         '200':
           description: 'Ok. Show [UI01](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui01-homepage)'
-
-          
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                type: object
+                properties:
+                  posts:
+                    type: array
+                    items:
+                      type: object
+ 
+ 
+ 
   /api/home/{homepageFilters}:
     get:
       operationId: R214
@@ -1363,7 +1332,6 @@ paths:
                         type: array
                         items:
                           type: string
-                          format: byte
                     tags:
                         type: array
                         items:
@@ -1374,6 +1342,7 @@ paths:
                           type: object
         '404':
           description: 'Page not found: Show page not found UI'
+ 
   /api/post/{post_id}/add_comment:
     post:
       operationId: R301
@@ -1398,12 +1367,9 @@ paths:
                   type: string
                 user_id:
                   type: integer
-                post_id:
-                  type: integer
               required:
                 - content
                 - user_id
-                - post_id
       responses:
         '200':
           description: 'Success'
@@ -1435,7 +1401,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Post not found'
-          
+ 
   /api/comment/{comment_id}/edit:
     get:
       operationId: R302
@@ -1466,7 +1432,7 @@ paths:
                   comment_date:
                     type: string
                     format: date-time  
-                  post_id:                  # <!-- TODO: WHen null recebe na mesma?
+                  post_id:                  
                     type: integer
                     nullable: true
                   comment_id:
@@ -1491,7 +1457,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found' 
-  
+ 
     patch:
       operationId: R303
       summary: "R303: Edit Comment Action API"
@@ -1511,12 +1477,9 @@ paths:
             schema:
               type: object
               properties:
-                comment_id:
-                  type: integer
-                content:          # <!--- form field name
+                content:         
                   type: string
               required:
-                - comment_id
                 - content
       responses:
         '200':
@@ -1539,7 +1502,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found'
-                  
+ 
   /api/comment/{comment_id}:
     delete:
       operationId: R304
@@ -1562,7 +1525,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found'
-          
+ 
   /api/comment/{comment_id}/vote:
     post:
       operationId: R305
@@ -1585,13 +1548,10 @@ paths:
               properties:
                 user_id:
                   type: integer
-                comment_id:
-                  type: integer
-                like:          # <!--- form field name
+                like:         
                   type: boolean
               required:
                 - user_id
-                - comment_id
                 - like
       responses:
         '200':
@@ -1602,7 +1562,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found.'
-          
+ 
     delete:
       operationId: R306
       summary: "R306: Delete comment vote API"
@@ -1615,6 +1575,11 @@ paths:
           schema:
             type: integer
           required: true
+        - in: query
+          name: user_id
+          schema:
+            type: integer
+          required: true
       responses:
         '200':
           description: 'Success'
@@ -1624,7 +1589,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found'
-      
+ 
     put:
       operationId: R307
       summary: "R307: Edit comment vote API"
@@ -1646,13 +1611,10 @@ paths:
               properties:
                 user_id:
                   type: integer
-                comment_id:
-                  type: integer
-                like:          # <!--- form field name
+                like:        
                   type: boolean
               required:
                 - user_id
-                - comment_id
                 - like
       responses:
         '200':
@@ -1663,7 +1625,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found'
-      
+ 
   /comment/{comment_id}/report:
     post:
       operationId: R308
@@ -1684,7 +1646,7 @@ paths:
             schema:
               type: object
               properties:
-                motive:          # <!--- form field name
+                motive:         
                   type: string
                 user_reporting:
                   type: integer
@@ -1703,7 +1665,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found'
-            
+ 
   /api/comment/{comment_id}/thread:
     get:
       operationId: R309
@@ -1736,7 +1698,7 @@ paths:
                     comment_date:
                       type: string
                       format: date-time  
-                    post_id:                  # <!-- TODO: WHen null recebe na mesma?
+                    post_id:                 
                       type: integer
                       nullable: true
                     comment_id:
@@ -1766,7 +1728,7 @@ paths:
           description: 'Error getting thread comments'
         '404':
           description: 'Comment not found'            
-          
+ 
   /api/comment/{comment_id}/add_comment:
     post:
       operationId: R310
@@ -1791,12 +1753,9 @@ paths:
                   type: string
                 user_id:
                   type: string
-                comment_id:
-                  type: integer
               required:
                 - content
                 - user_id
-                - comment_id
       responses:
         '200':
           description: 'Ok, thread comment added'
@@ -1834,7 +1793,7 @@ paths:
           description: 'Forbidden client: show no permission UI'
         '404':
           description: 'Comment not found' 
-          
+ 
   /api/post/{post_id}/comments:
     get:
       operationId: R311
@@ -1848,8 +1807,8 @@ paths:
           schema:
             type: integer
           required: true
-        - in: cookie
-          name: comment_page
+        - in: query
+          name: page
           schema:
             type: integer
           required: true
@@ -1902,96 +1861,241 @@ paths:
           description: 'Error getting comments'
         '404':
           description: 'Post not found' 
+ 
+  /api/notification/{notification_id}/read:
+    post:
+      operationId: R401
+      summary: 'R401: Mark notification as read API'
+      description: 'Provides the resource to mark a notification as read. Access: OWN'
+      tags:
+        - 'M04: Notification'
+      parameters:
+        - in: path
+          name: notification_id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                read:          
+                  type: boolean
+              required:
+                - read
+      responses:
+        '200':
+          description: 'Ok. Notification added as read successfully.'
+        '400':
+          description: 'Bad request. Error message is specified via an HTTP header.'
+        '403':
+          description: 'Forbidden client: show no permission UI'
+        '404':
+          description: 'Notification not found.'
+ 
+  /api/user/{user_id}/read:
+    post:
+      operationId: R402
+      summary: 'R402: Mark all user notification as read API'
+      description: 'Provides the resource to mark all notifications of a user as read. Access: OWN'
+      tags:
+        - 'M04: Notification'
+      parameters:
+        - in: path
+          name: user_id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: 'Success'
+        '400':
+          description: 'Error marking all notifications as read.'
+        '403':
+          description: 'Forbidden client: show no permission UI'
+        '404':
+          description: 'User not found.'
+ 
+  /api/user/{user_id}/notifications:        
+    get:
+      operationId: R403
+      summary: 'R403: Get more notifications API'
+      description: 'Gets more notifications of a user. Access: USR'
+      tags:
+        - 'M04: Notification'
+      parameters:
+        - in: path
+          name: user_id
+          schema:
+            type: integer
+          required: true
+        - in: query
+          name: page
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    created_date:
+                      type: string
+                      format: date-time  
+                    notificated_user:
+                      type: integer
+                    read:
+                      type: boolean
+                    type:            
+                      type: string
+                    post_id:
+                      type: integer
+                      nullable: true
+                    follower_id:
+                      type: integer
+                      nullable: true
+                    comment_id:
+                      type: integer
+                      nullable: true
+                    voted_comment:
+                      type: integer
+                      nullable: true
+                    voted_post:
+                      type: integer
+                      nullable: true
+                    voted_user:
+                      type: integer
+                      nullable: true
+                  example:
+                  - id: 1
+                    created_date: 2020-05-12t18:15:43z
+                    notificated_user: 1
+                    read: false
+                    type: publish
+                    post_id: 1
+                    follower_id: null
+                    comment_id: null
+                    voted_comment: null
+                    voted_post: null
+                    voted_user: null
+                  - id: 2
+                    created_date: 2020-05-22t18:15:43z
+                    notificated_user: 1
+                    read: false
+                    type: vote
+                    post_id: null
+                    follower_id: null
+                    comment_id: null
+                    voted_comment: 3
+                    voted_post: null
+                    voted_user: null
+        '400':
+          description: 'Error getting notifications'
+        '404':
+          description: 'Post not found'         
+ 
   /api/post_filter:
-      get:
-        operationId: R501
-        summary: 'R501: Post filter'
-        description: 'Post filter and return results as JSON.  Access: PUB'
-        tags:
-          - 'M05: Search'
-        parameters:
-          - in: query
-            name: category
-            description: Post category
-            schema:
-              type: string
-            required: false
-          - in: query
-            name: text
-            description: Text to be used in the FTS
-            schema:
-              type: string
-            required: false
-          - in: query
-            name: type
-            description: Type of post
-            schema:
-              type: string
-            required: false
-          - in: query
-            name: start_date
-            description: Starting date of post
-            schema:
-              type: string
-              format: date 
-            required: false
-          - in: query
-            name: end_date
-            description: End date of post
-            schema:
-              type: string
-              format: date 
-            required: false
-          - in: query
-            name: date
-            description: Date ordering
-            schema:
-              type: string
-            required: false
-          - in: query
-            name: following
-            description: \'Only people I follow\' flag
-            schema:
-              type: boolean
-            required: false
-          - in: query
-            name: tag
-            description: \'Only tags I follow\' flag
-            schema:
-              type: boolean
-            required: false
-        responses:
-          '200':
-            description: 'Success.'
-            content:
-              application/json:
-                schema:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      id:
-                        type: integer
-                      title:
-                        type: string
-                      author_id:
-                        type: integer
-                      date:
-                        type: string
-                        format: date 
-                      views:
-                        type: integer
-                      reports:
-                        type: integer
-                      type:
-                        type: string
-                      content:
-                        type: string
-                      likes:
-                        type: integer
-            
-          '400':
-            description: 'Bad request. Error message retrieving data. Show [UI05](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui05-moderator-dashboard)'
+    get:
+      operationId: R501
+      summary: 'R501: Post filter'
+      description: 'Post filter and return results as JSON.  Access: PUB'
+      tags:
+        - 'M05: Search'
+      parameters:
+        - in: query
+          name: category
+          description: Post category
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: text
+          description: Text to be used in the FTS
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: type
+          description: Type of post
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: start_date
+          description: Starting date of post
+          schema:
+            type: string
+            format: date
+          required: false
+        - in: query
+          name: end_date
+          description: End date of post
+          schema:
+            type: string
+            format: date
+          required: false
+        - in: query
+          name: date
+          description: Date ordering
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: following
+          description: \'Only people I follow\' flag
+          schema:
+            type: boolean
+          required: false
+        - in: query
+          name: tag
+          description: \'Only tags I follow\' flag
+          schema:
+            type: boolean
+          required: false
+      responses:
+        '200':
+          description: 'Success.'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    title:
+                      type: string
+                    author_id:
+                      type: integer
+                    date:
+                      type: string
+                      format: date
+                    views:
+                      type: integer
+                    reports:
+                      type: integer
+                    type:
+                      type: string
+                    content:
+                      type: string
+                    likes:
+                      type: integer
+ 
+        '400':
+          description: 'Bad request. Error message retrieving data. Show [UI05](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui05-moderator-dashboard)'
+ 
+ 
   /api/report_filter:
     get:
       operationId: R502
@@ -2060,28 +2164,102 @@ paths:
                       type: integer
                     date:
                       type: string
-                      format: date 
+                      format: date
                     motive:
                       type: string
                     reports:
                       type: integer
                     content_type:
                       type: string
-          
+ 
         '400':
           description: 'Bad request. Error message retrieving data.'
-  
-  
-  
-  
-  
-  
-  
-  
-  ###############M07######################
-  
-  
-  ##GET USERS AND ROLES
+ 
+  /about:
+    get:
+      operationId: R601
+      summary: 'R601: Get About Page'
+      description: 'Get About page content.  Access: PUB'
+      tags:
+        - 'M06: Static pages'
+      responses:
+        '202':
+          description: 'Success. Show [UI11](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui11-about-us)'
+ 
+  /faq:
+    get:
+      operationId: R602
+      summary: 'R602: Get FAQ Page'
+      description: 'Get FAQ page content.  Access: PUB'
+      tags:
+        - 'M06: Static pages'
+      responses:
+        '202':
+          description: 'Success. Show [UI12](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui12-faq)'  
+ 
+  /support:
+    get:
+      operationId: R603
+      summary: 'R603: Get Support Page'
+      description: 'Get Support page content.  Access: PUB'
+      tags:
+        - 'M06: Static pages'
+      responses:
+        '202':
+          description: 'Success. Show [UI13](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui13-support-page)'
+ 
+    post:
+      operationId: R604
+      summary: 'R604: Send Support Request'
+      description: 'Get Support page content.  Access: PUB'
+      tags:
+        - 'M06: Static pages'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                content:          
+                  type: integer
+                contact:          
+                  type: string
+                frequency:
+                  type: integer
+ 
+              required:
+                - moderator_id
+                - action
+                - frequency
+      responses:
+        '202':
+          description: 'Success. Show [UI13](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui13-support-page)'
+ 
+  /supports:
+    get:
+      operationId: R605
+      summary: 'R605: Get All Support requests'
+      description: 'Get Support page content.  Access: MOD'
+      tags:
+        - 'M06: Static pages'
+      responses:
+        '202':
+          description: 'Success. Show [UI13](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui13-support-page)'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    content:
+                      type: string
+                    contact:
+                      type: string
+                    frequency:
+                      type: integer
+ 
   /administration/roles:
     get:
       operationId: R701
@@ -2107,10 +2285,9 @@ paths:
                       type: string
         '403':
           description: 'Unauthorized access!.'  
-   
-  
-  
-  ######EDIT ROLE
+ 
+ 
+ 
   /api/administration/roles/{user_id}/edit_role:
     put:
       operationId: R702
@@ -2132,12 +2309,12 @@ paths:
             schema:
               type: object
               properties:
-                new_role:          # <!--- New user role
+                new_role:         
                   type: string
-                
+ 
               required:
-                - new_role
-                
+                - comment_id
+ 
       responses:
         '302':
           description: 'Role updated successfully.Redirecting to role manager'
@@ -2153,11 +2330,11 @@ paths:
                 type: string
         '403':
           description: 'Unauthorized access!.' 
-  
-  
-  
-         
-  #####CLOSE REPORT##############
+ 
+ 
+ 
+ 
+ 
   /reports/{report_id}/close:
     put:
       operationId: R703
@@ -2179,12 +2356,12 @@ paths:
             schema:
               type: object
               properties:
-                moderator_id:          # <!--- Moderator ID
+                moderator_id:          
                   type: integer
-                
+ 
               required:
                 - moderator_id
-      
+ 
       responses:
         '302':
           description: 'Report dismissed successfully.Redirecting to moderator dashboard'
@@ -2200,9 +2377,8 @@ paths:
                 type: string
         '403':
           description: 'Unauthorized access!.' 
-          
-  ######ASSIGN REPORT########
-  
+ 
+ 
   /reports/{report_id}/assign_report:
     put:
       operationId: R704
@@ -2224,7 +2400,7 @@ paths:
             schema:
               type: object
               properties:
-                moderator_id:          # <!--- Moderator id
+                moderator_id:          
                   type: integer
               required:
                 - moderator_id
@@ -2243,12 +2419,8 @@ paths:
                 type: string
         '403':
           description: 'Unauthorized access!.' 
-  
-   
-  
-  
-  
-  ##### Process report
+ 
+ 
   /reports/{report_id}/process:
     put:
       operationId: R705
@@ -2270,11 +2442,11 @@ paths:
             schema:
               type: object
               properties:
-                moderator_id:          # <!--- Moderator id
+                moderator_id:       
                   type: integer
-                action:          # <!---  ## IGNORE,DELETE
+                action:          
                   type: string
-                
+ 
               required:
                 - moderator_id
                 - action
@@ -2292,197 +2464,7 @@ paths:
               schema:
                 type: string
         '403':
-          description: 'Unauthorized access!.' 
-  
-  
-  
-  ##STATIC PAGES- 
-  
-  
-  /about:
-    get:
-      operationId: R601
-      summary: 'R601: Get About Page'
-      description: 'Get About page content.  Access: PUB'
-      tags:
-        - 'M06: Static pages'
-      responses:
-        '202':
-          description: 'Success. Show [UI11](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui11-about-us)'
-  
-  /faq:
-    get:
-      operationId: R602
-      summary: 'R602: Get FAQ Page'
-      description: 'Get FAQ page content.  Access: PUB'
-      tags:
-        - 'M06: Static pages'
-      responses:
-        '202':
-          description: 'Success. Show [UI12](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui12-faq)'  
-  
-  /support:
-    get:
-      operationId: R603
-      summary: 'R603: Get Support Page'
-      description: 'Get Support page content.  Access: PUB'
-      tags:
-        - 'M06: Static pages'
-      responses:
-        '202':
-          description: 'Success. Show [UI13](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui13-support-page)'  
-  /api/notification/{notification_id}/read:
-    post:
-      operationId: R401
-      summary: 'R401: Mark notification as read API'
-      description: 'Provides the resource to mark a notification as read. Access: OWN'
-      tags:
-        - 'M04: Notification'
-      parameters:
-        - in: path
-          name: notification_id
-          schema:
-            type: integer
-          required: true
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                read:          # <!--- form field name
-                  type: boolean
-              required:
-                - read
-      responses:
-        '200':
-          description: 'Ok. Notification added as read successfully.'
-        '400':
-          description: 'Bad request. Error message is specified via an HTTP header.'
-        '403':
-          description: 'Forbidden client: show no permission UI'
-        '404':
-          description: 'Notification not found.'
-          
-  /api/user/{user_id}/read:
-    post:
-      operationId: R402
-      summary: 'R402: Mark all user notification as read API'
-      description: 'Provides the resource to mark all notifications of a user as read. Access: OWN'
-      tags:
-        - 'M04: Notification'
-      parameters:
-        - in: path
-          name: user_id
-          schema:
-            type: integer
-          required: true
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                user_id:          # <!--- form field name
-                  type: integer
-              required:
-                - user_id
-      responses:
-        '200':
-          description: 'Success'
-        '400':
-          description: 'Error marking all notifications as read.'
-        '403':
-          description: 'Forbidden client: show no permission UI'
-        '404':
-          description: 'User not found.'
-  
-  /api/user/{user_id}/notifications:        
-    get:
-      operationId: R403
-      summary: 'R403: Get more notifications API'
-      description: 'Gets more notifications of a user. Access: USR'
-      tags:
-        - 'M04: Notification'
-      parameters:
-        - in: path
-          name: user_id
-          schema:
-            type: integer
-          required: true
-        - in: cookie
-          name: notification_page
-          schema:
-            type: integer
-          required: true
-      responses:
-        '200':
-          description: 'Success'
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    created_date:
-                      type: string
-                      format: date-time  
-                    notificated_user:
-                      type: integer
-                    read:
-                      type: boolean
-                    type:            
-                      type: string
-                    post_id:
-                      type: integer
-                      nullable: true
-                    follower_id:
-                      type: integer
-                      nullable: true
-                    comment_id:
-                      type: integer
-                      nullable: true
-                    voted_comment:
-                      type: integer
-                      nullable: true
-                    voted_post:
-                      type: integer
-                      nullable: true
-                    voted_user:
-                      type: integer
-                      nullable: true
-                  example:
-                  - id: 1
-                    created_date: 2020-05-12t18:15:43z
-                    notificated_user: 1
-                    read: false
-                    type: publish
-                    post_id: 1
-                    follower_id: null
-                    comment_id: null
-                    voted_comment: null
-                    voted_post: null
-                    voted_user: null
-                  - id: 2
-                    created_date: 2020-05-22t18:15:43z
-                    notificated_user: 1
-                    read: false
-                    type: vote
-                    post_id: null
-                    follower_id: null
-                    comment_id: null
-                    voted_comment: 3
-                    voted_post: null
-                    voted_user: null
-        '400':
-          description: 'Error getting comments'
-        '404':
-          description: 'Post not found' 
+          description: 'Unauthorized access!.'
 
 
 
