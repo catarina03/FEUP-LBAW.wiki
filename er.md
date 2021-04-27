@@ -87,7 +87,7 @@ Table 3: Visitor's user stories
 | US214 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
 | US215 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
 | US216 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
-| US217 | Notification on publication | Low | As an authenticated user, I want to receive a notification when a user that I follow publishes something new so that I can stay up to date with their activity. |
+| US217 | Notifications | Low | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, when someone comments or likes my posts, when my posts/comments get deleted by a moderator, and when someone starts to follow me. |
 | US218 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
 | US219 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
 
@@ -458,7 +458,7 @@ Figura 24: [My post](http://lbaw2123-piu.lbaw-prod.fe.up.pt/mypost.php)
 Changes made to the first submission:
 
 1. BR05 updated: accounts cannot be reported, the text was updated to follow this constraint.
-
+2. US217 updated: All types of notifications are included.
 ---
 
 GROUP2123, 15/03/2021
