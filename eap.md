@@ -2494,7 +2494,7 @@ The prototype is available at [http://lbaw2123.lbaw-prod.fe.up.pt/](http://lbaw2
 
 Credentials:
 
-* Regular User: tester/lbaw2123
+* Regular User: ssmoote1/12345
 
 The source code can be found at [https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/).
 
@@ -2509,5 +2509,5 @@ GROUP2123, 03/05/2021
  
 * Allan Sousa, [up201800149@fe.up.pt](mailto:up201800149@fe.up.pt) 
 * Catarina Fernandes, [up201806610@fe.up.pt](mailto:up201806610@fe.up.pt)
-* Mariana Truta, [up201806543@fe.up.pt](mailto:up201806543@fe.up.pt) (Editor)
-* Rita Peixoto, [up201806257@fe.up.pt](mailto:up201806257@fe.up.pt)
+* Mariana Truta, [up201806543@fe.up.pt](mailto:up201806543@fe.up.pt) 
+* Rita Peixoto, [up201806257@fe.up.pt](mailto:up201806257@fe.up.pt) (Editor)
