@@ -2004,7 +2004,7 @@ paths:
         '404':
           description: 'Post not found'         
  
-  /api/post_filter:
+  /api/post_filter/{filters}:
     get:
       operationId: R501
       summary: 'R501: Post filter'
@@ -2012,56 +2012,12 @@ paths:
       tags:
         - 'M05: Search'
       parameters:
-        - in: query
-          name: category
-          description: Post category
+        - in: path
+          name: filters
+          description: Post filters
           schema:
             type: string
-          required: false
-        - in: query
-          name: text
-          description: Text to be used in the FTS
-          schema:
-            type: string
-          required: false
-        - in: query
-          name: type
-          description: Type of post
-          schema:
-            type: string
-          required: false
-        - in: query
-          name: start_date
-          description: Starting date of post
-          schema:
-            type: string
-            format: date
-          required: false
-        - in: query
-          name: end_date
-          description: End date of post
-          schema:
-            type: string
-            format: date
-          required: false
-        - in: query
-          name: date
-          description: Date ordering
-          schema:
-            type: string
-          required: false
-        - in: query
-          name: following
-          description: \'Only people I follow\' flag
-          schema:
-            type: boolean
-          required: false
-        - in: query
-          name: tag
-          description: \'Only tags I follow\' flag
-          schema:
-            type: boolean
-          required: false
+          required: true
       responses:
         '200':
           description: 'Success.'
@@ -2466,9 +2422,6 @@ paths:
         '403':
           description: 'Unauthorized access!.'
 
-
-
-...
 ```
 
 ---
@@ -2476,40 +2429,74 @@ paths:
 
 ## A8: Vertical prototype
 
-> Brief presentation of the artefact goals.
+The Vertical Prototype includes the implementation of simple but important user stories. It includes the implementation of user stories for visualization, insertion, edition and deletion of information pages as well as the access control permissions for each one of them. The main goal of this artifact is to familiarize with the framework used in the project and support the presented architecture, putting together the user interface, business logic and data access.
 
 ### 1. Implemented Features
 
 #### 1.1. Implemented User Stories
 
-> Identify the user stories that were implemented in the prototype.  
+The following table describes the user stories implemented in this prototype.
 
 | User Story reference | Name                   | Priority                   | Description                   |
 | -------------------- | ---------------------- | -------------------------- | ----------------------------- |
-| US01                 | Name of the user story | Priority of the user story | Description of the user story |
+| US001                 | Homepage | High | As a user, I want to access the home page, so that I can see the most popular posts. |
+| US004                 | Read Post | High | As a user, I want to read a post, so I can see its detailed information. |
+| US006                 | About Page | Low | As a user, I want to access an information page, so that I can see the description of the website. |
+| US007                 | FAQ Page | Low | As a user, I want to access the FAQ, so that I can see Frequently Asked Questions. |
+| US101                 | Sign In | High | As a visitor, I want to authenticate into the system, so that I can access privileged information. |
+| US102                 | Sign Up | High | As a visitor, I want to register myself into the system, so that I can authenticate myself into the system. |
+| US201                 | Sign out | High | As an authenticated user, I want to sign out of the system, so that I can disconnect my account. |
+| US301                 | Publish Post | High | As an author, I want to publish a post indicating its category (news, opinion articles, reviews) and tag (for example, movie, book, album), so that I can share information with other people. |
+| US302                 | Edit Post | High | As an author, I want to be able to edit a post of my own, so that I can add/remove information or correct errors. |
+| US303                 | Remove Post | High | As an author, I want to remove a post of my own, so that it is no longer available.|
 
-...
 
 #### 1.2. Implemented Web Resources
 
-> Identify the web resources that were implemented in the prototype.  
+This section describes the web resources implemented in this prototype.
 
-> Module M01: Module Name  
+#### Module M01: Authentication and Individual Profile 
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+| R101: Login Form | /login |
+| R102: Login Action | POST /login |
+| R103: Logout Action | POST /logout |
+| R104: Register Form | /register |
+| R105: Register Action | POST /register |
 
-...
+#### Module M02: Post
 
-> Module M02: Module Name  
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R201: Add Post Form | /addpost |
+| R202: Add Post Action | POST /addpost |
+| R203: View Post | /post/{id} |
+| R204: Delete Post Action | DELETE /post/{id} |
+| R205: Edit Post Form | /editpost/{id} |
+| R206: Edit Post Action | PUT /editpost/{id} |
+| R213: Homepage | /home |
+| R214: Filter Homepage posts API | GET /api/home/{homepageFilters} |
 
-...
+
+#### Module M06: Static Pages
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R601: Get About Page | /about |
+| R602: Get FAQ Page | /faq |
+| R603:  Get Support Page | /support |
+
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.  
-> Link to the prototype source code in the group's git repository.  
+The prototype is available at [http://lbaw2123.lbaw-prod.fe.up.pt/](http://lbaw2123.lbaw-prod.fe.up.pt/).
+
+Credentials:
+-- adicionar credentials(user credentials necessary to test all features.  )
+
+The source code can be found at [https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/).
+
 
 
 ---
@@ -2521,9 +2508,9 @@ Changes made to the first submission:
 1. ...
 
 ***
-GROUP2123, 04/05/2021
+GROUP2123, 03/05/2021
  
-* Allan Sousa, [up201800149@fe.up.pt](mailto:up201800149@fe.up.pt) (Editor)
+* Allan Sousa, [up201800149@fe.up.pt](mailto:up201800149@fe.up.pt) 
 * Catarina Fernandes, [up201806610@fe.up.pt](mailto:up201806610@fe.up.pt)
-* Mariana Truta, [up201806543@fe.up.pt](mailto:up201806543@fe.up.pt)
+* Mariana Truta, [up201806543@fe.up.pt](mailto:up201806543@fe.up.pt) (Editor)
 * Rita Peixoto, [up201806257@fe.up.pt](mailto:up201806257@fe.up.pt)
