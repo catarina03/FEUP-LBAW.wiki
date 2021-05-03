@@ -2498,16 +2498,12 @@ Credentials:
 
 The source code can be found at [https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/).
 
-
-
 ---
-
 
 ## Revision history
 
 Changes made to the first submission:
 1. ...
-
 ***
 GROUP2123, 03/05/2021
  
