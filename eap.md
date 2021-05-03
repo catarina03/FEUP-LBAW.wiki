@@ -2493,7 +2493,8 @@ This section describes the web resources implemented in this prototype.
 The prototype is available at [http://lbaw2123.lbaw-prod.fe.up.pt/](http://lbaw2123.lbaw-prod.fe.up.pt/).
 
 Credentials:
--- adicionar credentials(user credentials necessary to test all features.  )
+
+* Regular User: tester/lbaw2123
 
 The source code can be found at [https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/).
 
