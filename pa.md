@@ -1,6 +1,6 @@
 # PA: Product and Presentation
 
-> Project vision
+AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
 ## A9: Product
 
@@ -13,7 +13,7 @@
 
 ### 2. Usage
 
-> URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
+> URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt  
 
 #### 2.1. Administration Credentials
 
@@ -63,15 +63,59 @@
 
 #### 8.2 User Stories
 
-> Detail the status of the implementation of each user story.  
-> Also include the new user stories that were created during the project.  
+> Also include the new user stories that were created during the project. 
+
+The following table describes the implementation status of each user story.
 
 | US Identifier | Name    | Priority                       | Team members               | State  |
 | ------------- | ------- | ------------------------------ | -------------------------- | ------ |
-| US01          | US Name | Mandatory; Important; Optional | John Silva, Ana Sousa ...  |  100%  |
-| US02          | US Name | Mandatory; Important; Optional | John Silva                 |   75%  | 
-
-
+| US101 | Sign In | Mandatory | Mariana Truta | 80% |
+| US102 | Sign Up | Mandatory | Mariana Truta | 80% |
+| US001 | Homepage | Mandatory | Rita Peixoto | 100% |
+| US004 | Read Post | Mandatory | Allan Sousa | 100% |
+| US308 | View my posts | Mandatory | Allan Sousa | 100% |  
+| US201 | Sign out | Mandatory | Mariana Truta | 100% |
+| US301 | Publish Post | Mandatory | Catarina Fernandes | 80% |
+| US302 | Edit Post | Mandatory | Catarina Fernandes | 80% |
+| US303 | Remove Post | Mandatory | Allan Sousa | 80% |
+| US006 | About Page | Mandatory | Allan Sousa | 100% |  
+| US007 | FAQ Page | Mandatory | Allan Sousa | 100% | 
+| US003 | Filter Posts | Mandatory | Rita Peixoto | 0% |  
+| US304 | Comment Post | Mandatory |  |  |  
+| US305 | Edit my comment | Mandatory |  |  |  
+| US306 | Delete my comment | Mandatory |  |  |  
+| US307 | Answer Comment | Mandatory |  |  |  
+| US002 | Search by text | Mandatory |  |  |  
+| US003 | Filter Posts | Mandatory |  |  |      
+| US202 | Edit profile | Mandatory |  |  |  
+| US203 | View profile | Mandatory |  |  |  
+| US204 | Follow user | Mandatory |  |  |   
+| US205 | Unfollow user | Mandatory |  |  |  
+| US401 | Dashboard | Mandatory |  |  |   
+| US501 | Remove Role|  Mandatory |  |  |   
+| US502 | Add Role | Mandatory |  |  |  
+| US206 | Report content | Important |  |  |
+| US207 | Vote | Important |  |  | 
+| US208 | Remove vote | Important |  |  | 
+| US209 | Change vote | Important |  |  |  
+| US210 | Personalized Homepage | Important |  |  |  
+| US211 | Follow tag | Important |  |  |  
+| US212 | Save post | Important |  |  |  
+| US213 | Remove saved post | Important |  | |   
+| US214 | Edit account | Important |  |  |
+| US215 | Delete account | Important |  |  |
+| US216 | Visit another profile | Important |  |  | 
+| US402 | Assign report | Important |  |  | 
+| US403 | Filter reports | Important |  |  |
+| US404 | Ban posts | Important |  |  |
+| US405 | Ban comments | Important |  |  |
+| US005 | Support Page | Optional |  |  |
+| US103 | Sign In using Google API | Optional |  |  |
+| US104 | Sign Up using Google API | Optional |  |  |
+| US105 | Recover password | Optional |  |  |
+| US217 | Notifications | Optional |  |  | 
+| US218 | Block user | Optional |  |  |
+| US219 | Unblock user | Optional |  |  |
 ---
 
 
@@ -117,8 +161,9 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2123, 31/05/2021
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Allan Sousa, up201800149@fe.up.pt
+* Catarina Fernandes, up201806610@fe.up.pt
+* Mariana Truta, up201806543@fe.up.pt
+* Rita Peixoto, up201806257@fe.up.pt
