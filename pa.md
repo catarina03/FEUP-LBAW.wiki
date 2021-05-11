@@ -86,13 +86,15 @@ The following table describes the implementation status of each user story.
 | US306 | Delete my comment | Mandatory | Allan Sousa | 90% |  
 | US307 | Answer Comment | Mandatory | Allan Sousa | 100%  |  
 | US002 | Search by text | Mandatory | Rita Peixoto | 80% |     
-| US202 | Edit profile | Mandatory |  |  |  
-| US203 | View profile | Mandatory |  |  |  
+| US202 | Edit profile | Mandatory | Catarina Fernandes | 50% |  
+| US203 | View profile | Mandatory | Catarina Fernandes | 80% |  
 | US204 | Follow user | Mandatory |  |  |   
 | US205 | Unfollow user | Mandatory |  |  |  
-| US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
 | US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
+| US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
+| US402 | Assign report | Important |  |  | 
+| US403 | Filter reports | Important |  |  |
 | US206 | Report content | Important |  |  |
 | US207 | Vote | Important |  |  | 
 | US208 | Remove vote | Important |  |  | 
@@ -104,8 +106,6 @@ The following table describes the implementation status of each user story.
 | US214 | Edit account | Important |  |  |
 | US215 | Delete account | Important |  |  |
 | US216 | Visit another profile | Important |  |  | 
-| US402 | Assign report | Important |  |  | 
-| US403 | Filter reports | Important |  |  |
 | US404 | Ban posts | Important |  |  |
 | US405 | Ban comments | Important |  |  |
 | US005 | Support Page | Optional |  |  |
