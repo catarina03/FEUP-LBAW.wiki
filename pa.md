@@ -91,9 +91,9 @@ The following table describes the implementation status of each user story.
 | US203 | View profile | Mandatory |  |  |  
 | US204 | Follow user | Mandatory |  |  |   
 | US205 | Unfollow user | Mandatory |  |  |  
-| US401 | Dashboard | Mandatory |  |  |   
-| US501 | Remove Role|  Mandatory |  |  |   
-| US502 | Add Role | Mandatory |  |  |  
+| US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
+| US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
+| US502 | Add Role | Mandatory | Mariana Truta | 100% |  
 | US206 | Report content | Important |  |  |
 | US207 | Vote | Important |  |  | 
 | US208 | Remove vote | Important |  |  | 
