@@ -88,11 +88,12 @@ The following table describes the implementation status of each user story.
 | US002 | Search by text | Mandatory | Rita Peixoto | 80% |     
 | US202 | Edit profile | Mandatory | Catarina Fernandes | 50% |  
 | US203 | View profile | Mandatory | Catarina Fernandes | 80% |  
-| US204 | Follow user | Mandatory |  |  |   
-| US205 | Unfollow user | Mandatory |  |  |  
+| US204 | Follow user | Mandatory | Catarina Fernandes |  |   
+| US205 | Unfollow user | Mandatory | Catarina Fernandes |  |  
 | US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
 | US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
+| US216 | Visit another profile | Important | Catarina Fernandes | 50% | 
 | US402 | Assign report | Important |  |  | 
 | US403 | Filter reports | Important |  |  |
 | US206 | Report content | Important |  |  |
@@ -102,19 +103,18 @@ The following table describes the implementation status of each user story.
 | US210 | Personalized Homepage | Important |  |  |  
 | US211 | Follow tag | Important |  |  |  
 | US212 | Save post | Important |  |  |  
-| US213 | Remove saved post | Important |  | |   
+| US213 | Remove saved post | Important |  |  |   
 | US214 | Edit account | Important |  |  |
 | US215 | Delete account | Important |  |  |
-| US216 | Visit another profile | Important |  |  | 
 | US404 | Ban posts | Important |  |  |
 | US405 | Ban comments | Important |  |  |
-| US005 | Support Page | Optional |  |  |
-| US103 | Sign In using Google API | Optional |  |  |
-| US104 | Sign Up using Google API | Optional |  |  |
 | US105 | Recover password | Optional |  |  |
 | US217 | Notifications | Optional |  |  | 
 | US218 | Block user | Optional |  |  |
 | US219 | Unblock user | Optional |  |  |
+| US005 | Support Page | Optional |  |  |
+| US103 | Sign In using Google API | Optional |  |  |
+| US104 | Sign Up using Google API | Optional |  |  |
 ---
 
 
