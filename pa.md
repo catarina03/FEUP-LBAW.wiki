@@ -77,14 +77,14 @@ The following table describes the implementation status of each user story.
 | US201 | Sign out | Mandatory | Mariana Truta | 100% |
 | US301 | Publish Post | Mandatory | Catarina Fernandes | 80% |
 | US302 | Edit Post | Mandatory | Catarina Fernandes | 80% |
-| US303 | Remove Post | Mandatory | Allan Sousa | 80% |
+| US303 | Remove Post | Mandatory | Allan Sousa | 100% |
 | US006 | About Page | Mandatory | Allan Sousa | 100% |  
 | US007 | FAQ Page | Mandatory | Allan Sousa | 100% | 
 | US003 | Filter Posts | Mandatory | Rita Peixoto | 0% |  
-| US304 | Comment Post | Mandatory |  |  |  
-| US305 | Edit my comment | Mandatory |  |  |  
-| US306 | Delete my comment | Mandatory |  |  |  
-| US307 | Answer Comment | Mandatory |  |  |  
+| US304 | Comment Post | Mandatory | Allan Sousa | 100% |  
+| US305 | Edit my comment | Mandatory | Allan Sousa | 90% |  
+| US306 | Delete my comment | Mandatory | Allan Sousa | 90% |  
+| US307 | Answer Comment | Mandatory | Allan Sousa | 100%  |  
 | US002 | Search by text | Mandatory |  |  |  
 | US003 | Filter Posts | Mandatory |  |  |      
 | US202 | Edit profile | Mandatory |  |  |  
