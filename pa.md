@@ -80,13 +80,12 @@ The following table describes the implementation status of each user story.
 | US303 | Remove Post | Mandatory | Allan Sousa | 100% |
 | US006 | About Page | Mandatory | Allan Sousa | 100% |  
 | US007 | FAQ Page | Mandatory | Allan Sousa | 100% | 
-| US003 | Filter Posts | Mandatory | Rita Peixoto | 0% |  
+| US003 | Filter Posts | Mandatory | Rita Peixoto | 80% |  
 | US304 | Comment Post | Mandatory | Allan Sousa | 100% |  
 | US305 | Edit my comment | Mandatory | Allan Sousa | 90% |  
 | US306 | Delete my comment | Mandatory | Allan Sousa | 90% |  
 | US307 | Answer Comment | Mandatory | Allan Sousa | 100%  |  
-| US002 | Search by text | Mandatory |  |  |  
-| US003 | Filter Posts | Mandatory |  |  |      
+| US002 | Search by text | Mandatory | Rita Peixoto | 80% |     
 | US202 | Edit profile | Mandatory |  |  |  
 | US203 | View profile | Mandatory |  |  |  
 | US204 | Follow user | Mandatory |  |  |   
