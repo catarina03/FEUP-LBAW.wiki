@@ -94,13 +94,13 @@ The following table describes the implementation status of each user story.
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
 | US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
 | US216 | Visit another profile | Important | Catarina Fernandes | 50% | 
+| US210 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
 | US402 | Assign report | Important |  |  | 
 | US403 | Filter reports | Important |  |  |
 | US206 | Report content | Important |  |  |
 | US207 | Vote | Important |  |  | 
 | US208 | Remove vote | Important |  |  | 
 | US209 | Change vote | Important |  |  |  
-| US210 | Personalized Homepage | Important |  |  |  
 | US211 | Follow tag | Important |  |  |  
 | US212 | Save post | Important |  |  |  
 | US213 | Remove saved post | Important |  |  |   
