@@ -79,28 +79,31 @@ The following table describes the implementation status of each user story.
 | US302 | Edit Post | Mandatory | Catarina Fernandes | 80% |
 | US303 | Remove Post | Mandatory | Allan Sousa | 100% |
 | US006 | About Page | Mandatory | Allan Sousa | 100% |  
-| US007 | FAQ Page | Mandatory | Allan Sousa | 100% | 
-| US003 | Filter Posts | Mandatory | Rita Peixoto | 80% |  
+| US007 | FAQ Page | Mandatory | Allan Sousa | 100% |  
 | US304 | Comment Post | Mandatory | Allan Sousa | 100% |  
 | US305 | Edit my comment | Mandatory | Allan Sousa | 90% |  
 | US306 | Delete my comment | Mandatory | Allan Sousa | 100% |  
 | US307 | Answer Comment | Mandatory | Allan Sousa | 100%  |  
-| US002 | Search by text | Mandatory | Rita Peixoto | 80% |     
+| US002 | Search by text | Mandatory | Rita Peixoto | 100% |  
+| US003 | Filter Posts | Mandatory | Rita Peixoto | 100% |    
 | US202 | Edit profile | Mandatory | Catarina Fernandes | 50% |  
-| US203 | View profile | Mandatory | Catarina Fernandes | 80% |  
-| US204 | Follow user | Mandatory | Catarina Fernandes |  |   
-| US205 | Unfollow user | Mandatory | Catarina Fernandes |  |  
+| US203 | View profile | Mandatory | Catarina Fernandes | 80% | 
+| US216 | Visit another profile | Important | Catarina Fernandes | 50% |   
 | US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
 | US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
-| US216 | Visit another profile | Important | Catarina Fernandes | 50% | 
+| US204 | Follow user | Mandatory | Catarina Fernandes |  |   
+| US205 | Unfollow user | Mandatory | Catarina Fernandes |  | 
 | US210 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
 | US402 | Assign report | Important |  |  | 
 | US403 | Filter reports | Important |  |  |
 | US206 | Report content | Important |  |  |
-| US207 | Vote | Important |  |  | 
-| US208 | Remove vote | Important |  |  | 
-| US209 | Change vote | Important |  |  |  
+| US207 | Vote Post | Important | Rita Peixoto | 100% | 
+| US208 | Remove vote post | Important | Rita Peixoto | 100% | 
+| US209 | Change vote post| Important | Rita Peixoto | 100% | 
+| --- | Vote comment| Important |  |  | 
+| --- | Remove vote comment| Important |  |  | 
+| --- | Change vote comment| Important |  |  |   
 | US211 | Follow tag | Important |  |  |  
 | US212 | Save post | Important |  |  |  
 | US213 | Remove saved post | Important |  |  |   
