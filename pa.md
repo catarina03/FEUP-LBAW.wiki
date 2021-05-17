@@ -95,15 +95,15 @@ The following table describes the implementation status of each user story.
 | US204 | Follow user | Mandatory | Catarina Fernandes |  |   
 | US205 | Unfollow user | Mandatory | Catarina Fernandes |  | 
 | US210 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
-| US402 | Assign report | Important |  |  | 
-| US403 | Filter reports | Important |  |  |
-| US206 | Report content | Important |  |  |
 | US207 | Vote Post | Important | Rita Peixoto | 100% | 
 | US208 | Remove vote post | Important | Rita Peixoto | 100% | 
 | US209 | Change vote post| Important | Rita Peixoto | 100% | 
-| --- | Vote comment| Important |  |  | 
-| --- | Remove vote comment| Important |  |  | 
-| --- | Change vote comment| Important |  |  |   
+| --- | Vote comment| Important | Rita Peixoto |  | 
+| --- | Remove vote comment| Important | Rita Peixoto |  | 
+| --- | Change vote comment| Important | Rita Peixoto |  |   
+| US402 | Assign report | Important |  |  | 
+| US403 | Filter reports | Important |  |  |
+| US206 | Report content | Important |  |  |
 | US211 | Follow tag | Important |  |  |  
 | US212 | Save post | Important |  |  |  
 | US213 | Remove saved post | Important |  |  |   
