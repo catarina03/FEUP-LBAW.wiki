@@ -98,6 +98,8 @@ The following table describes the implementation status of each user story.
 | US207 | Vote Post | Important | Rita Peixoto | 100% | 
 | US208 | Remove vote post | Important | Rita Peixoto | 100% | 
 | US209 | Change vote post| Important | Rita Peixoto | 100% | 
+| US214 | Edit account | Important | Rita Peixoto |  |
+| US215 | Delete account | Important | Rita Peixoto |  |
 | --- | Vote comment| Important | Rita Peixoto |  | 
 | --- | Remove vote comment| Important | Rita Peixoto |  | 
 | --- | Change vote comment| Important | Rita Peixoto |  |   
@@ -107,8 +109,6 @@ The following table describes the implementation status of each user story.
 | US211 | Follow tag | Important |  |  |  
 | US212 | Save post | Important |  |  |  
 | US213 | Remove saved post | Important |  |  |   
-| US214 | Edit account | Important |  |  |
-| US215 | Delete account | Important |  |  |
 | US404 | Ban posts | Important |  |  |
 | US405 | Ban comments | Important |  |  |
 | US105 | Recover password | Optional |  |  |
