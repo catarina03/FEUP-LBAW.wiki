@@ -21,14 +21,14 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 | Username | Password |
 | -------- | -------- |
-| admin    | password |
+| nellicombeg | 12345 |
 
 #### 2.2. User Credentials
 
 | Type          | Username  | Password |
 | ------------- | --------- | -------- |
-| basic account | user 1    | password |
-| news editor   | user 1    | password |
+| moderator | styrere    | 12345 |
+| regular | ssmoote1      | 12345 |
 
 ### 3. Application Help
 
@@ -123,7 +123,7 @@ The following table describes the implementation status of each user story.
 
 ## A10: Presentation
  
-> This artefact (A10 - Product Presentation) must be submitted as a PDF on Moodle.
+> This artefact corresponds to the presentation of the product.
 
 ### 1. Product presentation
 
@@ -131,27 +131,15 @@ The following table describes the implementation status of each user story.
 
 > URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
 
+> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+
 ### 2. Video presentation
 
 > Screenshot of the video plus the link to the lbaw20gg.mp4 file  
 
-> - Upload the lbaw20gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/open?id=1C8ZAcqh6HRPsQEVpTRDeNNPwzKWXLPh4 "Videos folder")  
+> - Upload the lbaw20gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/open?id=1C8ZAcqh6HRPsQEVpTRDeNNPwzKWXLPh4 "Videos folder"). You need to use a Google U.Porto account to upload the video.  
 > - The video must not exceed 2 minutes.  
-
-### 4. Overall Group Self-Evaluation
-
-> Group members that have quit should not be included in the list below.
->
-> Keep the text below in your final delivery, it works as a statement from all group members.
-
-All group members have worked in all the components.
-
-The individual contribution of each member to the LBAW project, and considering all artefacts, is expressed in the following list:
-
-* Group member 1 name, _contribution level_ [A to F]
-* Group member 2 name, _contribution level_ [A to F]
-* ...
-
+> - Include a link to the video on the Google Drive folder.
 
 ---
 
