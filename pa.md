@@ -100,9 +100,9 @@ The following table describes the implementation status of each user story.
 | US209 | Change vote post| Important | Rita Peixoto | 100% | 
 | US214 | Edit account | Important | Rita Peixoto | 100% |
 | US215 | Delete account | Important | Rita Peixoto | 100% |
-| --- | Vote comment| Important | Rita Peixoto |  | 
-| --- | Remove vote comment| Important | Rita Peixoto |  | 
-| --- | Change vote comment| Important | Rita Peixoto |  |   
+| --- | Vote comment| Important | Rita Peixoto | 100% | 
+| --- | Remove vote comment| Important | Rita Peixoto | 100% | 
+| --- | Change vote comment| Important | Rita Peixoto | 100% |   
 | US402 | Assign report | Important |  |  | 
 | US403 | Filter reports | Important |  |  |
 | US206 | Report content | Important |  |  |
