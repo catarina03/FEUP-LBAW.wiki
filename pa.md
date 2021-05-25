@@ -103,21 +103,22 @@ The following table describes the implementation status of each user story.
 | --- | Vote comment| Important | Rita Peixoto | 100% | 
 | --- | Remove vote comment| Important | Rita Peixoto | 100% | 
 | --- | Change vote comment| Important | Rita Peixoto | 100% |   
-| US402 | Assign report | Important |  |  | 
-| US403 | Filter reports | Important |  |  |
-| US206 | Report content | Important |  |  |
-| US211 | Follow tag | Important |  |  |  
-| US212 | Save post | Important |  |  |  
-| US213 | Remove saved post | Important |  |  |   
-| US404 | Ban posts | Important |  |  |
-| US405 | Ban comments | Important |  |  |
-| US105 | Recover password | Optional |  |  |
-| US217 | Notifications | Optional |  |  | 
-| US218 | Block user | Optional |  |  |
-| US219 | Unblock user | Optional |  |  |
-| US005 | Support Page | Optional |  |  |
-| US103 | Sign In using Google API | Optional |  |  |
-| US104 | Sign Up using Google API | Optional |  |  |
+| US402 | Assign report | Important | Mariana Truta |  | 
+| US403 | Filter reports | Important | Mariana Truta |  |
+| US206 | Report content | Important | Allan Sousa | 100% |
+| US211 | Follow tag | Important | Allan Sousa | 100% |  
+| --- | Unfollow tag | Important | Allan Sousa | 100% |  
+| US212 | Save post | Important | Allan Sousa | 100% |  
+| US213 | Remove saved post | Important | Allan Sousa | 100% |   
+| US404 | Ban posts | Important | Mariana Truta |  |
+| US405 | Ban comments | Important | Mariana Truta |  |
+| US105 | Recover password | Optional | Rita Peixoto |  |
+| US217 | Notifications | Optional | Allan Sousa |  | 
+| US218 | Block user | Optional | Rita Peixoto |  |
+| US219 | Unblock user | Optional | Rita Peixoto |  |
+| US005 | Support Page | Optional | --- |  |
+| US103 | Sign In using Google API | Optional | --- |  |
+| US104 | Sign Up using Google API | Optional | --- |  |
 ---
 
 
