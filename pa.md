@@ -112,7 +112,7 @@ The following table describes the implementation status of each user story.
 | US213 | Remove saved post | Important | Allan Sousa | 100% |   
 | US404 | Ban posts | Important | Mariana Truta |  |
 | US405 | Ban comments | Important | Mariana Truta |  |
-| US105 | Recover password | Optional | Rita Peixoto |  |
+| US105 | Recover password | Optional | Rita Peixoto | 100% |
 | US217 | Notifications | Optional | Allan Sousa |  | 
 | US218 | Block user | Optional | Rita Peixoto |  |
 | US219 | Unblock user | Optional | Rita Peixoto |  |
