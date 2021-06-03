@@ -98,6 +98,7 @@ The following table describes the implementation status of each user story.
 | US207 | Vote Post | Important | Rita Peixoto | 100% | 
 | US208 | Remove vote post | Important | Rita Peixoto | 100% | 
 | US209 | Change vote post| Important | Rita Peixoto | 100% | 
+| --- | Preview post| Important | Catarina Fernandes |  | 
 | US214 | Edit account | Important | Rita Peixoto | 100% |
 | US215 | Delete account | Important | Rita Peixoto | 100% |
 | --- | Vote comment| Important | Rita Peixoto | 100% | 
