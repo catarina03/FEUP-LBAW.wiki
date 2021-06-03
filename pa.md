@@ -103,15 +103,15 @@ The following table describes the implementation status of each user story.
 | --- | Vote comment| Important | Rita Peixoto | 100% | 
 | --- | Remove vote comment| Important | Rita Peixoto | 100% | 
 | --- | Change vote comment| Important | Rita Peixoto | 100% |   
-| US402 | Assign report | Important | Mariana Truta |  | 
+| US402 | Assign report | Important | Mariana Truta | 100% | 
 | US403 | Filter reports | Important | Mariana Truta |  |
 | US206 | Report content | Important | Allan Sousa | 100% |
 | US211 | Follow tag | Important | Allan Sousa | 100% |  
 | --- | Unfollow tag | Important | Allan Sousa | 100% |  
 | US212 | Save post | Important | Allan Sousa | 100% |  
 | US213 | Remove saved post | Important | Allan Sousa | 100% |   
-| US404 | Ban posts | Important | Mariana Truta |  |
-| US405 | Ban comments | Important | Mariana Truta |  |
+| US404 | Ban posts | Important | Mariana Truta | 100% |
+| US405 | Ban comments | Important | Mariana Truta | 100% |
 | US105 | Recover password | Optional | Rita Peixoto | 100% |
 | US217 | Notifications | Optional | Allan Sousa |  | 
 | US218 | Block user | Optional | Rita Peixoto |  |
