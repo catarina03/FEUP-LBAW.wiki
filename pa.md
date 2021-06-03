@@ -81,7 +81,7 @@ The following table describes the implementation status of each user story.
 | US006 | About Page | Mandatory | Allan Sousa | 100% |  
 | US007 | FAQ Page | Mandatory | Allan Sousa | 100% |  
 | US304 | Comment Post | Mandatory | Allan Sousa | 100% |  
-| US305 | Edit my comment | Mandatory | Allan Sousa | 90% |  
+| US305 | Edit my comment | Mandatory | Allan Sousa | 100% |  
 | US306 | Delete my comment | Mandatory | Allan Sousa | 100% |  
 | US307 | Answer Comment | Mandatory | Allan Sousa | 100%  |  
 | US002 | Search by text | Mandatory | Rita Peixoto | 100% |  
@@ -114,9 +114,9 @@ The following table describes the implementation status of each user story.
 | US404 | Ban posts | Important | Mariana Truta | 100% |
 | US405 | Ban comments | Important | Mariana Truta | 100% |
 | US105 | Recover password | Optional | Rita Peixoto | 100% |
-| US217 | Notifications | Optional | Allan Sousa |  | 
 | US218 | Block user | Optional | Rita Peixoto |  |
 | US219 | Unblock user | Optional | Rita Peixoto |  |
+| US217 | Notifications | Optional | Allan Sousa |  | 
 | US005 | Support Page | Optional | --- |  |
 | US103 | Sign In using Google API | Optional | --- |  |
 | US104 | Sign Up using Google API | Optional | --- |  |
