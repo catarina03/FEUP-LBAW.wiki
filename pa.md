@@ -42,13 +42,19 @@ Administration URL: ```http://lbaw2123.lbaw-prod.fe.up.pt/administration/roles``
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.  
-
 A user is always presented with feedback of its actions. For example, when saving a post, beyond the visual change of a plus sign to a check sign, is always presented with a notification in the bottom right corner. Every time the user tries to access something for which has no permissions a corresponding page is shown and in the cases that the reason is the lack of authentication there is a button to open the login modal. Actions like delete ask for additional confirmation with a confirmation modal.
 
 ### 4. Input Validation
 
 Our product uses client side and server side validation. On the client side it is used with the intent of giving feedback on the adequacy of the input. On the server side, we guarantee all requests are valid and are not meant to exploit our product.
+
+The first one can be seen in the comment form:
+
+![image](uploads/686290871c94317f6b809972c2d82ae8/image.png)
+
+ The second exists in all our forms. Here is an example in the edit account:
+
+![image](uploads/b8d6266296d3e00841dd1136e08f42b6/image.png)
 
 
 > Describe how input data was validated, and provide examples to scenarios using HTML validation and server-side validation.  
@@ -71,7 +77,7 @@ This section contains the results of the validation of the HTML and CSS code:
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+Since the requierements specification stage there weren't any major changes to our projects. The main revisions done to the project were some pages design and the addition of some logic user stories. 
 
 ### 8. Implementation Details
 
@@ -83,8 +89,9 @@ In our project  the extra things used are the following:
 
 Font Awesome is a font and icon toolkit. It was used in most of our web app icons.
 
+Link to example of use: ```http://lbaw2123.lbaw-prod.fe.up.pt/```
 
-* mailtrap:
+* Mailtrap:
 
 Mailtrap is a testing tool and is not designed to deliver emails to real addresses. It was used to test the recovery of passwords.
 
