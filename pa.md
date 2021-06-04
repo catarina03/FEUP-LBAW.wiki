@@ -135,8 +135,8 @@ The following table describes the implementation status of each user story.
 | US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
 | US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
-| US204 | Follow user | Mandatory | Catarina Fernandes |  |   
-| US205 | Unfollow user | Mandatory | Catarina Fernandes |  | 
+| US204 | Follow user | Mandatory | Catarina Fernandes | 100% |   
+| US205 | Unfollow user | Mandatory | Catarina Fernandes | 100% | 
 | US213 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
 | US207 | Vote Post | Important | Rita Peixoto | 100% | 
 | US208 | Remove vote post | Important | Rita Peixoto | 100% | 
