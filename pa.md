@@ -73,14 +73,22 @@ This section contains the results of accessibility and usability tests:
 
 * Accessibility: 15/18
 
+[acessibilidade.pdf](uploads/77a9b1ad79f2b0ce98d948420f0ef678/acessibilidade.pdf)
+
+
 * Usability: 20/28
 
-
+[usability.pdf](uploads/4201661fa56cb16c9f6330b05921ff94/usability.pdf)
 
 
 ### 6. HTML & CSS Validation
 
 The results of the validation of the HTML and CSS code are submitted ZIP file on Moodle.
+
+[homepage_report.pdf](uploads/e083c44e5fe0ec51a15e98721e9ae8e3/homepage_report.pdf)
+
+[postpage_report.pdf](uploads/8a4918bd7be101b310367b8a8f6ab055/postpage_report.pdf)[CSSVALIDATION.pdf](uploads/a830a3539342d2d7fda11dd68f0fecbe/CSSVALIDATION.pdf)
+
 
 ### 7. Revisions to the Project
 
