@@ -67,15 +67,16 @@ The first one can be seen in the comment form:
 ![image](uploads/b8d6266296d3e00841dd1136e08f42b6/image.png)
 
 
-> Describe how input data was validated, and provide examples to scenarios using HTML validation and server-side validation.  
-
 ### 5. Check Accessibility and Usability
 
 This section contains the results of accessibility and usability tests: 
 
-> Provide the results  (as PDF files included in the submitted ZIP file on Moodle), using respectively the following checklists:  
-> https://ux.sapo.pt/checklists/acessibilidade/  
-> https://ux.sapo.pt/checklists/usabilidade/  
+* Accessibility: 15/18
+
+* Usability: 20/28
+
+
+
 
 ### 6. HTML & CSS Validation
 
@@ -120,8 +121,8 @@ The following table describes the implementation status of each user story.
 
 | US Identifier | Name    | Priority                       | Team members               | State  |
 | ------------- | ------- | ------------------------------ | -------------------------- | ------ |
-| US101 | Sign In | Mandatory | Mariana Truta | 80% |
-| US102 | Sign Up | Mandatory | Mariana Truta | 80% |
+| US101 | Sign In | Mandatory | Mariana Truta | 100% |
+| US102 | Sign Up | Mandatory | Mariana Truta | 100% |
 | US001 | Homepage | Mandatory | Rita Peixoto | 100% |
 | US004 | Read Post | Mandatory | Allan Sousa | 100% |
 | US308 | View my posts | Mandatory | Allan Sousa | 100% |  
@@ -137,9 +138,9 @@ The following table describes the implementation status of each user story.
 | US307 | Answer Comment | Mandatory | Allan Sousa | 100%  |  
 | US002 | Search by text | Mandatory | Rita Peixoto | 100% |  
 | US003 | Filter Posts | Mandatory | Rita Peixoto | 100% |    
-| US202 | Edit profile | Mandatory | Catarina Fernandes | 50% |  
+| US202 | Edit profile | Mandatory | Catarina Fernandes | 100% |  
 | US203 | View profile | Mandatory | Catarina Fernandes | 80% | 
-| US220| Visit another profile | Important | Catarina Fernandes | 50% |   
+| US220| Visit another profile | Important | Catarina Fernandes | 100% |   
 | US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
 | US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
@@ -156,7 +157,7 @@ The following table describes the implementation status of each user story.
 | US211 | Remove vote comment| Important | Rita Peixoto | 100% | 
 | US212 | Change vote comment| Important | Rita Peixoto | 100% |   
 | US402 | Assign report | Important | Mariana Truta | 100% | 
-| US403 | Filter reports | Important | Mariana Truta |  |
+| US403 | Filter reports | Important | Mariana Truta | 100% |
 | US206 | Report content | Important | Allan Sousa | 100% |
 | US214 | Follow tag | Important | Allan Sousa | 100% |  
 | US215 | Unfollow tag | Important | Allan Sousa | 100% |  
@@ -165,12 +166,8 @@ The following table describes the implementation status of each user story.
 | US404 | Ban posts | Important | Mariana Truta | 100% |
 | US405 | Ban comments | Important | Mariana Truta | 100% |
 | US105 | Recover password | Optional | Rita Peixoto | 100% |
-| US222 | Block user | Optional | Rita Peixoto |  |
-| US223 | Unblock user | Optional | Rita Peixoto |  |
-| US221 | Notifications | Optional | Allan Sousa |  | 
-| US005 | Support Page | Optional | --- |  |
-| US103 | Sign In using Google API | Optional | --- |  |
-| US104 | Sign Up using Google API | Optional | --- |  |
+| US222 | Block user | Optional | Rita Peixoto | 50% |
+| US223 | Unblock user | Optional | Rita Peixoto | 50% |
 ---
 
 
