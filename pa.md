@@ -4,31 +4,40 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's git repository.  
-> Full Docker command to test the group's Docker Hub image using the DBM database.  
+Link to the release with the final version of the source code in the group's git repository: https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123
+
+To run the project image locally, must run the following command:
+```
+docker run -it -p 8000:80 lbaw2123/lbaw2123
+```
+
+**Run Database** : ```php artisan db::seed ```
+
+**Run laravel php local server**: ```php artisan serve```
+
 
 ### 2. Usage
 
-> URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt  
+URL to the product: ``` http://lbaw2123.lbaw-prod.fe.up.pt/ ```
+
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
+Administration URL: ```http://lbaw2123.lbaw-prod.fe.up.pt/administration/roles```  
 
 | Username | Password |
 | -------- | -------- |
-| nellicombeg | 12345 |
+| nellicombeg | 123456 |
 
 #### 2.2. User Credentials
 
 | Type          | Username  | Password |
 | ------------- | --------- | -------- |
-| moderator | styrere    | 12345 |
-| regular | ssmoote1      | 12345 |
+| moderator | styrere    | 123456 |
+| regular | ssmoote1      | 123456 |
 
 ### 3. Application Help
 
@@ -36,15 +45,22 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 ### 4. Input Validation
 
+Our product uses client side and server side validation. On the client side it is used with the intent of giving feedback to the adequacy of the input. On the server side we guarantee all requests are valid and are not meant to exploit our product.
+
+
 > Describe how input data was validated, and provide examples to scenarios using HTML validation and server-side validation.  
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests (as PDF files included in the submitted ZIP file on Moodle), using respectively the following checklists:  
+This section contains the results of accessibility and usability tests: 
+
+> Provide the results  (as PDF files included in the submitted ZIP file on Moodle), using respectively the following checklists:  
 > https://ux.sapo.pt/checklists/acessibilidade/  
 > https://ux.sapo.pt/checklists/usabilidade/  
 
 ### 6. HTML & CSS Validation
+
+This section contains the results of the validation of the HTML and CSS code: 
 
 > Provide the results (as PDF files included in the submitted ZIP file on Moodle) of the validation of the HTML and CSS code using the following tools:  
 > HTML: https://validator.w3.org/nu/  
@@ -58,12 +74,22 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to example where it's used in the product.  
+In our project  the extra things used are the following:
+
+* mailtrap:
+
+Mailtrap is a testing tool and is not designed to deliver emails to real addresses. It was used to test the recovery of passwords.
+
+Link to example of use: ```http://lbaw2123.lbaw-prod.fe.up.pt/forgot_password```
+
+* TinyMCE
+
+TinyMCE is is an online rich-text editor. It was used in the creation and edition of posts. 
+
+Link to example of use: ```http://lbaw2123.lbaw-prod.fe.up.pt/addpost```
+
 
 #### 8.2 User Stories
-
-> Also include the new user stories that were created during the project. 
 
 The following table describes the implementation status of each user story.
 
@@ -88,35 +114,35 @@ The following table describes the implementation status of each user story.
 | US003 | Filter Posts | Mandatory | Rita Peixoto | 100% |    
 | US202 | Edit profile | Mandatory | Catarina Fernandes | 50% |  
 | US203 | View profile | Mandatory | Catarina Fernandes | 80% | 
-| US216 | Visit another profile | Important | Catarina Fernandes | 50% |   
+| US220| Visit another profile | Important | Catarina Fernandes | 50% |   
 | US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
 | US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
 | US204 | Follow user | Mandatory | Catarina Fernandes |  |   
 | US205 | Unfollow user | Mandatory | Catarina Fernandes |  | 
-| US210 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
+| US213 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
 | US207 | Vote Post | Important | Rita Peixoto | 100% | 
 | US208 | Remove vote post | Important | Rita Peixoto | 100% | 
 | US209 | Change vote post| Important | Rita Peixoto | 100% | 
-| --- | Preview post| Important | Catarina Fernandes |  | 
-| US214 | Edit account | Important | Rita Peixoto | 100% |
-| US215 | Delete account | Important | Rita Peixoto | 100% |
-| --- | Vote comment| Important | Rita Peixoto | 100% | 
-| --- | Remove vote comment| Important | Rita Peixoto | 100% | 
-| --- | Change vote comment| Important | Rita Peixoto | 100% |   
+| US309 | Preview post| Important | Catarina Fernandes |  | 
+| US218 | Edit account | Important | Rita Peixoto | 100% |
+| US219 | Delete account | Important | Rita Peixoto | 100% |
+| US210 | Vote comment| Important | Rita Peixoto | 100% | 
+| US211 | Remove vote comment| Important | Rita Peixoto | 100% | 
+| US212 | Change vote comment| Important | Rita Peixoto | 100% |   
 | US402 | Assign report | Important | Mariana Truta | 100% | 
 | US403 | Filter reports | Important | Mariana Truta |  |
 | US206 | Report content | Important | Allan Sousa | 100% |
-| US211 | Follow tag | Important | Allan Sousa | 100% |  
-| --- | Unfollow tag | Important | Allan Sousa | 100% |  
-| US212 | Save post | Important | Allan Sousa | 100% |  
-| US213 | Remove saved post | Important | Allan Sousa | 100% |   
+| US214 | Follow tag | Important | Allan Sousa | 100% |  
+| US215 | Unfollow tag | Important | Allan Sousa | 100% |  
+| US216 | Save post | Important | Allan Sousa | 100% |  
+| US217 | Remove saved post | Important | Allan Sousa | 100% |   
 | US404 | Ban posts | Important | Mariana Truta | 100% |
 | US405 | Ban comments | Important | Mariana Truta | 100% |
 | US105 | Recover password | Optional | Rita Peixoto | 100% |
-| US218 | Block user | Optional | Rita Peixoto |  |
-| US219 | Unblock user | Optional | Rita Peixoto |  |
-| US217 | Notifications | Optional | Allan Sousa |  | 
+| US222 | Block user | Optional | Rita Peixoto |  |
+| US223 | Unblock user | Optional | Rita Peixoto |  |
+| US221 | Notifications | Optional | Allan Sousa |  | 
 | US005 | Support Page | Optional | --- |  |
 | US103 | Sign In using Google API | Optional | --- |  |
 | US104 | Sign Up using Google API | Optional | --- |  |
