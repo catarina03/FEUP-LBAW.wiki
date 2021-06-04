@@ -39,13 +39,13 @@ OpenAPI specification in YAML format to describe the web application's web resou
 
 See the .yaml file [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/a7_openapi.yaml).
 
-See the Swagger generated documentation [here](https://app.swaggerhub.com/apis-docs/lbaw2123/lbaw2123/1.0.0#/).
+See the Swagger generated documentation [here](https://app.swaggerhub.com/apis-docs/Lbaw21_23/lbaw2123/2.0.1).
 
 ```
 openapi: 3.0.0
  
 info:
-  version: 1.0.0
+  version: 2.0.0
   title: 'LBAW AltArt Web API'
   description: 'Web Resources Specification (A7) for AltArt'
  
@@ -400,7 +400,7 @@ paths:
           description: 'Forbidden client: show no permission UI.'
  
   /api/user/{id}/edit_photo:
-    put:
+    post:
       operationId: R112
       summary: 'R112: Update user photo action'
       description: 'Update user photo action. Access: OWN'
@@ -1458,7 +1458,7 @@ paths:
         '404':
           description: 'Comment not found' 
  
-    patch:
+    post:
       operationId: R303
       summary: "R303: Edit Comment Action API"
       description: 'Provides the resource to edit a comment. Access: OWN'
@@ -1626,7 +1626,7 @@ paths:
         '404':
           description: 'Comment not found'
  
-  /comment/{comment_id}/report:
+  /api/comment/{comment_id}/report:
     post:
       operationId: R308
       summary: 'R308: Report comment vote Action'
@@ -1666,73 +1666,12 @@ paths:
         '404':
           description: 'Comment not found'
  
-  /api/comment/{comment_id}/thread:
-    get:
-      operationId: R309
-      summary: 'R309: Get all thread comments of a comment API'
-      description: 'Gets all the thread comments associated with a comment. Access: PUB'
-      tags:
-        - 'M03: Comment'
-      parameters:
-        - in: path
-          name: comment_id
-          schema:
-            type: integer
-          required: true
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    content:
-                      type: string
-                    user_id:
-                      type: integer
-                    comment_date:
-                      type: string
-                      format: date-time  
-                    post_id:                 
-                      type: integer
-                      nullable: true
-                    comment_id:
-                      type: integer
-                    number_likes:
-                      type: integer
-                    number_dislikes:
-                      type: integer
-                  example:
-                  - id: 2
-                    content: 'I agree with you!'
-                    user_id: 35
-                    comment_date: 2020-05-12t18:15:43z
-                    post_id: null
-                    comment_id: 1
-                    number_likes: 2
-                    number_dislikes: 0
-                  - id: 3
-                    content: 'I agree too!'
-                    user_id: 63
-                    comment_date: 2020-05-12t18:15:52z
-                    post_id: null
-                    comment_id: 1
-                    number_likes: 0
-                    number_dislikes: 0
-        '400':
-          description: 'Error getting thread comments'
-        '404':
-          description: 'Comment not found'            
+           
  
   /api/comment/{comment_id}/add_comment:
     post:
-      operationId: R310
-      summary: 'R310: Add Thread Comment API'
+      operationId: R309
+      summary: 'R309: Add Thread Comment API'
       description: 'Add a new thread comment. Access: USR'
       tags:
         - 'M03: Comment'
@@ -1794,73 +1733,7 @@ paths:
         '404':
           description: 'Comment not found' 
  
-  /api/post/{post_id}/comments:
-    get:
-      operationId: R311
-      summary: 'R311: Get more comments of post API'
-      description: 'Gets more comments related to a post. Access: PUB'
-      tags:
-        - 'M03: Comment'
-      parameters:
-        - in: path
-          name: post_id
-          schema:
-            type: integer
-          required: true
-        - in: query
-          name: page
-          schema:
-            type: integer
-          required: true
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    content:
-                      type: string
-                    user_id:
-                      type: integer
-                    comment_date:
-                      type: string
-                      format: date-time  
-                    post_id:            
-                      type: integer
-                    comment_id:
-                      type: integer
-                      nullable: true
-                    number_likes:
-                      type: integer
-                    number_dislikes:
-                      type: integer
-                  example:
-                  - id: 4
-                    content: 'I didnt like this movie too!'
-                    user_id: 35
-                    comment_date: 2020-05-12t18:15:43z
-                    post_id: 1
-                    comment_id: null
-                    number_likes: 2
-                    number_dislikes: 0
-                  - id: 5
-                    content: 'I disagree with you'
-                    user_id: 63
-                    comment_date: 2020-05-12t18:15:52z
-                    post_id: 1
-                    comment_id: null
-                    number_likes: 0
-                    number_dislikes: 0
-        '400':
-          description: 'Error getting comments'
-        '404':
-          description: 'Post not found' 
+   
  
   /api/notification/{notification_id}/read:
     post:
@@ -2004,20 +1877,69 @@ paths:
         '404':
           description: 'Post not found'         
  
-  /api/post_filter/{filters}:
+  /api/home/{post_filter}:
     get:
       operationId: R501
-      summary: 'R501: Post filter'
+      summary: 'R501: Filter homepage by top/hot/new'
       description: 'Post filter and return results as JSON.  Access: PUB'
       tags:
         - 'M05: Search'
       parameters:
         - in: path
-          name: filters
-          description: Post filters
+          name: post_filter
           schema:
             type: string
           required: true
+        - in: query
+          name: category
+          description: Post category
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: text
+          description: Text to be used in the FTS
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: type
+          description: Type of post
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: start_date
+          description: Starting date of post
+          schema:
+            type: string
+            format: date
+          required: false
+        - in: query
+          name: end_date
+          description: End date of post
+          schema:
+            type: string
+            format: date
+          required: false
+        - in: query
+          name: date
+          description: Date ordering
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: following
+          description: \'Only people I follow\' flag
+          schema:
+            type: boolean
+          required: false
+        - in: query
+          name: tag
+          description: \'Only tags I follow\' flag
+          schema:
+            type: boolean
+          required: false
       responses:
         '200':
           description: 'Success.'
@@ -2051,15 +1973,110 @@ paths:
         '400':
           description: 'Bad request. Error message retrieving data. Show [UI05](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui05-moderator-dashboard)'
  
- 
-  /api/report_filter:
+  /api/search:
     get:
       operationId: R502
-      summary: 'R502: Report filter'
+      summary: 'R502: Filter and search posts for advanced search'
+      description: 'Filter and search posts for advanced search and return results as JSON.  Access: PUB'
+      tags:
+        - 'M05: Search'
+      parameters:
+        - in: query
+          name: category
+          description: Post category
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: text
+          description: Text to be used in the FTS
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: type
+          description: Type of post
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: start_date
+          description: Starting date of post
+          schema:
+            type: string
+            format: date
+          required: false
+        - in: query
+          name: end_date
+          description: End date of post
+          schema:
+            type: string
+            format: date
+          required: false
+        - in: query
+          name: date
+          description: Date ordering
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: following
+          description: \'Only people I follow\' flag
+          schema:
+            type: boolean
+          required: false
+        - in: query
+          name: tag
+          description: \'Only tags I follow\' flag
+          schema:
+            type: boolean
+          required: false
+      responses:
+        '200':
+          description: 'Success.'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    title:
+                      type: string
+                    author_id:
+                      type: integer
+                    date:
+                      type: string
+                      format: date
+                    views:
+                      type: integer
+                    reports:
+                      type: integer
+                    type:
+                      type: string
+                    content:
+                      type: string
+                    likes:
+                      type: integer
+ 
+        '400':
+          description: 'Bad request. Error message retrieving data. Show [UI05](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui05-moderator-dashboard)'
+ 
+  /api/moderator/reports/{filters}:
+    get:
+      operationId: R503
+      summary: 'R503: Report filter'
       description: 'Report filter and return results as JSON.  Access: MOD'
       tags:
         - 'M05: Search'
       parameters:
+        - in: path
+          name: filters
+          schema:
+            type: string
+          required: true
         - in: query
           name: moderator_id
           description: Moderator ID
@@ -2241,13 +2258,37 @@ paths:
                       type: string
         '403':
           description: 'Unauthorized access!.'  
- 
- 
+  /api/administration/roles:
+    get:
+      operationId: R702
+      summary: 'R702: Search Roles'
+      description: 'Get all users who username matches the text search.  Access: SM'
+      tags:
+        - 'M07: Administration'
+      responses:
+        '200':
+          description: 'Success. Show [UI04](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui04-manage-moderators)'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    username:
+                      type: string
+                    role:
+                      type: string
+        '403':
+          description: 'Unauthorized access!.'
+  
  
   /api/administration/roles/{user_id}/edit_role:
     put:
-      operationId: R702
-      summary: 'R702: Edit a users role'
+      operationId: R703
+      summary: 'R703: Edit a users role'
       description: 'Edit user role. Access: SM'
       tags:
         - 'M07: Administration'
@@ -2287,14 +2328,38 @@ paths:
         '403':
           description: 'Unauthorized access!.' 
  
+  /moderator/reports:
+    get:
+      operationId: R704
+      summary: 'R704: Get all reports'
+      description: 'Get all reports.  Access: MOD'
+      tags:
+        - 'M07: Administration'
+      responses:
+        '200':
+          description: 'Success. Show [UI04](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/wikis/er#ui04-manage-moderators)'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    username:
+                      type: string
+                    role:
+                      type: string
+        '403':
+          description: 'Unauthorized access!.'  
  
  
  
- 
-  /reports/{report_id}/close:
+  /api/reports/{report_id}/close:
     put:
-      operationId: R703
-      summary: 'R703: Close a report'
+      operationId: R705
+      summary: 'R705: Close a report'
       description: 'Close a report. Access: MOD'
       tags:
         - 'M07: Administration'
@@ -2335,10 +2400,10 @@ paths:
           description: 'Unauthorized access!.' 
  
  
-  /reports/{report_id}/assign_report:
+  /api/reports/{report_id}/assign_report:
     put:
-      operationId: R704
-      summary: 'R704: Assign a report'
+      operationId: R706
+      summary: 'R706: Assign a report'
       description: 'Assign a report. Access: MOD'
       tags:
         - 'M07: Administration'
@@ -2377,11 +2442,11 @@ paths:
           description: 'Unauthorized access!.' 
  
  
-  /reports/{report_id}/process:
+  /api/reports/{report_id}/motives:
     put:
-      operationId: R705
-      summary: 'R705: Process a report'
-      description: 'Process a report. Access: MOD'
+      operationId: R707
+      summary: 'R707: Fetch report motives'
+      description: 'Fetch report motives. Access: MOD'
       tags:
         - 'M07: Administration'
       parameters:
@@ -2503,7 +2568,7 @@ The source code can be found at [https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/](h
 ## Revision history
 
 Changes made to the first submission:
-1. ...
+1. Updated routes: removing unused and adding the additional ones created throughout the development of the product.
 ***
 GROUP2123, 03/05/2021
  
