@@ -4,6 +4,8 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 ## A9: Product
 
+We developed a collaborative news website, where a user can create a post with one of five categories: Music, Cinema, TV show, Theatre and Literature and one of three types: news, article and reviews. A user can also see in the home page the top, hot and new posts, which is order by number of likes, number of views and date descendent, respectively. Whenever a user wants to read a post later or just remind it, he can save the post. User can like/dislike, comment and report posts as well as comments. Users with an account can also personalize their home page feed. When viewing posts, users are provided with a search/filter tool to best find the post they desire. Posts contain tags, so user can follow them or search by it. Beyond that there is the user settings and, the moderation and administration of the site.
+
 
 ### 1. Installation
 
