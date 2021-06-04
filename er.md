@@ -77,19 +77,23 @@ Table 3: Visitor's user stories
 | US204 | Follow user | High | As an authenticated user, I want to follow users, so that their posts always appear on my timeline. |
 | US205 | Unfollow user | High | As an authenticated user, I want to unfollow users, so that their posts no longer appear on my timeline. |
 | US206 | Report content | Medium | As an authenticated user, I want to report content, so that the website does not contain any abusive/offensive, or false content (posts or comments). |
-| US207 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post or comment, so that I can make my appreciation or depreciation visible. |
-| US208 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
-| US209 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
-| US210 | Personalized Homepage | Medium | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
-| US211 | Follow tag | Medium | As an authenticated user, I want to be able to follow a tag, so that my homepage always matches my taste. |
-| US212 | Save post | Medium | As an authenticated user, I want to be able to save an interesting publication in a section of my profile, so that I can easily access them later on. |
-| US213 | Remove saved post | Medium | As an authenticated user, I want to remove a post from my “saved posts” section on my profile, so they are no longer saved. |
-| US214 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
-| US215 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
-| US216 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
-| US217 | Notifications | Low | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, when someone comments or likes my posts, when my posts/comments get deleted by a moderator, and when someone starts to follow me. |
-| US218 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
-| US219 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
+| US207 | Vote | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s post, so that I can make my appreciation or depreciation visible. |
+| US208 | Remove vote | Medium | As an authenticated user, I want to remove my vote in another user’s post, so that my appreciation or depreciation is no longer visible. |
+| US209 | Change vote | Medium | As an authenticated user, I want to change my vote in another user’s post, so that I update my appreciation or depreciation of a post. |
+| US210 | Vote comment | Medium | As an authenticated user, I want to vote (+1 or -1) in another user’s comment, so that I can make my appreciation or depreciation visible. |
+| US211 | Remove vote comment | Medium | As an authenticated user, I want to remove my vote in another user’s post or comment, so that my appreciation or depreciation is no longer visible. |
+| US212 | Change vote comment | Medium | As an authenticated user, I want to change my vote in another user’s post or comment, so that I update my appreciation or depreciation of a post. |
+| US213 | Personalized Homepage | Medium | As an authenticated user, I want to see my homepage personalized, so the posts I see match the things I chose as my interests. |
+| US214 | Follow tag | Medium | As an authenticated user, I want to be able to follow a tag, so that my homepage always matches my taste. |
+| US215 | Unfollow tag | Medium | As an authenticated user, I want to be able to unfollow a tag, so that my homepage always matches my taste. |
+| US216 | Save post | Medium | As an authenticated user, I want to be able to save an interesting publication in a section of my profile, so that I can easily access them later on. |
+| US217 | Remove saved post | Medium | As an authenticated user, I want to remove a post from my “saved posts” section on my profile, so they are no longer saved. |
+| US218 | Edit account | Medium | As an authenticated user, I want to edit my account, so that I can edit my sign-in information. |
+| US219 | Delete account | Medium |  As an authenticated user, I want to delete my account, so that the website no longer keeps my information. |
+| US220 | Visit another profile | Medium | As an authenticated user, I want to be able to visit another user's profile, so that I can keep track of their activity. |
+| US221 | Notifications | Low | As an authenticated user, I want to receive a notification when a user that I follow publishes something new, when someone comments or likes my posts, when my posts/comments get deleted by a moderator, and when someone starts to follow me. |
+| US222 | Block user | Low | As an authenticated user, I want to block a user, so that I do not ever see their posts on my timeline. |
+| US223 | Unblock user | Low | As an authenticated user, I want to unblock a user, so that I see their posts again on my timeline. |
 
 Table 5: Authenticated's user stories
 
@@ -106,8 +110,10 @@ Table 5: Authenticated's user stories
 | US306 | Delete my comment | High | As an author, I want to delete my comment, so that it’s no longer visible by other users.|  
 | US307 | Answer Comment | High | As an author, I want to answer other people’s comments, so I can express my opinion regarding the comment made by them.|  
 | US308 | View my posts | High | As an author, I want to be able to see my own posts on my profile page, so that I can access my previous activity.| 
+| US309 | Preview Post | Mandatory | As an author, I want to be able to  preview my post, so that I can see how it is going to be once published.|
 
 Table 4: Author's user stories
+
 
 
 
@@ -459,6 +465,7 @@ Changes made to the first submission:
 
 1. BR05 updated: accounts cannot be reported, the text was updated to follow this constraint.
 2. US217 updated: All types of notifications are included.
+3. Added the following user stories: Preview post, vote/change/remove vote comment, unfollow tag.
 ---
 
 GROUP2123, 15/03/2021
