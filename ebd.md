@@ -17,9 +17,7 @@ Figure 1: UML Class Diagram for the representation of the entities and their att
 * A user can not save their own post.
 * A user cannot vote on their own post. True means like and false dislike.
 * A user cannot comment on its own post, they can only answer in a thread.
-* There can only be 2 levels of comments (comments and thread comments), thread comments in a thread comment is not allowed.
-* A user cannot vote on their own post. 
-* In the like attribute of the vote class, true means like and false dislike.
+* There can only be 2 levels of comments (comments and thread comments), thread comments in a thread comment is not allowed.  
 * A user can not report their own post/comment and cannot assign themselves to a report regarding their post/comment.
 * birthdate.year < actualyear-13
 * reported_date < closed_date
@@ -2495,8 +2493,7 @@ See the database population script [here](https://git.fe.up.pt/lbaw/lbaw2021/lba
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
+1. Removed duplicated lines  
 
 ***
 GROUP2123, 19/04/2021
