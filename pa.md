@@ -131,8 +131,8 @@ The following table describes the implementation status of each user story.
 | US004 | Read Post | Mandatory | Allan Sousa | 100% |
 | US308 | View my posts | Mandatory | Allan Sousa | 100% |  
 | US201 | Sign out | Mandatory | Mariana Truta | 100% |
-| US301 | Publish Post | Mandatory | Catarina Fernandes | 80% |
-| US302 | Edit Post | Mandatory | Catarina Fernandes | 80% |
+| US301 | Publish Post | Mandatory | Catarina Fernandes | 100% |
+| US302 | Edit Post | Mandatory | Catarina Fernandes | 100% |
 | US303 | Remove Post | Mandatory | Allan Sousa | 100% |
 | US006 | About Page | Mandatory | Allan Sousa | 100% |  
 | US007 | FAQ Page | Mandatory | Allan Sousa | 100% |  
@@ -147,7 +147,7 @@ The following table describes the implementation status of each user story.
 | US220| Visit another profile | Important | Catarina Fernandes | 100% |   
 | US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
 | US502 | Add Role | Mandatory | Mariana Truta | 100% |  
-| US401 | Dashboard | Mandatory | Mariana Truta | 0% |   
+| US401 | Dashboard | Mandatory | Mariana Truta | 100% |   
 | US204 | Follow user | Mandatory | Catarina Fernandes | 100% |   
 | US205 | Unfollow user | Mandatory | Catarina Fernandes | 100% | 
 | US213 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
