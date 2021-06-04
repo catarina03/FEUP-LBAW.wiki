@@ -42,6 +42,14 @@ Administration URL: ```http://lbaw2123.lbaw-prod.fe.up.pt/administration/roles``
 | moderator | styrere    | 123456 |
 | regular | ssmoote1      | 123456 |
 
+
+
+#### 2.3. Mailtrap Credentials
+
+Email: lbaw2123@gmail.com
+
+Password: lbaw2123!$%
+
 ### 3. Application Help
 
 A user is always presented with feedback of its actions. For example, when saving a post, beyond the visual change of a plus sign to a check sign, is always presented with a notification in the bottom right corner. Every time the user tries to access something for which has no permissions a corresponding page is shown and in the cases that the reason is the lack of authentication there is a button to open the login modal. Actions like delete ask for additional confirmation with a confirmation modal.
