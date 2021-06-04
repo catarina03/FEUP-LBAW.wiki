@@ -80,15 +80,11 @@ This section contains the results of accessibility and usability tests:
 
 ### 6. HTML & CSS Validation
 
-This section contains the results of the validation of the HTML and CSS code: 
-
-> Provide the results (as PDF files included in the submitted ZIP file on Moodle) of the validation of the HTML and CSS code using the following tools:  
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+The results of the validation of the HTML and CSS code are submitted ZIP file on Moodle.
 
 ### 7. Revisions to the Project
 
-Since the requierements specification stage there weren't any major changes to our projects. The main revisions done to the project were some pages design and the addition of some logic user stories. 
+Since the requirements specification stage there weren't any major changes to our projects. The main revisions done to the project were some pages design and the addition of some logic user stories. 
 
 ### 8. Implementation Details
 
