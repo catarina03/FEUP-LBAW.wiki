@@ -24,12 +24,12 @@ docker run -it -p 8000:80 lbaw2123/lbaw2123
 
 ### 2. Usage
 
-URL to the product: ``` http://lbaw2123.lbaw-prod.fe.up.pt/ ```
+URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt
 
 
 #### 2.1. Administration Credentials
 
-Administration URL: ```http://lbaw2123.lbaw-prod.fe.up.pt/administration/roles```  
+Administration URL: http://lbaw2123.lbaw-prod.fe.up.pt/administration/roles 
 
 | Username | Password |
 | -------- | -------- |
@@ -104,7 +104,7 @@ In our project  the extra things used are the following:
 
 Font Awesome is a font and icon toolkit. It was used in most of our web app icons.
 
-Link to example of use: ```http://lbaw2123.lbaw-prod.fe.up.pt/```
+Link to example of use: http://lbaw2123.lbaw-prod.fe.up.pt
 
 * Mailtrap:
 
@@ -182,7 +182,7 @@ This artifact aims to present and demonstrate our final product.
 
 > Brief presentation of the product and its main features (2 paragraphs max).  
 
-URL to the product: ```http://lbaw2123.lbaw-prod.fe.up.pt``` 
+URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt 
 
 > Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
 
