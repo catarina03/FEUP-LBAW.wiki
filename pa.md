@@ -87,7 +87,9 @@ The results of the validation of the HTML and CSS code are submitted ZIP file on
 
 [homepage_report.pdf](uploads/e083c44e5fe0ec51a15e98721e9ae8e3/homepage_report.pdf)
 
-[postpage_report.pdf](uploads/8a4918bd7be101b310367b8a8f6ab055/postpage_report.pdf)[CSSVALIDATION.pdf](uploads/a830a3539342d2d7fda11dd68f0fecbe/CSSVALIDATION.pdf)
+[postpage_report.pdf](uploads/8a4918bd7be101b310367b8a8f6ab055/postpage_report.pdf)
+
+[CSSVALIDATION.pdf](uploads/a830a3539342d2d7fda11dd68f0fecbe/CSSVALIDATION.pdf)
 
 
 ### 7. Revisions to the Project
