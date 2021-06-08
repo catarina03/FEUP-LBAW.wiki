@@ -73,23 +73,23 @@ This section contains the results of accessibility and usability tests:
 
 * Accessibility: 15/18
 
-[acessibilidade.pdf](uploads/77a9b1ad79f2b0ce98d948420f0ef678/acessibilidade.pdf)
+[acessibilidade.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/acessibilidade.pdf)
 
 
 * Usability: 20/28
 
-[usability.pdf](uploads/4201661fa56cb16c9f6330b05921ff94/usability.pdf)
+[usability.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/usability.pdf)
 
 
 ### 6. HTML & CSS Validation
 
 The results of the validation of the HTML and CSS code are submitted ZIP file on Moodle.
 
-[homepage_report.pdf](uploads/e083c44e5fe0ec51a15e98721e9ae8e3/homepage_report.pdf)
+[homepage_report.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/homepage_report.pdf)
 
-[postpage_report.pdf](uploads/8a4918bd7be101b310367b8a8f6ab055/postpage_report.pdf)
+[postpage_report.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/postpage_report.pdf)
 
-[CSSVALIDATION.pdf](uploads/a830a3539342d2d7fda11dd68f0fecbe/CSSVALIDATION.pdf)
+[CSSVALIDATION.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/CSSVALIDATION.pdf)
 
 
 ### 7. Revisions to the Project
@@ -190,12 +190,12 @@ The website has an intuitive and appealing design. When authenticated, each user
 
 URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt 
 
-PDF used during the presentation: [Presentation Slides](uploads/18634d293869ade847c3c830cccb7334/LBAW_slides.pdf)
+PDF used during the presentation: [Presentation Slides](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/LBAW_slides.pdf)
 
 
 ### 2. Video presentation
 
-![Video Screenshot](uploads/0ad5194ae4e3e58761ca335c70ca1674/Screenshot_from_2021-06-08_11-53-50.png)
+![Video Screenshot](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/Screenshot_from_2021-06-08_11-53-50.png)
 
 
 URL to the video: https://drive.google.com/file/d/1si6Oo0ZJ7an-GSk2fPfaDP_x3M5GzCO9/view
