@@ -195,7 +195,7 @@ PDF used during the presentation: [Presentation Slides](https://git.fe.up.pt/lba
 
 ### 2. Video presentation
 
-![Video Screenshot](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/Screenshot_from_2021-06-08_11-53-50.png)
+![Video Screenshot](uploads/4603bb93bacdb423c009fe4896a29572/Screenshot_from_2021-06-08_11-53-50.png)
 
 
 URL to the video: https://drive.google.com/file/d/1si6Oo0ZJ7an-GSk2fPfaDP_x3M5GzCO9/view
