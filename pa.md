@@ -4,14 +4,14 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 ## A9: Product
 
-We developed a collaborative news website, where a user can create a post with one of five categories: Music, Cinema, TV show, Theatre and Literature and one of three types: news, article and reviews. A user can also see in the home page the top, hot and new posts, which is order by number of likes, number of views and date descendent, respectively. Whenever a user wants to read a post later or just remind it, he can save the post. User can like/dislike, comment and report posts as well as comments. Users with an account can also personalize their home page feed. When viewing posts, users are provided with a search/filter tool to best find the post they desire. Posts contain tags, so user can follow them or search by it. Beyond that there is the user settings and, the moderation and administration of the site.
+We developed a collaborative news website, where a user can create a post with one of five categories: Music, Cinema, TV show, Theatre and Literature and one of three types: news, article and reviews. A user can also see, on the homepage, the top, hot and new posts, which is ordered by number of likes, number of views and date descendent, respectively. Whenever a user wants to read a post later or just remind it, he can save the post. User can like/dislike, comment and report posts as well as comments. Users with an account can also personalize their home page feed. When viewing posts, users are provided with a search/filter tool to best find the post they desire. Posts contain tags, so user can follow them or search by them. Beyond that, there are the user settings and, the moderation and administration of the site.
 
 
 ### 1. Installation
 
 Link to the release with the final version of the source code in the group's git repository: https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123
 
-To run the project image locally, must run the following command:
+To run the project's image locally, must run the following command:
 ```
 docker run -it -p 8000:80 lbaw2123/lbaw2123
 ```
@@ -52,11 +52,11 @@ Password: lbaw2123!$%
 
 ### 3. Application Help
 
-A user is always presented with feedback of its actions. For example, when saving a post, beyond the visual change of a plus sign to a check sign, is always presented with a notification in the bottom right corner. Every time the user tries to access something for which has no permissions a corresponding page is shown and in the cases that the reason is the lack of authentication there is a button to open the login modal. Actions like delete ask for additional confirmation with a confirmation modal.
+A user is always presented with feedback on its actions. For example, when saving a post, beyond the visual change of a plus sign to a check sign, is always presented with a notification in the bottom right corner. Every time the user tries to access something for which has no permissions a corresponding page is shown and in the cases that the reason is the lack of authentication there is a button to open the login modal. Actions like delete ask for additional confirmation with a confirmation modal.
 
 ### 4. Input Validation
 
-Our product uses client side and server side validation. On the client side it is used with the intent of giving feedback on the adequacy of the input. On the server side, we guarantee all requests are valid and are not meant to exploit our product.
+Our product uses client-side and server-side validation. On the client side, it is used with the intent of giving feedback on the adequacy of the input. On the server-side, we guarantee all requests are valid and are not meant to exploit our product.
 
 The first one can be seen in the comment form:
 
@@ -94,7 +94,7 @@ The results of the validation of the HTML and CSS code are submitted ZIP file on
 
 ### 7. Revisions to the Project
 
-Since the requirements specification stage there weren't any major changes to our projects. The main revisions done to the project were some pages design and the addition of some logic user stories. 
+Since the requirements specification stage, there weren't any major changes to our projects. The main revisions done to the project were some pages design and the addition of some logic user stories. 
 
 ### 8. Implementation Details
 
@@ -178,7 +178,7 @@ The following table describes the implementation status of each user story.
 
 ## A10: Presentation
  
-This artifact aims to present and demonstrate our final product.
+This artefact aims to present and demonstrate our final product.
 
 ### 1. Product presentation
 
