@@ -73,23 +73,23 @@ This section contains the results of accessibility and usability tests:
 
 * Accessibility: 15/18
 
-[acessibilidade.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/acessibilidade.pdf)
+[Accessibility Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/acessibilidade.pdf)
 
 
 * Usability: 20/28
 
-[usability.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/usability.pdf)
+[Usability Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/usability.pdf)
 
 
 ### 6. HTML & CSS Validation
 
 The results of the validation of the HTML and CSS code are submitted ZIP file on Moodle.
 
-[homepage_report.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/homepage_report.pdf)
+[Homepage HTML Validation Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/homepage_report.pdf)
 
-[postpage_report.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/postpage_report.pdf)
+[Post page HTML Validation Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/postpage_report.pdf)
 
-[CSSVALIDATION.pdf](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/CSSVALIDATION.pdf)
+[CSS Validation Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/CSSVALIDATION.pdf)
 
 
 ### 7. Revisions to the Project
