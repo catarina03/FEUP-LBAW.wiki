@@ -112,13 +112,13 @@ Link to example of use: http://lbaw2123.lbaw-prod.fe.up.pt
 
 Mailtrap is a testing tool and is not designed to deliver emails to real addresses. It was used to test the recovery of passwords.
 
-Link to example of use: ```http://lbaw2123.lbaw-prod.fe.up.pt/forgot_password```
+Link to example of use: http://lbaw2123.lbaw-prod.fe.up.pt/forgot_password
 
 * TinyMCE
 
 TinyMCE is an online rich-text editor. It was used in the creation and edition of posts. 
 
-Link to example of use: ```http://lbaw2123.lbaw-prod.fe.up.pt/addpost```
+Link to example of use: http://lbaw2123.lbaw-prod.fe.up.pt/addpost
 
 
 #### 8.2 User Stories
