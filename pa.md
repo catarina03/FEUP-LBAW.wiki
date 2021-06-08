@@ -186,15 +186,16 @@ This artifact aims to present and demonstrate our final product.
 
 URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt 
 
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+PDF used during the presentation: [Presentation Slides](uploads/18634d293869ade847c3c830cccb7334/LBAW_slides.pdf)
+
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbaw20gg.mp4 file  
+![Video Screenshot](uploads/0ad5194ae4e3e58761ca335c70ca1674/Screenshot_from_2021-06-08_11-53-50.png)
 
-> - Upload the lbaw20gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/open?id=1C8ZAcqh6HRPsQEVpTRDeNNPwzKWXLPh4 "Videos folder"). You need to use a Google U.Porto account to upload the video.  
-> - The video must not exceed 2 minutes.  
-> - Include a link to the video on the Google Drive folder.
+
+URL to the video: https://drive.google.com/file/d/1si6Oo0ZJ7an-GSk2fPfaDP_x3M5GzCO9/view
+
 
 ---
 
