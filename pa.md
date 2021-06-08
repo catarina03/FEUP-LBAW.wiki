@@ -182,7 +182,11 @@ This artifact aims to present and demonstrate our final product.
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
+
+This project provides an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions. We provide a community website where people can connect and talk to one another about their favourite art-related topics, keeping everything organized and open to everyone.
+
+The website has an intuitive and appealing design. When authenticated, each user can write news’ posts, opinion articles, and reviews on topics of their choice with the corresponding tags and categories to be easily found. It is possible to interact with others’ posts by adding and rating comments, liking/disliking, sharing, and saving the posts to be viewed later. When coming across any fake information or hate speech, users can report it. Additionally, users can follow each other and receive notifications whenever that user posts something new. Readers can perform advanced searches using text and filter posts by criteria such as type, category, date, people they follow. Finally, each user can define a set of topics they are interested in, which can be changed at any time and is used to enhance their experience on the website.
+
 
 URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt 
 
