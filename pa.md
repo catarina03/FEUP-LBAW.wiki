@@ -56,7 +56,7 @@ A user is always presented with feedback on its actions. For example, when savin
 
 ### 4. Input Validation
 
-Our product uses client-side and server-side validation. On the client side, it is used with the intent of giving feedback on the adequacy of the input. On the server-side, we guarantee all requests are valid and are not meant to exploit our product.
+Our product uses client-side and server-side validation. On the client side, it is used with the intent of giving feedback on the adequacy of the input. On the server side, we guarantee all requests are valid and are not meant to exploit our product.
 
 The first one can be seen in the comment form:
 
