@@ -125,54 +125,54 @@ Link to example of use: http://lbaw2123.lbaw-prod.fe.up.pt/addpost
 
 The following table describes the implementation status of each user story.
 
-| US Identifier | Name    | Priority                       | Team members               | State  |
-| ------------- | ------- | ------------------------------ | -------------------------- | ------ |
-| US101 | Sign In | Mandatory | Mariana Truta | 100% |
-| US102 | Sign Up | Mandatory | Mariana Truta | 100% |
-| US001 | Homepage | Mandatory | Rita Peixoto | 100% |
-| US004 | Read Post | Mandatory | Allan Sousa | 100% |
-| US308 | View my posts | Mandatory | Allan Sousa | 100% |  
-| US201 | Sign out | Mandatory | Mariana Truta | 100% |
-| US301 | Publish Post | Mandatory | Catarina Fernandes | 100% |
-| US302 | Edit Post | Mandatory | Catarina Fernandes | 100% |
-| US303 | Remove Post | Mandatory | Allan Sousa | 100% |
-| US006 | About Page | Mandatory | Allan Sousa | 100% |  
-| US007 | FAQ Page | Mandatory | Allan Sousa | 100% |  
-| US304 | Comment Post | Mandatory | Allan Sousa | 100% |  
-| US305 | Edit my comment | Mandatory | Allan Sousa | 100% |  
-| US306 | Delete my comment | Mandatory | Allan Sousa | 100% |  
-| US307 | Answer Comment | Mandatory | Allan Sousa | 100%  |  
-| US002 | Search by text | Mandatory | Rita Peixoto | 100% |  
-| US003 | Filter Posts | Mandatory | Rita Peixoto | 100% |    
-| US202 | Edit profile | Mandatory | Catarina Fernandes | 100% |  
-| US203 | View profile | Mandatory | Catarina Fernandes | 80% | 
-| US220| Visit another profile | Important | Catarina Fernandes | 100% |   
-| US501 | Remove Role|  Mandatory | Mariana Truta | 100% |   
-| US502 | Add Role | Mandatory | Mariana Truta | 100% |  
-| US401 | Dashboard | Mandatory | Mariana Truta | 100% |   
-| US204 | Follow user | Mandatory | Catarina Fernandes | 100% |   
-| US205 | Unfollow user | Mandatory | Catarina Fernandes | 100% | 
-| US213 | Personalized Homepage | Important |  Rita Peixoto | 100% |  
-| US207 | Vote Post | Important | Rita Peixoto | 100% | 
-| US208 | Remove vote post | Important | Rita Peixoto | 100% | 
-| US209 | Change vote post| Important | Rita Peixoto | 100% | 
-| US218 | Edit account | Important | Rita Peixoto | 100% |
-| US219 | Delete account | Important | Rita Peixoto | 100% |
-| US210 | Vote comment| Important | Rita Peixoto | 100% | 
-| US211 | Remove vote comment| Important | Rita Peixoto | 100% | 
-| US212 | Change vote comment| Important | Rita Peixoto | 100% |   
-| US402 | Assign report | Important | Mariana Truta | 100% | 
-| US403 | Filter reports | Important | Mariana Truta | 100% |
-| US206 | Report content | Important | Allan Sousa | 100% |
-| US214 | Follow tag | Important | Allan Sousa | 100% |  
-| US215 | Unfollow tag | Important | Allan Sousa | 100% |  
-| US216 | Save post | Important | Allan Sousa | 100% |  
-| US217 | Remove saved post | Important | Allan Sousa | 100% |   
-| US404 | Ban posts | Important | Mariana Truta | 100% |
-| US405 | Ban comments | Important | Mariana Truta | 100% |
-| US105 | Recover password | Optional | Rita Peixoto | 100% |
-| US222 | Block user | Optional | Rita Peixoto | 50% |
-| US223 | Unblock user | Optional | Rita Peixoto | 50% |
+| US Identifier | Name    | Module | Priority                       | Team members               | State  |
+| ------------- | ------- | ------- | ------------------------------ | -------------------------- | ------ |
+| US101 | Sign In | M01: Authentication and Individual Profile | Mandatory | **Mariana Truta** | 100% |
+| US102 | Sign Up | M01: Authentication and Individual Profile | Mandatory | **Mariana Truta** | 100% |
+| US001 | Homepage | M02: Post |Mandatory | **Rita Peixoto** | 100% |
+| US004 | Read Post | M02: Post | Mandatory | **Allan Sousa** | 100% |
+| US308 | View my posts | M02: Post | Mandatory | **Allan Sousa** | 100% |  
+| US201 | Sign out | M01: Authentication and Individual Profile | Mandatory | **Mariana Truta** | 100% |
+| US301 | Publish Post | M02: Post | Mandatory | **Catarina Fernandes** | 100% |
+| US302 | Edit Post | M02: Post | Mandatory | **Catarina Fernandes** | 100% |
+| US303 | Remove Post | M02: Post | Mandatory | **Allan Sousa** | 100% |
+| US006 | About Page | M06: Static pages | Mandatory | **Allan Sousa** | 100% |  
+| US007 | FAQ Page | M06: Static pages | Mandatory | **Allan Sousa** | 100% |  
+| US304 | Comment Post | M03: Comment | Mandatory | **Allan Sousa** | 100% |  
+| US305 | Edit my comment | M03: Comment | Mandatory | **Allan Sousa** | 100% |  
+| US306 | Delete my comment | M03: Comment | Mandatory | **Allan Sousa** | 100% |  
+| US307 | Answer Comment | M03: Comment | Mandatory | **Allan Sousa** | 100%  |  
+| US002 | Search by text | M05: Search | Mandatory | **Rita Peixoto** | 100% |  
+| US003 | Filter Posts |  M05: Search |Mandatory | **Rita Peixoto** | 100% |    
+| US202 | Edit profile | M01: Authentication and Individual Profile | Mandatory | **Catarina Fernandes** | 100% |  
+| US203 | View profile | M01: Authentication and Individual Profile | Mandatory | **Catarina Fernandes** | 80% | 
+| US220| Visit another profile | M01: Authentication and Individual Profile | Important | **Catarina Fernandes** | 100% |   
+| US501 | Remove Role| M07: Administration |  Mandatory | **Mariana Truta** | 100% |   
+| US502 | Add Role | M07: Administration | Mandatory | **Mariana Truta** | 100% |  
+| US401 | Dashboard | M07: Administration | Mandatory | **Mariana Truta** | 100% |   
+| US204 | Follow user | M01: Authentication and Individual Profile | Mandatory | **Catarina Fernandes** | 100% |   
+| US205 | Unfollow user | M01: Authentication and Individual Profile | Mandatory | **Catarina Fernandes** | 100% | 
+| US213 | Personalized Homepage | M02: Post | Important | **Rita Peixoto** | 100% |  
+| US207 | Vote Post | M02: Post | Important | **Rita Peixoto** | 100% | 
+| US208 | Remove vote post | M02: Post | Important | **Rita Peixoto** | 100% | 
+| US209 | Change vote post| M02: Post | Important | **Rita Peixoto** | 100% | 
+| US218 | Edit account | M01: Authentication and Individual Profile |Important | **Rita Peixoto** | 100% |
+| US219 | Delete account | M01: Authentication and Individual Profile | Important | **Rita Peixoto** | 100% |
+| US210 | Vote comment | M03: Comment | Important | **Rita Peixoto** | 100% | 
+| US211 | Remove vote comment | M03: Comment | Important | **Rita Peixoto** | 100% | 
+| US212 | Change vote comment | M03: Comment | Important | **Rita Peixoto** | 100% |   
+| US402 | Assign report | M07: Administration | Important | **Mariana Truta** | 100% | 
+| US403 | Filter reports | M07: Administration | Important | **Mariana Truta** | 100% |
+| US206 | Report content | M02: Post | Important | **Allan Sousa** | 100% |
+| US214 | Follow tag | M02: Post | Important | **Allan Sousa** | 100% |  
+| US215 | Unfollow tag | M02: Post | Important | **Allan Sousa** | 100% |  
+| US216 | Save post | M02: Post | Important | **Allan Sousa** | 100% |  
+| US217 | Remove saved post | M02: Post | Important | **Allan Sousa** | 100% |   
+| US404 | Ban posts | M07: Administration | Important | **Mariana Truta** | 100% |
+| US405 | Ban comments | M07: Administration | Important | **Mariana Truta** | 100% |
+| US105 | Recover password | M01: Authentication and Individual Profile | Optional | **Rita Peixoto** | 100% |
+| US222 | Block user | M01: Authentication and Individual Profile |  Optional | **Rita Peixoto** | 50% |
+| US223 | Unblock user | M01: Authentication and Individual Profile | Optional | **Rita Peixoto** | 50% |
 ---
 
 
