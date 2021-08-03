@@ -3,7 +3,7 @@
 AltArt aims to provide an aesthetically pleasing collaborative news website, without information explosion, that allows people who have the same interests in music, literature and the arts to come together to connect and share opinions.
 
 # Project Components
-* [ER: Requirements Specification](../er)
+* [ER: Requirements Specification](./er)
 * [EBD: Database Specification](../ebd)
 * [EAP: Architecture Specification and Prototype](../eap)
 * [PA: Product and Presentation](../pa)
