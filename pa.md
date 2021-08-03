@@ -9,7 +9,7 @@ We developed a collaborative news website, where a user can create a post with o
 
 ### 1. Installation
 
-Link to the release with the final version of the source code in the group's git repository: https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123
+Link to the release with the final version of the source code in the group's git repository: https://github.com/catarina03/FEUP-LBAW/tree/PA-tbs
 
 To run the project's image locally, must run the following command:
 ```
@@ -74,23 +74,23 @@ This section contains the results of accessibility and usability tests:
 
 * Accessibility: 15/18
 
-[Accessibility Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/acessibilidade.pdf)
+[Accessibility report](https://github.com/catarina03/FEUP-LBAW/blob/main/docs/acessibilidade.pdf)
 
 
 * Usability: 20/28
 
-[Usability Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/usability.pdf)
+[Usability report](https://github.com/catarina03/FEUP-LBAW/blob/main/docs/usability.pdf)
 
 
 ### 6. HTML & CSS Validation
 
 The results of the validation of the HTML and CSS code are submitted ZIP file on Moodle.
 
-[Homepage HTML Validation Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/homepage_report.pdf)
+[Homepage HTML validation report](https://github.com/catarina03/FEUP-LBAW/blob/main/docs/homepage_report.pdf)
 
-[Post page HTML Validation Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/postpage_report.pdf)
+[Post page HTML validation report](https://github.com/catarina03/FEUP-LBAW/blob/main/docs/postpage_report.pdf)
 
-[CSS Validation Report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/CSSVALIDATION.pdf)
+[CSS validation report](https://github.com/catarina03/FEUP-LBAW/blob/main/docs/CSSVALIDATION.pdf)
 
 
 ### 7. Revisions to the Project
@@ -191,7 +191,7 @@ The website has an intuitive and appealing design. When authenticated, each user
 
 URL to the product: http://lbaw2123.lbaw-prod.fe.up.pt 
 
-PDF used during the presentation: [Presentation Slides](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/docs/LBAW_slides.pdf)
+PDF used during the presentation: [Presentation slides](https://github.com/catarina03/FEUP-LBAW/blob/main/docs/LBAW_slides.pdf)
 
 
 ### 2. Video presentation
