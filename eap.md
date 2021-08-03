@@ -37,7 +37,7 @@ Definition of the existing permissions necessary to access data and features.
 
 OpenAPI specification in YAML format to describe the web application's web resources.
 
-See the .yaml file [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/a7_openapi.yaml).
+See the .yaml file [here](https://github.com/catarina03/FEUP-LBAW/blob/main/a7_openapi.yaml).
 
 See the Swagger generated documentation [here](https://app.swaggerhub.com/apis-docs/Lbaw21_23/lbaw2123/2.0.1).
 
@@ -2561,7 +2561,7 @@ Credentials:
 
 * Regular User: ssmoote1/12345
 
-The source code can be found at [https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/).
+The source code can be found at [https://github.com/catarina03/FEUP-LBAW/](https://github.com/catarina03/FEUP-LBAW).
 
 ---
 
