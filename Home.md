@@ -4,9 +4,9 @@ AltArt aims to provide an aesthetically pleasing collaborative news website, wit
 
 # Project Components
 * [ER: Requirements Specification](./er)
-* [EBD: Database Specification](../ebd)
-* [EAP: Architecture Specification and Prototype](../eap)
-* [PA: Product and Presentation](../pa)
+* [EBD: Database Specification](./ebd)
+* [EAP: Architecture Specification and Prototype](./eap)
+* [PA: Product and Presentation](./pa)
 
 # Artefacts Checklist
 
