@@ -418,7 +418,7 @@ CREATE TABLE notification(
 
 ```
 
-Link to the above script can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/create.sql).
+Link to the above script can be found [here](https://github.com/catarina03/FEUP-LBAW/blob/main/database/create.sql).
 
 ---
 
@@ -2482,7 +2482,7 @@ CREATE TRIGGER delete_unused_tag
 
 #### A.2. Database population
 
-See the database population script [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2123/-/blob/master/database/populate.sql).
+See the database population script [here](https://github.com/catarina03/FEUP-LBAW/blob/main/database/populate.sql).
 
 [populate.sql](uploads/782fd4c9870f73b45109d1d1194deeb3/populate.sql)
 
